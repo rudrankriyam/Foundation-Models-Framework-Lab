@@ -40,6 +40,16 @@ struct ModelRuntimeView: View {
                                 tint: report.isAvailable ? .green : .orange
                             )
 
+                            if let modelVariant = report.modelVariant {
+                                Divider()
+
+                                Xcode27StatusRow(
+                                    title: String(localized: "Model"),
+                                    value: modelVariant,
+                                    systemImage: "cpu"
+                                )
+                            }
+
                             Divider()
 
                             Xcode27StatusRow(
@@ -137,10 +147,18 @@ struct ModelRuntimeView: View {
         }
 
         guard inspectionID == id, currentPrompt == prompt else { return }
+        let modelVariant: String?
+        if #available(iOS 27.0, macOS 27.0, visionOS 27.0, *), availability.isAvailable {
+            modelVariant = model.variant.displayName
+        } else {
+            modelVariant = nil
+        }
+
         report = ModelRuntimeReport(
             contextSize: model.contextSize,
             availability: availability.text,
             isAvailable: availability.isAvailable,
+            modelVariant: modelVariant,
             promptTokenDescription: promptTokenDescription,
             capabilities: capabilityRows(for: model)
         )
@@ -202,8 +220,10 @@ struct ModelRuntimeView: View {
     private func tokenLabel(_ count: Int) -> String {
         count == 1 ? String(localized: "\(count) token") : String(localized: "\(count) tokens")
     }
+}
 
-    private var codeExample: String {
+private extension ModelRuntimeView {
+    var codeExample: String {
         """
         let model = SystemLanguageModel.default
         let availability = model.availability
@@ -214,6 +234,9 @@ struct ModelRuntimeView: View {
         }
 
         if #available(iOS 27.0, macOS 27.0, visionOS 27.0, *) {
+            if model.isAvailable {
+                print(model.variant.displayName)
+            }
             let capabilities = model.capabilities
             capabilities.contains(.toolCalling)
             capabilities.contains(.vision)
@@ -226,6 +249,7 @@ private struct ModelRuntimeReport {
     let contextSize: Int
     let availability: String
     let isAvailable: Bool
+    let modelVariant: String?
     let promptTokenDescription: String
     let capabilities: [ModelCapabilityRow]
 }
