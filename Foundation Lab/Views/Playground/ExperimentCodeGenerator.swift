@@ -5,8 +5,8 @@ enum ExperimentCodeGenerator {
     static func code(for configuration: FoundationLabExperimentConfiguration) -> String {
         let tools = configuration.selectedTools.flatMap(toolConstructors).joined(separator: ", ")
         let model = modelDeclaration(for: configuration)
-        let instructions = swiftLiteral(configuration.instructions)
-        let prompt = swiftLiteral(configuration.prompt)
+        let instructions = String(reflecting: configuration.instructions)
+        let prompt = String(reflecting: configuration.prompt)
         let context = contextOptions(for: configuration)
         let options = generationOptions(for: configuration)
         let toolSupport = toolSupportDeclarations(for: configuration.selectedTools)
@@ -145,14 +145,6 @@ enum ExperimentCodeGenerator {
         }
 
         return declarations.joined(separator: "\n")
-    }
-
-    private static func swiftLiteral(_ value: String) -> String {
-        let escaped = value
-            .replacing("\\", with: "\\\\")
-            .replacing("\"", with: "\\\"")
-            .replacing("\n", with: "\\n")
-        return "\"\(escaped)\""
     }
 
     private static func optionalString<T: CustomStringConvertible>(_ value: T?) -> String {
