@@ -1,1542 +1,3014 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "Approaching limit" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limit fast erreicht"
+  "sourceLanguage": "en",
+  "strings": {
+    "Approaching limit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit fast erreicht"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Approaching limit"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approaching limit"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerca del límite"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca del límite"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limite bientôt atteinte"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite bientôt atteinte"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vicino al limite"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vicino al limite"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上限に近づいています"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上限に近づいています"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "한도에 근접"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한도에 근접"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Próximo do limite"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo do limite"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "接近限额"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接近限额"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "接近限制"
-          }
-        }
-      }
-    },
-    "Ask anything" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frag etwas"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接近限制"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask anything"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Близко к лимиту"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pregunta lo que quieras"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limiet bijna bereikt"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posez une question"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra yaklaşılıyor"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiedi qualsiasi cosa"
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قريب من الحد"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "何でも質問"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무엇이든 물어보세요"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pergunte qualquer coisa"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "随便问问"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "隨便問問"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mendekati batas"
           }
         }
       }
     },
-    "Below limit" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unter dem Limit"
+    "Ask anything": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frag etwas"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Below limit"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask anything"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Por debajo del límite"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pregunta lo que quieras"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sous la limite"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posez une question"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sotto il limite"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiedi qualsiasi cosa"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "制限未満"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何でも質問"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "한도 미만"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무엇이든 물어보세요"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abaixo do limite"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pergunte qualquer coisa"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "低于限额"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "随便问问"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "低於限制"
-          }
-        }
-      }
-    },
-    "Explain LanguageModelSession in two sentences." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erkläre LanguageModelSession in zwei Sätzen."
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隨便問問"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explain LanguageModelSession in two sentences."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спросите о чём угодно"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explica LanguageModelSession en dos frases."
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stel een vraag"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explique LanguageModelSession en deux phrases."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstediğinizi sorun"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spiega LanguageModelSession in due frasi."
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسأل عن أي شيء"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LanguageModelSessionを2文で説明してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LanguageModelSession을 두 문장으로 설명해 주세요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explique LanguageModelSession em duas frases."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用两句话解释 LanguageModelSession。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用兩句話解釋 LanguageModelSession。"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanyakan apa saja"
           }
         }
       }
     },
-    "Explain an API" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API erklären"
+    "Below limit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter dem Limit"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explain an API"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Below limit"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explicar una API"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por debajo del límite"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expliquer une API"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous la limite"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spiega un'API"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sotto il limite"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "APIを説明"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制限未満"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API 설명"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한도 미만"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explicar uma API"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abaixo do limite"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解释 API"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低于限额"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解釋 API"
-          }
-        }
-      }
-    },
-    "Foundation Lab" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低於限制"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В пределах лимита"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onder de limiet"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırın altında"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دون الحد"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foundation Lab"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di bawah batas"
           }
         }
       }
     },
-    "Haiku" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haiku"
+    "Explain LanguageModelSession in two sentences.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkläre LanguageModelSession in zwei Sätzen."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haiku"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explain LanguageModelSession in two sentences."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haiku"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explica LanguageModelSession en dos frases."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haïku"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explique LanguageModelSession en deux phrases."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haiku"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiega LanguageModelSession in due frasi."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "俳句"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LanguageModelSessionを2文で説明してください。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "하이쿠"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LanguageModelSession을 두 문장으로 설명해 주세요."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haicai"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explique LanguageModelSession em duas frases."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "俳句"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用两句话解释 LanguageModelSession。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "俳句"
-          }
-        }
-      }
-    },
-    "Increase Limit" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limit erhöhen"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用兩句話解釋 LanguageModelSession。"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Increase Limit"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Объясни LanguageModelSession в двух предложениях."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aumentar límite"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leg LanguageModelSession uit in twee zinnen."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Augmenter la limite"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LanguageModelSession'ı iki cümleyle açıkla."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aumenta limite"
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشرح LanguageModelSession في جملتين."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上限を増やす"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "한도 늘리기"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aumentar limite"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提高限额"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提高限制"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jelaskan LanguageModelSession dalam dua kalimat."
           }
         }
       }
     },
-    "Limit reached" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limit erreicht"
+    "Explain an API": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API erklären"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limit reached"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explain an API"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Límite alcanzado"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explicar una API"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limite atteinte"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expliquer une API"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limite raggiunto"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiega un'API"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上限に達しました"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIを説明"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "한도 도달"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 설명"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limite atingido"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explicar uma API"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已达限额"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解释 API"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已達限制"
-          }
-        }
-      }
-    },
-    "Name Ideas" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Namensideen"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解釋 API"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name Ideas"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Объяснить API"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ideas de nombres"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leg een API uit"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Idées de noms"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir API'yi Açıkla"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Idee per nomi"
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شرح API"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "名前のアイデア"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이름 아이디어"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ideias de nomes"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "名称灵感"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "名稱靈感"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jelaskan API"
           }
         }
       }
     },
-    "Presets" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vorlagen"
+    "Foundation Lab": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Presets"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preajustes"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Préréglages"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preimpostazioni"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プリセット"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "프리셋"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Predefinições"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "预设"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "預設"
-          }
-        }
-      }
-    },
-    "Private Cloud Compute Unavailable" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute nicht verfügbar"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute Unavailable"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute no disponible"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute indisponible"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute non disponibile"
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Computeを利用できません"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute를 사용할 수 없음"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute indisponível"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute 不可用"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute 無法使用"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
           }
         }
       }
     },
-    "Private Cloud Compute isn't available right now." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute ist gerade nicht verfügbar."
+    "Haiku": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haiku"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute isn't available right now."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haiku"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute no está disponible en este momento."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haiku"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute n'est pas disponible pour le moment."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haïku"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute non è disponibile al momento."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haiku"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "現在Private Cloud Computeを利用できません。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "俳句"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "현재 Private Cloud Compute를 사용할 수 없습니다."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하이쿠"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Private Cloud Compute não está disponível no momento."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haicai"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute 目前不可用。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "俳句"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute 目前無法使用。"
-          }
-        }
-      }
-    },
-    "Private Cloud Compute isn't ready yet. Try again in a moment." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute ist noch nicht bereit. Versuche es gleich noch einmal."
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "俳句"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute isn't ready yet. Try again in a moment."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хайку"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute aún no está listo. Inténtalo de nuevo en un momento."
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haiku"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute n'est pas encore prêt. Réessayez dans un instant."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haiku"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute non è ancora pronto. Riprova tra poco."
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هايكو"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Computeの準備ができていません。しばらくしてからもう一度お試しください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute가 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Private Cloud Compute ainda não está pronto. Tente novamente em instantes."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute 尚未就绪。请稍后重试。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Cloud Compute 尚未就緒。請稍後再試。"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haiku"
           }
         }
       }
     },
-    "Prompt" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prompt"
+    "Increase Limit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit erhöhen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prompt"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Increase Limit"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prompt"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar límite"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prompt"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Augmenter la limite"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prompt"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumenta limite"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プロンプト"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上限を増やす"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "프롬프트"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한도 늘리기"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prompt"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar limite"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提示词"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提高限额"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提示詞"
-          }
-        }
-      }
-    },
-    "Quota" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kontingent"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提高限制"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quota"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увеличить лимит"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuota"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limiet verhogen"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quota"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırı Artır"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quota"
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زيادة الحد"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "クォータ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "할당량"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cota"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "配额"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "配額"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tingkatkan Batas"
           }
         }
       }
     },
-    "Resets" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zurückgesetzt"
+    "Limit reached": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit erreicht"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resets"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit reached"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se restablece"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Límite alcanzado"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réinitialisation"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite atteinte"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ripristino"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite raggiunto"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "リセット"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上限に達しました"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "재설정"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한도 도달"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redefine"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite atingido"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重置"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已达限额"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重設"
-          }
-        }
-      }
-    },
-    "Response" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Antwort"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已達限制"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Response"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лимит достигнут"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Respuesta"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limiet bereikt"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réponse"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra ulaşıldı"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Risposta"
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الوصول إلى الحد"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "応答"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "응답"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resposta"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "回复"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "回應"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batas tercapai"
           }
         }
       }
     },
-    "Send" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Senden"
+    "Name Ideas": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namensideen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name Ideas"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviar"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ideas de nombres"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envoyer"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idées de noms"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invia"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idee per nomi"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "送信"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前のアイデア"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보내기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름 아이디어"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviar"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ideias de nomes"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "发送"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称灵感"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "傳送"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名稱靈感"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Идеи названий"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naamideeën"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsim Fikirleri"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفكار أسماء"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ide Nama"
           }
         }
       }
     },
-    "Suggest three names for a running app." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schlage drei Namen für eine Lauf-App vor."
+    "Presets": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorlagen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggest three names for a running app."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presets"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sugiere tres nombres para una app de running."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preajustes"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Propose trois noms pour une app de course à pied."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préréglages"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggerisci tre nomi per un'app di corsa."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preimpostazioni"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ランニングアプリの名前を3つ提案してください。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プリセット"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "러닝 앱 이름 세 가지를 제안해 주세요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프리셋"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sugira três nomes para um app de corrida."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Predefinições"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "为跑步应用推荐三个名字。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预设"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "為跑步 App 推薦三個名稱。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "預設"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пресеты"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorinstellingen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır Ayarlar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعدادات مسبقة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preset"
           }
         }
       }
     },
-    "The model returned an empty response." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Modell hat eine leere Antwort zurückgegeben."
+    "Private Cloud Compute Unavailable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute nicht verfügbar"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The model returned an empty response."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute Unavailable"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El modelo devolvió una respuesta vacía."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute no disponible"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le modèle a renvoyé une réponse vide."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute indisponible"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il modello ha restituito una risposta vuota."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute non disponibile"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "モデルから空の応答が返されました。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Computeを利用できません"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "모델이 빈 응답을 반환했습니다."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute를 사용할 수 없음"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O modelo retornou uma resposta vazia."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute indisponível"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "模型返回了空响应。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 不可用"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "模型傳回了空白回應。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 無法使用"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute недоступен"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute niet beschikbaar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute Kullanılamıyor"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute غير متوفر"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute Tidak Tersedia"
           }
         }
       }
     },
-    "This Apple Watch doesn't support Apple Intelligence." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diese Apple Watch unterstützt Apple Intelligence nicht."
+    "Private Cloud Compute isn't available right now.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute ist gerade nicht verfügbar."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This Apple Watch doesn't support Apple Intelligence."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute isn't available right now."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este Apple Watch no es compatible con Apple Intelligence."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute no está disponible en este momento."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cette Apple Watch ne prend pas en charge Apple Intelligence."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute n'est pas disponible pour le moment."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questo Apple Watch non supporta Apple Intelligence."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute non è disponibile al momento."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このApple WatchはApple Intelligenceに対応していません。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在Private Cloud Computeを利用できません。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 Apple Watch는 Apple Intelligence를 지원하지 않습니다."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 Private Cloud Compute를 사용할 수 없습니다."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este Apple Watch não é compatível com o Apple Intelligence."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Private Cloud Compute não está disponível no momento."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此 Apple Watch 不支持 Apple Intelligence。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 目前不可用。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此 Apple Watch 不支援 Apple Intelligence。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 目前無法使用。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute сейчас недоступен."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute is momenteel niet beschikbaar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute şu anda kullanılamıyor."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute غير متوفر الآن."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute tidak tersedia saat ini."
           }
         }
       }
     },
-    "Unknown" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unbekannt"
+    "Private Cloud Compute isn't ready yet. Try again in a moment.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute ist noch nicht bereit. Versuche es gleich noch einmal."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unknown"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute isn't ready yet. Try again in a moment."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desconocido"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute aún no está listo. Inténtalo de nuevo en un momento."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inconnu"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute n'est pas encore prêt. Réessayez dans un instant."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sconosciuto"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute non è ancora pronto. Riprova tra poco."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不明"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Computeの準備ができていません。しばらくしてからもう一度お試しください。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "알 수 없음"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute가 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desconhecido"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Private Cloud Compute ainda não está pronto. Tente novamente em instantes."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未知"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 尚未就绪。请稍后重试。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未知"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 尚未就緒。請稍後再試。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute ещё не готов. Повторите попытку чуть позже."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute is nog niet klaar. Probeer het over een moment opnieuw."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute henüz hazır değil. Kısa bir süre sonra tekrar deneyin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute غير جاهز بعد. حاول مرة أخرى بعد قليل."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute belum siap. Coba lagi sebentar."
           }
         }
       }
     },
-    "Write a haiku about Swift concurrency." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schreibe ein Haiku über Swift Concurrency."
+    "Prompt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Write a haiku about Swift concurrency."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribe un haiku sobre la concurrencia en Swift."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Écris un haïku sur la concurrence en Swift."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scrivi un haiku sulla concorrenza in Swift."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Swiftの並行処理について俳句を書いてください。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロンプト"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Swift 동시성에 관한 하이쿠를 써 주세요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프롬프트"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escreva um haicai sobre concorrência em Swift."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "写一首关于 Swift 并发的俳句。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示词"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "寫一首關於 Swift 並行處理的俳句。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示詞"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Промпт"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstem"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المطالبة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
+          }
+        }
+      }
+    },
+    "Quota": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontingent"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quota"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuota"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quota"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quota"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クォータ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "할당량"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cota"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配额"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配額"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Квота"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quotum"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kota"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحصة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuota"
+          }
+        }
+      }
+    },
+    "Resets": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurückgesetzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resets"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se restablece"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialisation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristino"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재설정"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redefine"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重設"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сброс"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırlanma"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة التعيين"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diatur ulang"
+          }
+        }
+      }
+    },
+    "Response": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwort"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Response"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respuesta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réponse"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risposta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "応答"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "응답"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resposta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回复"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回應"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ответ"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwoord"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستجابة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respons"
+          }
+        }
+      }
+    },
+    "Send": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보내기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傳送"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправить"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuur"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönder"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirim"
+          }
+        }
+      }
+    },
+    "Suggest three names for a running app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlage drei Namen für eine Lauf-App vor."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest three names for a running app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugiere tres nombres para una app de running."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Propose trois noms pour une app de course à pied."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggerisci tre nomi per un'app di corsa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ランニングアプリの名前を3つ提案してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "러닝 앱 이름 세 가지를 제안해 주세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugira três nomes para um app de corrida."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为跑步应用推荐三个名字。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為跑步 App 推薦三個名稱。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предложи три названия для приложения для бега."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stel drie namen voor een hardloopapp voor."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir koşu uygulaması için üç isim öner."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقترح ثلاثة أسماء لتطبيق جري."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sarankan tiga nama untuk aplikasi lari."
+          }
+        }
+      }
+    },
+    "The model returned an empty response.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Modell hat eine leere Antwort zurückgegeben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model returned an empty response."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modelo devolvió una respuesta vacía."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le modèle a renvoyé une réponse vide."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il modello ha restituito una risposta vuota."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モデルから空の応答が返されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모델이 빈 응답을 반환했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O modelo retornou uma resposta vazia."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型返回了空响应。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型傳回了空白回應。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель вернула пустой ответ."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het model heeft een leeg antwoord teruggegeven."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model boş bir yanıt döndürdü."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرجع النموذج استجابة فارغة."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model mengembalikan respons kosong."
+          }
+        }
+      }
+    },
+    "This Apple Watch doesn't support Apple Intelligence.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Apple Watch unterstützt Apple Intelligence nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Apple Watch doesn't support Apple Intelligence."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Apple Watch no es compatible con Apple Intelligence."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette Apple Watch ne prend pas en charge Apple Intelligence."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo Apple Watch non supporta Apple Intelligence."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このApple WatchはApple Intelligenceに対応していません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Apple Watch는 Apple Intelligence를 지원하지 않습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Apple Watch não é compatível com o Apple Intelligence."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Apple Watch 不支持 Apple Intelligence。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Apple Watch 不支援 Apple Intelligence。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эти Apple Watch не поддерживают Apple Intelligence."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze Apple Watch ondersteunt geen Apple Intelligence."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Apple Watch, Apple Intelligence'ı desteklemiyor."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساعة Apple Watch هذه لا تدعم Apple Intelligence."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch ini tidak mendukung Apple Intelligence."
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconocido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inconnu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sconosciuto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 수 없음"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconhecido"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестно"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onbekend"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilinmiyor"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير معروف"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak diketahui"
+          }
+        }
+      }
+    },
+    "Write a haiku about Swift concurrency.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schreibe ein Haiku über Swift Concurrency."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a haiku about Swift concurrency."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un haiku sobre la concurrencia en Swift."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écris un haïku sur la concurrence en Swift."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrivi un haiku sulla concorrenza in Swift."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swiftの並行処理について俳句を書いてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swift 동시성에 관한 하이쿠를 써 주세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escreva um haicai sobre concorrência em Swift."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写一首关于 Swift 并发的俳句。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寫一首關於 Swift 並行處理的俳句。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напиши хайку о конкурентности в Swift."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrijf een haiku over Swift concurrency."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swift eşzamanlılığı hakkında bir haiku yaz."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب قصيدة هايكو عن التزامن في Swift."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tulis haiku tentang konkurensi Swift."
+          }
+        }
+      }
+    },
+    "Private Cloud Compute couldn’t complete the request. Try again later.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute couldn’t complete the request. Try again later."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute konnte die Anfrage nicht abschließen. Versuche es später erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute no pudo completar la solicitud. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute n’a pas pu traiter la requête. Réessayez plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute non ha potuto completare la richiesta. Riprova più tardi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Computeでリクエストを完了できませんでした。後でもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute가 요청을 완료하지 못했습니다. 나중에 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Private Cloud Compute não conseguiu concluir a solicitação. Tente novamente mais tarde."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 无法完成请求，请稍后再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 無法完成要求。請稍後再試。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute не удалось выполнить запрос. Повторите попытку позже."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute kon het verzoek niet voltooien. Probeer het later opnieuw."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute isteği tamamlayamadı. Daha sonra tekrar deneyin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر على Private Cloud Compute إكمال الطلب. حاول مرة أخرى لاحقًا."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute tidak dapat menyelesaikan permintaan. Coba lagi nanti."
+          }
+        }
+      }
+    },
+    "Private Cloud Compute couldn’t connect. Check your network and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute couldn’t connect. Check your network and try again."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute konnte keine Verbindung herstellen. Prüfe dein Netzwerk und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute no pudo conectarse. Comprueba tu conexión de red e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute n’a pas pu se connecter. Vérifiez votre réseau et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute non è riuscito a connettersi. Controlla la rete e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Computeに接続できませんでした。ネットワークを確認してもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível conectar ao Private Cloud Compute. Verifique sua rede e tente novamente."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接 Private Cloud Compute。请检查你的网络后再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法連線至 Private Cloud Compute。請檢查網路後再試一次。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось подключиться к Private Cloud Compute. Проверьте подключение к сети и повторите попытку."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute kon geen verbinding maken. Controleer je netwerk en probeer het opnieuw."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute bağlanamadı. Ağınızı kontrol edip tekrar deneyin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر على Private Cloud Compute الاتصال. تحقق من الشبكة وحاول مرة أخرى."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute tidak dapat terhubung. Periksa jaringan Anda dan coba lagi."
+          }
+        }
+      }
+    },
+    "Private Cloud Compute has reached its request limit. Try again later.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute has reached its request limit. Try again later."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute hat sein Anfragelimit erreicht. Versuche es später erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute ha alcanzado su límite de solicitudes. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute a atteint sa limite de requêtes. Réessayez plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute ha raggiunto il limite di richieste. Riprova più tardi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Computeのリクエスト上限に達しました。後でもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 요청 한도에 도달했습니다. 나중에 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Private Cloud Compute atingiu o limite de solicitações. Tente novamente mais tarde."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 已达到请求上限，请稍后再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 已達到要求上限。請稍後再試。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Достигнут лимит запросов к Private Cloud Compute. Повторите попытку позже."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute heeft de verzoeklimiet bereikt. Probeer het later opnieuw."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute istek sınırına ulaştı. Daha sonra tekrar deneyin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصل Private Cloud Compute إلى الحد الأقصى للطلبات. حاول مرة أخرى لاحقًا."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute telah mencapai batas permintaan. Coba lagi nanti."
+          }
+        }
+      }
+    },
+    "Private Cloud Compute is temporarily unavailable. Try again later.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute is temporarily unavailable. Try again later."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute ist vorübergehend nicht verfügbar. Versuche es später erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute no está disponible temporalmente. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute est temporairement indisponible. Réessayez plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute è temporaneamente non disponibile. Riprova più tardi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Computeは一時的に利用できません。後でもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Private Cloud Compute está temporariamente indisponível. Tente novamente mais tarde."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 暂时不可用，请稍后再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute 暫時無法使用。請稍後再試。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute временно недоступен. Повторите попытку позже."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute geçici olarak kullanılamıyor. Daha sonra tekrar deneyin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute غير متوفر مؤقتًا. حاول مرة أخرى لاحقًا."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Cloud Compute sementara tidak tersedia. Coba lagi nanti."
+          }
+        }
+      }
+    },
+    "The model couldn’t generate a response. Try again later.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model couldn’t generate a response. Try again later."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Modell konnte keine Antwort generieren. Versuche es später erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modelo no pudo generar una respuesta. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le modèle n’a pas pu générer de réponse. Réessayez plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il modello non è riuscito a generare una risposta. Riprova più tardi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モデルが応答を生成できませんでした。後でもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모델이 응답을 생성하지 못했습니다. 나중에 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O modelo não conseguiu gerar uma resposta. Tente novamente mais tarde."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型无法生成响应，请稍后再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型無法產生回應。請稍後再試。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модели не удалось сгенерировать ответ. Повторите попытку позже."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het model kon geen antwoord genereren. Probeer het later opnieuw."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model yanıt oluşturamadı. Daha sonra tekrar deneyin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر على النموذج إنشاء استجابة. حاول مرة أخرى لاحقًا."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model tidak dapat menghasilkan respons. Coba lagi nanti."
+          }
+        }
+      }
+    },
+    "The model declined this request. Try a different prompt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model declined this request. Try a different prompt."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Modell hat diese Anfrage abgelehnt. Versuche es mit einem anderen Prompt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modelo rechazó esta solicitud. Prueba con otro prompt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le modèle a refusé cette requête. Essayez un autre prompt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il modello ha rifiutato questa richiesta. Prova con un prompt diverso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モデルがこのリクエストを拒否しました。別のプロンプトをお試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모델이 이 요청을 거부했습니다. 다른 프롬프트를 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O modelo recusou esta solicitação. Tente um prompt diferente."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型拒绝了此请求，请尝试其他提示词。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型拒絕了這項要求。請嘗試其他提示詞。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель отклонила этот запрос. Попробуйте другой промпт."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het model heeft dit verzoek geweigerd. Probeer een andere prompt."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model bu isteği reddetti. Farklı bir istem deneyin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفض النموذج هذا الطلب. جرّب مطالبة مختلفة."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model menolak permintaan ini. Coba prompt lain."
+          }
+        }
+      }
+    },
+    "This prompt was too long for the model context window.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This prompt was too long for the model context window."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Prompt war zu lang für das Kontextfenster des Modells."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este prompt era demasiado largo para la ventana de contexto del modelo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce prompt était trop long pour la fenêtre de contexte du modèle."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo prompt era troppo lungo per la finestra di contesto del modello."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロンプトがモデルのコンテキストウィンドウに対して長すぎます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 프롬프트가 모델의 컨텍스트 윈도우에 비해 너무 깁니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este prompt era longo demais para a janela de contexto do modelo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此提示词过长，超出了模型的上下文窗口限制。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此提示詞過長，已超出模型的脈絡視窗限制。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот промпт слишком длинный для контекстного окна модели."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze prompt was te lang voor het contextvenster van het model."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu istem, modelin bağlam penceresi için çok uzundu."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كانت هذه المطالبة طويلة جدًا بالنسبة إلى نافذة سياق النموذج."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt ini terlalu panjang untuk jendela konteks model."
+          }
+        }
+      }
+    },
+    "Too many requests right now. Try again in a moment.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many requests right now. Try again in a moment."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derzeit zu viele Anfragen. Versuche es gleich noch einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay demasiadas solicitudes en este momento. Inténtalo de nuevo en unos instantes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trop de requêtes en ce moment. Réessayez dans un instant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Troppe richieste in questo momento. Riprova tra poco."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在リクエストが多すぎます。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 요청이 너무 많습니다. 잠시 후 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muitas solicitações no momento. Tente novamente em instantes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前请求过多，请稍后再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前要求過於頻繁。請稍候再試。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слишком много запросов прямо сейчас. Повторите попытку чуть позже."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Momenteel te veel verzoeken. Probeer het over een moment opnieuw."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda çok fazla istek var. Kısa bir süre sonra tekrar deneyin."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد الطلبات كبير جدًا الآن. حاول مرة أخرى بعد قليل."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terlalu banyak permintaan saat ini. Coba lagi sebentar."
           }
         }
       }
     }
   },
-  "version" : "1.1"
+  "version": "1.1"
 }

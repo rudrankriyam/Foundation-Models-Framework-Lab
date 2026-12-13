@@ -1,0 +1,947 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "shouldTranslate": false,
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab"
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. All rights reserved."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. Alle Rechte vorbehalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. Todos los derechos reservados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. Tous droits réservés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. Tutti i diritti riservati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. All rights reserved."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. All rights reserved."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. Todos os direitos reservados."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. 保留所有权利。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. 保留一切權利。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. Все права защищены."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Rudrank Riyam. Alle rechten voorbehouden."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telif Hakkı © 2026 Rudrank Riyam. Tüm hakları saklıdır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حقوق النشر © 2026 Rudrank Riyam. جميع الحقوق محفوظة."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hak cipta © 2026 Rudrank Riyam. Seluruh hak cipta dilindungi undang-undang."
+          }
+        }
+      }
+    },
+    "NSAppleMusicUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab uses Apple Music to search the Apple Music catalog and control playback when you run the Music tool in Playground."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab verwendet Apple Music, um den Apple Music-Katalog zu durchsuchen und die Wiedergabe zu steuern, wenn du das Musik-Werkzeug in Playground ausführst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab usa Apple Music para buscar en el catálogo de Apple Music y controlar la reproducción cuando ejecutas la herramienta Música en Playground."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilise Apple Music pour rechercher dans le catalogue Apple Music et contrôler la lecture lorsque vous exécutez l’outil Musique dans Playground."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilizza Apple Music per cercare nel catalogo di Apple Music e controllare la riproduzione quando esegui lo strumento Musica in Playground."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Labは、Playgroundでミュージックツールを実行する際に、Apple Musicカタログの検索および再生のコントロールを行うためにApple Musicを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab은 Playground에서 음악 도구를 실행할 때 Apple Music 카탈로그를 검색하고 재생을 제어하기 위해 Apple Music을 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Foundation Lab usa o Apple Music para pesquisar no catálogo do Apple Music e controlar a reprodução quando você executa a ferramenta Música no Playground."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你在 Playground 中运行音乐工具时，Foundation Lab 会使用 Apple Music 来搜索 Apple Music 曲库并控制播放。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你在 Playground 中執行「音樂」工具時，Foundation Lab 會使用 Apple Music 來搜尋 Apple Music 目錄並控制播放。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab использует Apple Music для поиска по каталогу Apple Music и управления воспроизведением при запуске инструмента «Музыка» в Playground."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab gebruikt Apple Music om de Apple Music-catalogus te doorzoeken en het afspelen te regelen wanneer je de Muziek-tool uitvoert in Playground."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab, Playground içinde Müzik aracını çalıştırdığınızda Apple Music kataloğunda arama yapmak ve oynatmayı denetlemek için Apple Music'i kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Foundation Lab خدمة Apple Music للبحث في كتالوج Apple Music والتحكم في التشغيل عند تشغيل أداة الموسيقى في Playground."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab menggunakan Apple Music untuk mencari katalog Apple Music dan mengontrol pemutaran saat Anda menjalankan alat Musik di Playground."
+          }
+        }
+      }
+    },
+    "NSCalendarsFullAccessUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab uses calendar access to read your events and create, update, or delete events with your confirmation when you run the Calendar tool in Playground."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab verwendet den Kalenderzugriff, um deine Termine zu lesen sowie nach deiner Bestätigung Termine zu erstellen, zu aktualisieren oder zu löschen, wenn du das Kalender-Werkzeug in Playground ausführst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab usa el acceso al calendario para leer tus eventos y crear, actualizar o eliminar eventos con tu confirmación cuando ejecutas la herramienta Calendario en Playground."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilise l’accès au calendrier pour lire vos événements et créer, modifier ou supprimer des événements avec votre confirmation lorsque vous exécutez l’outil Calendrier dans Playground."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilizza l'accesso al calendario per leggere i tuoi eventi e per creare, aggiornare o eliminare eventi previa tua conferma quando esegui lo strumento Calendario in Playground."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Labは、Playgroundでカレンダーツールを実行する際に、予定を読み取り、確認のうえで予定を作成、更新、または削除するためにカレンダーへのアクセスを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab은 Playground에서 캘린더 도구를 실행할 때 일정을 읽고 사용자의 확인을 거쳐 일정을 생성, 수정 또는 삭제하기 위해 캘린더 접근 권한을 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Foundation Lab usa o acesso ao calendário para ler seus eventos e criar, atualizar ou apagar eventos com a sua confirmação quando você executa a ferramenta Calendário no Playground."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你在 Playground 中运行日历工具时，Foundation Lab 会使用日历访问权限来读取日程，并在获得你确认后创建、更新或删除日程。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你在 Playground 中執行「行事曆」工具時，Foundation Lab 會取用行事曆來讀取你的行程，並在經你確認後建立、更新或刪除行程。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab использует доступ к календарю для чтения ваших событий, а также для создания, обновления или удаления событий с вашего подтверждения при запуске инструмента «Календарь» в Playground."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab gebruikt toegang tot je agenda om je activiteiten te lezen en met jouw bevestiging activiteiten aan te maken, bij te werken of te verwijderen wanneer je de Agenda-tool uitvoert in Playground."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab, Playground içinde Takvim aracını çalıştırdığınızda etkinliklerinizi okumak ve onayınızla etkinlik oluşturmak, güncellemek veya silmek için takvim erişimini kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Foundation Lab صلاحية الوصول إلى التقويم لقراءة أحداثك، وإنشاء الأحداث أو تحديثها أو حذفها بعد تأكيدك عند تشغيل أداة التقويم في Playground."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab menggunakan akses kalender untuk membaca acara Anda serta membuat, memperbarui, atau menghapus acara dengan konfirmasi Anda saat Anda menjalankan alat Kalender di Playground."
+          }
+        }
+      }
+    },
+    "NSContactsUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab uses contacts access to search contacts and create new contacts with your confirmation when you run the Contacts tool in Playground."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab verwendet den Kontaktezugriff, um Kontakte zu durchsuchen und nach deiner Bestätigung neue Kontakte zu erstellen, wenn du das Kontakte-Werkzeug in Playground ausführst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab usa el acceso a contactos para buscar contactos y crear nuevos con tu confirmación cuando ejecutas la herramienta Contactos en Playground."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilise l’accès aux contacts pour rechercher des contacts et en créer de nouveaux avec votre confirmation lorsque vous exécutez l’outil Contacts dans Playground."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilizza l'accesso ai contatti per cercare contatti e crearne di nuovi previa tua conferma quando esegui lo strumento Contatti in Playground."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Labは、Playgroundで連絡先ツールを実行する際に、連絡先を検索し、確認のうえで新しい連絡先を作成するために連絡先へのアクセスを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab은 Playground에서 연락처 도구를 실행할 때 연락처를 검색하고 사용자의 확인을 거쳐 새 연락처를 생성하기 위해 연락처 접근 권한을 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Foundation Lab usa o acesso aos contatos para pesquisar contatos e criar novos contatos com a sua confirmação quando você executa a ferramenta Contatos no Playground."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你在 Playground 中运行通讯录工具时，Foundation Lab 会使用通讯录访问权限来搜索联系人，并在获得你确认后创建新联系人。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你在 Playground 中執行「聯絡人」工具時，Foundation Lab 會取用聯絡人來搜尋聯絡人，並在經你確認後建立新聯絡人。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab использует доступ к контактам для поиска контактов и создания новых контактов с вашего подтверждения при запуске инструмента «Контакты» в Playground."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab gebruikt toegang tot je contacten om contacten te zoeken en met jouw bevestiging nieuwe contacten aan te maken wanneer je de Contacten-tool uitvoert in Playground."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab, Playground içinde Kişiler aracını çalıştırdığınızda kişileri aramak ve onayınızla yeni kişiler oluşturmak için kişiler erişimini kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Foundation Lab صلاحية الوصول إلى جهات الاتصال للبحث في جهات الاتصال وإنشاء جهات اتصال جديدة بعد تأكيدك عند تشغيل أداة جهات الاتصال في Playground."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab menggunakan akses kontak untuk mencari kontak dan membuat kontak baru dengan konfirmasi Anda saat Anda menjalankan alat Kontak di Playground."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab reads your authorized Health data—including steps, heart rate, sleep, active energy, distance, and workouts—to display in the Health dashboard and answer your questions in Health Chat and Playground."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab liest deine freigegebenen Gesundheitsdaten – darunter Schritte, Herzfrequenz, Schlaf, Aktivitätsenergie, Strecke und Workouts –, um sie im Health-Dashboard anzuzeigen und deine Fragen im Gesundheitschat und in Playground zu beantworten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab lee tus datos de Salud autorizados —incluidos pasos, frecuencia cardíaca, sueño, energía activa, distancia y entrenamientos— para mostrarlos en el panel de Salud y responder a tus preguntas en Chat de salud y Playground."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab lit vos données Santé autorisées — notamment les pas, la fréquence cardiaque, le sommeil, l’énergie active, la distance et les entraînements — pour les afficher dans le tableau de bord Santé et répondre à vos questions dans le chat Santé et Playground."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab legge i tuoi dati di Salute autorizzati — inclusi passi, frequenza cardiaca, sonno, energia attiva, distanza e allenamenti — per mostrarli nella dashboard Salute e rispondere alle tue domande nella Chat Salute e in Playground."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Labは、ヘルスダッシュボードに表示したり、ヘルスチャットやPlaygroundでの質問に回答したりするために、歩数、心拍数、睡眠、アクティブエネルギー、移動距離、ワークアウトなど、許可されたヘルスケアデータを読み取ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab은 걸음 수, 심박수, 수면, 활동 에너지, 거리 및 운동 등 권한이 부여된 건강 데이터를 읽어 건강 대시보드에 표시하고 건강 채팅과 Playground에서 질문에 답변합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Foundation Lab lê os seus dados de Saúde autorizados — incluindo passos, frequência cardíaca, sono, energia ativa, distância e treinos — para exibi-los no painel de Saúde e responder às suas perguntas no Chat de Saúde e no Playground."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab 会读取你已授权的健康数据（包括步数、心率、睡眠、活动能量、距离和体能训练），以便在健康面板中显示，并在健康对话和 Playground 中回答你的问题。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab 會讀取你已授權的健康資料（包含步數、心率、睡眠、活動能量、距離與體能訓練），以顯示於「健康」儀表板中，並在健康聊天與 Playground 中回答你的問題。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab считывает разрешённые вами данные о здоровье — включая шаги, пульс, сон, активную энергию, дистанцию и тренировки — для отображения на панели «Здоровье» и ответов на ваши вопросы в «Чате о здоровье» и Playground."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab leest je geautoriseerde gezondheidsgegevens — waaronder stappen, hartslag, slaap, actieve energie, afstand en work-outs — om deze weer te geven in het Gezondheidsdashboard en je vragen te beantwoorden in Gezondheidschat en Playground."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab, Sağlık kontrol panelinde göstermek ve Sağlık Sohbeti ile Playground'daki sorularınızı yanıtlamak için adımlar, kalp atış hızı, uyku, aktif enerji, mesafe ve antrenmanlar dahil yetki verdiğiniz Sağlık verilerinizi okur."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرأ Foundation Lab بياناتك الصحية المصرّح بها — بما في ذلك الخطوات، ومعدل نبض القلب، والنوم، والطاقة النشطة، والمسافة، والتمارين — لعرضها في لوحة الصحة والإجابة عن أسئلتك في دردشة الصحة وPlayground."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab membaca data Kesehatan Anda yang diizinkan—termasuk langkah, detak jantung, tidur, energi aktif, jarak, dan olahraga—untuk ditampilkan di dasbor Kesehatan serta menjawab pertanyaan Anda di Obrolan Kesehatan dan Playground."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab uses your current location when you run the Location tool in Playground to look up addresses, calculate distances, and find nearby places."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab verwendet deinen aktuellen Standort, wenn du das Standort-Werkzeug in Playground ausführst, um Adressen nachzuschlagen, Entfernungen zu berechnen und Orte in der Nähe zu finden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab usa tu ubicación actual cuando ejecutas la herramienta Ubicación en Playground para buscar direcciones, calcular distancias y encontrar lugares cercanos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilise votre position actuelle lorsque vous exécutez l’outil Localisation dans Playground afin de rechercher des adresses, calculer des distances et trouver des lieux à proximité."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilizza la tua posizione attuale quando esegui lo strumento Posizione in Playground per cercare indirizzi, calcolare distanze e trovare luoghi nelle vicinanze."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Labは、Playgroundで位置情報ツールを実行する際に、住所の検索、距離の計算、および周辺の場所の検索を行うために現在地を使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab은 Playground에서 위치 도구를 실행할 때 주소를 조회하고 거리를 계산하며 주변 장소를 찾기 위해 현재 위치를 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Foundation Lab usa sua localização atual quando você executa a ferramenta Localização no Playground para consultar endereços, calcular distâncias e encontrar lugares próximos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你在 Playground 中运行位置工具时，Foundation Lab 会使用你的当前位置来查询地址、计算距离以及查找附近地点。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你在 Playground 中執行「位置」工具時，Foundation Lab 會使用你目前的位置來查詢地址、計算距離及尋找附近地點。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab использует вашу текущую геопозицию при запуске инструмента «Геопозиция» в Playground для поиска адресов, расчёта расстояний и поиска мест поблизости."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab gebruikt je huidige locatie wanneer je de Locatie-tool uitvoert in Playground om adressen op te zoeken, afstanden te berekenen en plaatsen in de buurt te vinden."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab, Playground içinde Konum aracını çalıştırdığınızda adresleri aramak, mesafeleri hesaplamak ve yakındaki yerleri bulmak için geçerli konumunuzu kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Foundation Lab موقعك الحالي عند تشغيل أداة الموقع في Playground للبحث عن العناوين، وحساب المسافات، والعثور على الأماكن القريبة."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab menggunakan lokasi Anda saat ini ketika Anda menjalankan alat Lokasi di Playground untuk mencari alamat, menghitung jarak, dan menemukan tempat terdekat."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab uses the microphone to transcribe voice input in Playground."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab verwendet das Mikrofon, um Spracheingaben in Playground zu transkribieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab usa el micrófono para transcribir la entrada de voz en Playground."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilise le microphone pour transcrire la saisie vocale dans Playground."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilizza il microfono per trascrivere l'input vocale in Playground."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Labは、Playgroundでの音声入力を文字起こしするためにマイクを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab은 Playground에서 음성 입력을 텍스트로 변환하기 위해 마이크를 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Foundation Lab usa o microfone para transcrever a entrada por voz no Playground."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab 会使用麦克风在 Playground 中转写语音输入。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab 會使用麥克風在 Playground 中將語音輸入轉錄為文字。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab использует микрофон для транскрибации голосового ввода в Playground."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab gebruikt de microfoon om spraakinvoer in Playground te transcriberen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab, Playground'daki sesli girişi metne dönüştürmek için mikrofonu kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Foundation Lab الميكروفون لتفريغ الإدخال الصوتي نصيًا في Playground."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab menggunakan mikrofon untuk mentranskripsikan input suara di Playground."
+          }
+        }
+      }
+    },
+    "NSRemindersFullAccessUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab uses reminders access to read your reminders and create, update, or complete reminders with your confirmation when you run the Reminders tool in Playground or Shortcuts."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab verwendet den Zugriff auf Erinnerungen, um deine Erinnerungen zu lesen sowie nach deiner Bestätigung Erinnerungen zu erstellen, zu aktualisieren oder abzuschließen, wenn du das Erinnerungen-Werkzeug in Playground oder Shortcuts ausführst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab usa el acceso a recordatorios para leer tus recordatorios y crear, actualizar o completar recordatorios con tu confirmación cuando ejecutas la herramienta Recordatorios en Playground o Shortcuts."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilise l’accès aux rappels pour lire vos rappels et créer, modifier ou terminer des rappels avec votre confirmation lorsque vous exécutez l’outil Rappels dans Playground ou Shortcuts."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilizza l'accesso ai promemoria per leggere i tuoi promemoria e per crearli, aggiornarli o completarli previa tua conferma quando esegui lo strumento Promemoria in Playground o Shortcuts."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Labは、PlaygroundまたはShortcutsでリマインダーツールを実行する際に、リマインダーを読み取り、確認のうえでリマインダーを作成、更新、または完了するためにリマインダーへのアクセスを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab은 Playground 또는 Shortcuts에서 미리 알림 도구를 실행할 때 미리 알림을 읽고 사용자의 확인을 거쳐 미리 알림을 생성, 수정 또는 완료하기 위해 미리 알림 접근 권한을 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Foundation Lab usa o acesso aos lembretes para ler seus lembretes e criar, atualizar ou concluir lembretes com a sua confirmação quando você executa a ferramenta Lembretes no Playground ou no Shortcuts."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你在 Playground 或 Shortcuts 中运行提醒事项工具时，Foundation Lab 会使用提醒事项访问权限来读取提醒事项，并在获得你确认后创建、更新或完成提醒事项。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你在 Playground 或 Shortcuts 中執行「提醒事項」工具時，Foundation Lab 會取用提醒事項來讀取你的提醒事項，並在經你確認後建立、更新或完成提醒事項。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab использует доступ к напоминаниям для чтения ваших напоминаний, а также для создания, обновления или завершения напоминаний с вашего подтверждения при запуске инструмента «Напоминания» в Playground или Shortcuts."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab gebruikt toegang tot je herinneringen om je herinneringen te lezen en met jouw bevestiging herinneringen aan te maken, bij te werken of te voltooien wanneer je de Herinneringen-tool uitvoert in Playground of Shortcuts."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab, Playground veya Shortcuts içinde Anımsatıcılar aracını çalıştırdığınızda anımsatıcılarınızı okumak ve onayınızla anımsatıcı oluşturmak, güncellemek veya tamamlamak için anımsatıcılar erişimini kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Foundation Lab صلاحية الوصول إلى التذكيرات لقراءة تذكيراتك، وإنشاء التذكيرات أو تحديثها أو إكمالها بعد تأكيدك عند تشغيل أداة التذكيرات في Playground أو Shortcuts."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab menggunakan akses pengingat untuk membaca pengingat Anda serta membuat, memperbarui, atau menyelesaikan pengingat dengan konfirmasi Anda saat Anda menjalankan alat Pengingat di Playground atau Shortcuts."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab uses speech recognition to turn Playground voice input into text."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab verwendet die Spracherkennung, um Spracheingaben in Playground in Text umzuwandeln."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab usa el reconocimiento de voz para convertir en texto la entrada de voz de Playground."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilise la reconnaissance vocale pour convertir la saisie vocale de Playground en texte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab utilizza il riconoscimento vocale per trasformare in testo l'input vocale di Playground."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Labは、Playgroundでの音声入力をテキストに変換するために音声認識を使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab은 Playground 음성 입력을 텍스트로 변환하기 위해 음성 인식을 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Foundation Lab usa o reconhecimento de fala para transformar a entrada por voz do Playground em texto."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab 会使用语音识别将 Playground 中的语音输入转换为文本。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab 會使用語音辨識將 Playground 中的語音輸入轉換為文字。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab использует распознавание речи для преобразования голосового ввода из Playground в текст."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab gebruikt spraakherkenning om spraakinvoer in Playground om te zetten in tekst."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab, Playground sesli girişini metne dönüştürmek için konuşma tanımayı kullanır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Foundation Lab ميزة التعرّف على الكلام لتحويل الإدخال الصوتي في Playground إلى نص."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foundation Lab menggunakan pengenalan ucapan untuk mengubah input suara Playground menjadi teks."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
