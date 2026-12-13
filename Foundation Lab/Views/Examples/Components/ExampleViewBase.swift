@@ -17,6 +17,7 @@ struct ExampleViewBase<Content: View>: View {
   let codeExample: String?
   let runLabel: String
   let showsPrompt: Bool
+  let requiresOnDeviceModel: Bool
   let promptTitle: LocalizedStringKey
   let promptPlaceholder: LocalizedStringKey
   let onRun: () async -> Void
@@ -33,6 +34,7 @@ struct ExampleViewBase<Content: View>: View {
     codeExample: String? = nil,
     runLabel: String = "Run",
     showsPrompt: Bool = true,
+    requiresOnDeviceModel: Bool = true,
     promptTitle: LocalizedStringKey = "Prompt",
     promptPlaceholder: LocalizedStringKey = "Enter a prompt",
     onRun: @escaping () async -> Void,
@@ -47,6 +49,7 @@ struct ExampleViewBase<Content: View>: View {
     self.codeExample = codeExample
     self.runLabel = runLabel
     self.showsPrompt = showsPrompt
+    self.requiresOnDeviceModel = requiresOnDeviceModel
     self.promptTitle = promptTitle
     self.promptPlaceholder = promptPlaceholder
     self.onRun = onRun
@@ -60,6 +63,10 @@ struct ExampleViewBase<Content: View>: View {
         Text(LocalizedStringKey(description))
           .font(.subheadline)
           .foregroundStyle(.secondary)
+
+        if requiresOnDeviceModel {
+          ModelAvailabilityBanner()
+        }
 
         if showsPrompt {
           promptSection

@@ -150,7 +150,7 @@ private extension ToolCallingModeLabViewModel {
                 guard !Task.isCancelled else { return }
                 guard activeRunID == id else { return }
                 update(mode: mode) { result in
-                    result.state = .failed(error.localizedDescription)
+                    result.state = .failed(FoundationModelsErrorHandler.handleError(error))
                 }
             }
         }

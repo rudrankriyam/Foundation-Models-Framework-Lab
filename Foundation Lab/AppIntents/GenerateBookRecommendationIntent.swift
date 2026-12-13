@@ -31,16 +31,18 @@ struct GenerateBookRecommendationIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        let response = try await GenerateBookRecommendationUseCase().execute(
-            GenerateBookRecommendationRequest(
-                prompt: prompt,
-                systemPrompt: systemPrompt,
-                context: FoundationModelInvocationContext(
-                    source: .appIntent,
-                    localeIdentifier: Locale.current.identifier
+        let response = try await ModelAvailabilitySupport.performOnDevice {
+            try await GenerateBookRecommendationUseCase().execute(
+                GenerateBookRecommendationRequest(
+                    prompt: prompt,
+                    systemPrompt: systemPrompt,
+                    context: FoundationModelInvocationContext(
+                        source: .appIntent,
+                        localeIdentifier: Locale.current.identifier
+                    )
                 )
             )
-        )
+        }
 
         return .result(value: response.recommendation.plainTextSummary)
     }

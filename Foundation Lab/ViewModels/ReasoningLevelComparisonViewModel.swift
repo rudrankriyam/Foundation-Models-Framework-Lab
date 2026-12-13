@@ -165,7 +165,7 @@ private extension ReasoningLevelComparisonViewModel {
                 guard !Task.isCancelled else { return }
                 guard activeRunID == id else { return }
                 update(level: level) { result in
-                    result.state = .failed(error.localizedDescription)
+                    result.state = .failed(FoundationModelsErrorHandler.handleError(error))
                 }
             }
         }

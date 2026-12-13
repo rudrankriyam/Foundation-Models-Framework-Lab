@@ -44,10 +44,7 @@ struct FoundationModelsErrorHandler: Sendable {
                 details: context.debugDescription
             )
         case .assetsUnavailable(let context):
-            return detailedMessage(
-                String(localized: "The model isn’t ready. Wait for Apple Intelligence to finish downloading, then try again."),
-                details: context.debugDescription
-            )
+            return assetsUnavailableMessage(context: context)
         case .guardrailViolation(let context):
             return detailedMessage(
                 String(localized: "The request or response triggered a safety guardrail. Revise the prompt and try again."),
@@ -141,6 +138,18 @@ struct FoundationModelsErrorHandler: Sendable {
         }
 
         return String(localized: "Something went wrong. \(error.localizedDescription)")
+    }
+
+    private static func assetsUnavailableMessage(
+        context: LanguageModelSession.GenerationError.Context
+    ) -> String {
+        if let unavailabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            return unavailabilityMessage
+        }
+        return detailedMessage(
+            String(localized: "The model isn’t ready. Wait for Apple Intelligence to finish downloading, then try again."),
+            details: context.debugDescription
+        )
     }
 
     private static func detailedMessage(_ message: String, details: String) -> String {

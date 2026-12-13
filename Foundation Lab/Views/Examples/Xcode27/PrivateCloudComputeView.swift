@@ -158,6 +158,18 @@ private extension PrivateCloudComputeView {
         let quotaUsage = model.quotaUsage
         let quotaText = quotaDescription(quotaUsage)
 
+        guard model.isAvailable else {
+            report = PrivateCloudComputeReport(
+                availability: availabilityText,
+                isAvailable: false,
+                contextSize: nil,
+                quota: quotaText,
+                quotaLimitReached: quotaUsage.isLimitReached,
+                supportedLanguages: String(localized: "Unavailable")
+            )
+            return
+        }
+
         do {
             let runtimeDetails = try await runtimeDetails(for: model)
             guard inspectionID == id else { return }

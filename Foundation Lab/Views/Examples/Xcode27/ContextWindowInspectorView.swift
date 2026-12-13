@@ -25,13 +25,19 @@ struct ContextWindowInspectorView: View {
     @State private var errorMessage: String?
     @State private var measurementID = UUID()
 
-    private var maxContextSize: Int { SystemLanguageModel.default.contextSize }
+    private var maxContextSize: Int {
+        let size = SystemLanguageModel.default.contextSize
+        return size > 0 ? size : AppConfiguration.TokenManagement.defaultMaxTokens
+    }
 
     private var totalTokens: Int {
         Int(instructionsTokens + promptTokens + schemaTokens + toolTokens + historyTokens + responseReserveTokens)
     }
 
-    private var usageFraction: Double { min(Double(totalTokens) / Double(maxContextSize), 1) }
+    private var usageFraction: Double {
+        guard maxContextSize > 0 else { return 0 }
+        return min(Double(totalTokens) / Double(maxContextSize), 1)
+    }
 
     var body: some View {
         ExampleViewBase(
@@ -193,6 +199,12 @@ private extension ContextWindowInspectorView {
             return
         }
 
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            guard measurementID == id else { return }
+            errorMessage = availabilityMessage
+            return
+        }
+
         do {
             let count = try await SystemLanguageModel.default.tokenCount(for: prompt)
             try Task.checkCancellation()
@@ -203,7 +215,7 @@ private extension ContextWindowInspectorView {
             return
         } catch {
             guard measurementID == id, currentPrompt == prompt else { return }
-            errorMessage = error.localizedDescription
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
     }
 

@@ -24,6 +24,7 @@ struct RAGChatView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.large) {
+                ModelAvailabilityBanner()
                 documentsSection
                 questionSection
 

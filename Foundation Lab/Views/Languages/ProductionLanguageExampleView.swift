@@ -25,6 +25,8 @@ struct ProductionLanguageExampleView: View {
                 Text("Adapt a structured model response to the device language while keeping one typed result.")
                     .foregroundStyle(.secondary)
 
+                ModelAvailabilityBanner()
+
                 Label(
                     "Values are estimates from your description. This example does not read Health data or provide medical guidance.",
                     systemImage: "info.circle"
@@ -169,6 +171,11 @@ struct ProductionLanguageExampleView: View {
 
     @MainActor
     private func analyzeNutrition() async {
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            errorMessage = availabilityMessage
+            return
+        }
+
         isRunning = true
         errorMessage = nil
         nutritionResult = nil
@@ -187,9 +194,7 @@ struct ProductionLanguageExampleView: View {
             nutritionResult = response.analysis
 
         } catch {
-            errorMessage = String(
-                localized: "The estimate couldn’t be generated. \(error.localizedDescription)"
-            )
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
 
         isRunning = false

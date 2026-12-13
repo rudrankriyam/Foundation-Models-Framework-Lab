@@ -21,16 +21,18 @@ struct AnalyzeNutritionIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
         let trimmedResponseLanguage = responseLanguage?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let response = try await AnalyzeNutritionUseCase().execute(
-            AnalyzeNutritionRequest(
-                foodDescription: mealDescription,
-                responseLanguage: trimmedResponseLanguage.isEmpty ? "English" : trimmedResponseLanguage,
-                context: FoundationModelInvocationContext(
-                    source: .appIntent,
-                    localeIdentifier: Locale.current.identifier
+        let response = try await ModelAvailabilitySupport.performOnDevice {
+            try await AnalyzeNutritionUseCase().execute(
+                AnalyzeNutritionRequest(
+                    foodDescription: mealDescription,
+                    responseLanguage: trimmedResponseLanguage.isEmpty ? "English" : trimmedResponseLanguage,
+                    context: FoundationModelInvocationContext(
+                        source: .appIntent,
+                        localeIdentifier: Locale.current.identifier
+                    )
                 )
             )
-        )
+        }
 
         return .result(value: response.analysis.insights)
     }

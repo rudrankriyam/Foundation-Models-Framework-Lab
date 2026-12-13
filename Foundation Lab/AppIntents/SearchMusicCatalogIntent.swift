@@ -17,15 +17,17 @@ struct SearchMusicCatalogIntent: AppIntent {
     var query: String
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        let response = try await SearchMusicCatalogUseCase().execute(
-            SearchMusicCatalogRequest(
-                query: query,
-                context: FoundationModelInvocationContext(
-                    source: .appIntent,
-                    localeIdentifier: Locale.current.identifier
+        let response = try await ModelAvailabilitySupport.performOnDevice {
+            try await SearchMusicCatalogUseCase().execute(
+                SearchMusicCatalogRequest(
+                    query: query,
+                    context: FoundationModelInvocationContext(
+                        source: .appIntent,
+                        localeIdentifier: Locale.current.identifier
+                    )
                 )
             )
-        )
+        }
 
         return .result(value: response.content)
     }

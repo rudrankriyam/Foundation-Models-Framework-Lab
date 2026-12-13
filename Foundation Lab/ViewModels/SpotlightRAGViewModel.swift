@@ -167,9 +167,9 @@ private extension SpotlightRAGViewModel {
             }
         }
 
-        guard SystemLanguageModel.default.isAvailable else {
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
             guard activeRunID == id else { return }
-            errorMessage = String(localized: "The on-device system language model is unavailable.")
+            errorMessage = availabilityMessage
             return
         }
 
@@ -195,7 +195,7 @@ private extension SpotlightRAGViewModel {
             return
         } catch {
             guard activeRunID == id else { return }
-            errorMessage = error.localizedDescription
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
     }
 

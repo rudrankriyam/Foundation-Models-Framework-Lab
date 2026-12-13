@@ -9,14 +9,14 @@ import FoundationModels
 
 enum SessionObservabilityRunner {
     enum RunError: LocalizedError {
-        case modelUnavailable
+        case modelUnavailable(String)
         case toolCallingUnavailable
         case emptyTranscript
 
         var errorDescription: String? {
             switch self {
-            case .modelUnavailable:
-                String(localized: "The on-device system language model is unavailable.")
+            case .modelUnavailable(let message):
+                message
             case .toolCallingUnavailable:
                 String(localized: "This system language model does not support tool calling, which this lab requires.")
             case .emptyTranscript:
@@ -34,8 +34,8 @@ enum SessionObservabilityRunner {
         requestsReasoning: Bool = false
     ) async throws -> SessionTranscriptSnapshot {
         let model = SystemLanguageModel.default
-        guard model.isAvailable else {
-            throw RunError.modelUnavailable
+        if let message = ModelAvailabilitySupport.onDeviceUnavailabilityMessage(for: model.availability) {
+            throw RunError.modelUnavailable(message)
         }
         guard model.capabilities.contains(.toolCalling) else {
             throw RunError.toolCallingUnavailable

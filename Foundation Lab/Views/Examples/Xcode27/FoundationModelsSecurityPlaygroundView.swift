@@ -23,6 +23,7 @@ struct FoundationModelsSecurityPlaygroundView: View {
                 for: toolAccess,
                 requiresApproval: requiresApproval
             ),
+            requiresOnDeviceModel: false,
             onRun: inspectPolicy,
             onReset: reset
         ) {

@@ -24,6 +24,8 @@ struct MultilingualResponsesView: View {
                 Text("Run the same task in several supported languages and compare the model’s responses.")
                     .foregroundStyle(.secondary)
 
+                ModelAvailabilityBanner()
+
                 ToolExecuteButton(
                     "Generate Responses",
                     systemImage: "character.bubble",
@@ -110,6 +112,11 @@ for prompt in prompts {
 
     @MainActor
     private func generateMultilingualResponses() async {
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            errorMessage = availabilityMessage
+            return
+        }
+
         isRunning = true
         errorMessage = nil
         results = []
@@ -127,7 +134,7 @@ for prompt in prompts {
             results = result.responses
         } catch {
             guard !Task.isCancelled else { return }
-            errorMessage = error.localizedDescription
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
 
         isRunning = false

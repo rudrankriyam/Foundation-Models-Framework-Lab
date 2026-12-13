@@ -22,6 +22,8 @@ struct SessionManagementView: View {
                 Text("Use one session to switch languages while preserving the conversation’s context.")
                     .foregroundStyle(.secondary)
 
+                ModelAvailabilityBanner()
+
                 ToolExecuteButton(
                     "Run Conversation",
                     systemImage: "bubble.left.and.bubble.right",
@@ -106,6 +108,11 @@ let result = try await RunConversationUseCase().execute(
 
     @MainActor
     private func startMultilingualConversation() async {
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            errorMessage = availabilityMessage
+            return
+        }
+
         isRunning = true
         errorMessage = nil
         conversationResults = []
@@ -128,7 +135,7 @@ let result = try await RunConversationUseCase().execute(
             conversationResults = result.exchanges
         } catch {
             guard !Task.isCancelled else { return }
-            errorMessage = error.localizedDescription
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
 
         isRunning = false

@@ -191,10 +191,9 @@ private extension AdapterStudioViewModel {
         case .started(let prompt):
             state = .running(prompt: prompt)
         case .availabilityIssue(let source, let availability):
-            registerIssue(
-                for: source,
-                message: "Unavailable: \(String(describing: availability))"
-            )
+            let message = ModelAvailabilitySupport.onDeviceUnavailabilityMessage(for: availability)
+                ?? String(localized: "The on-device model is currently unavailable.")
+            registerIssue(for: source, message: message)
         case .token(let source, let text, let metrics):
             updateColumn(for: source, text: text, metrics: metrics)
         case .failed(let source, let error):

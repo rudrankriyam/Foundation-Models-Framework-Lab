@@ -73,7 +73,7 @@ final class TranscriptExplorerViewModel {
             return
         } catch {
             guard activeRunID == runID else { return }
-            errorMessage = error.localizedDescription
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
     }
 

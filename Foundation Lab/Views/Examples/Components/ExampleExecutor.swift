@@ -34,19 +34,9 @@ final class ExampleExecutor {
         successMessage: String? = nil,
         guardrails: FoundationModelGuardrails = .default
     ) async {
-        guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            errorMessage = String(localized: "Enter a prompt to run this example.")
-            return
-        }
-
+        guard prepareExecution(for: prompt) else { return }
         isRunning = true
         defer { isRunning = false }
-        errorMessage = nil
-        self.successMessage = nil
-        result = ""
-        lastTokenCount = nil
-
-        addToHistory(prompt)
 
         do {
             let response = try await generateTextUseCase.execute(
@@ -82,19 +72,9 @@ final class ExampleExecutor {
         instructions: String? = nil,
         formatter: @escaping (T) -> String
     ) async {
-        guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            errorMessage = String(localized: "Enter a prompt to run this example.")
-            return
-        }
-
+        guard prepareExecution(for: prompt) else { return }
         isRunning = true
         defer { isRunning = false }
-        errorMessage = nil
-        successMessage = nil
-        result = ""
-        lastTokenCount = nil
-
-        addToHistory(prompt)
 
         do {
             let response = try await FoundationModelStructuredGenerationUseCase<T>().execute(
@@ -123,19 +103,9 @@ final class ExampleExecutor {
         prompt: String,
         systemPrompt: String? = nil
     ) async {
-        guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            errorMessage = String(localized: "Enter a prompt to run this example.")
-            return
-        }
-
+        guard prepareExecution(for: prompt) else { return }
         isRunning = true
         defer { isRunning = false }
-        errorMessage = nil
-        successMessage = nil
-        result = ""
-        lastTokenCount = nil
-
-        addToHistory(prompt)
 
         do {
             let response = try await generateBookRecommendationUseCase.execute(
@@ -173,19 +143,9 @@ final class ExampleExecutor {
         instructions: String? = nil,
         onPartialResult: @escaping @MainActor @Sendable (String) -> Void
     ) async {
-        guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            errorMessage = String(localized: "Enter a prompt to run this example.")
-            return
-        }
-
+        guard prepareExecution(for: prompt) else { return }
         isRunning = true
         defer { isRunning = false }
-        errorMessage = nil
-        successMessage = nil
-        result = ""
-        lastTokenCount = nil
-
-        addToHistory(prompt)
 
         do {
             let response = try await streamTextGenerationUseCase.execute(
@@ -210,6 +170,25 @@ final class ExampleExecutor {
         } catch {
             errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
+    }
+
+    private func prepareExecution(for prompt: String) -> Bool {
+        guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            errorMessage = String(localized: "Enter a prompt to run this example.")
+            return false
+        }
+
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            errorMessage = availabilityMessage
+            return false
+        }
+
+        errorMessage = nil
+        successMessage = nil
+        result = ""
+        lastTokenCount = nil
+        addToHistory(prompt)
+        return true
     }
 
     @MainActor

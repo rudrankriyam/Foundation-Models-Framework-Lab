@@ -26,6 +26,7 @@ struct ModelRuntimeView: View {
             isRunning: isInspecting,
             errorMessage: errorMessage,
             codeExample: codeExample,
+            requiresOnDeviceModel: false,
             onRun: inspectRuntime,
             onReset: reset
         ) {
@@ -128,7 +129,9 @@ struct ModelRuntimeView: View {
         let availability = availabilityDescription(model.availability)
         let promptTokenDescription: String
 
-        if #available(iOS 26.4, macOS 26.4, visionOS 26.4, *) {
+        if !availability.isAvailable {
+            promptTokenDescription = String(localized: "Unavailable")
+        } else if #available(iOS 26.4, macOS 26.4, visionOS 26.4, *) {
             do {
                 let promptTokens = try await model.tokenCount(for: prompt)
                 try Task.checkCancellation()

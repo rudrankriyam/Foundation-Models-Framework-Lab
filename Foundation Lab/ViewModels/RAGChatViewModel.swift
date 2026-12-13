@@ -389,6 +389,12 @@ private extension RAGChatViewModel {
     }
 
     func generateAnswer(query: String, chunks: [RAGChunk], onUpdate: @escaping @MainActor (String) -> Void) async {
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            errorMessage = availabilityMessage
+            showError = true
+            return
+        }
+
         isGenerating = true
         defer { isGenerating = false }
         lastTokenCount = nil
@@ -423,7 +429,8 @@ private extension RAGChatViewModel {
                 return
             }
         } catch {
-            onUpdate(String(localized: "The model couldn’t answer from these sources. \(error.localizedDescription)"))
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
+            showError = true
         }
     }
 

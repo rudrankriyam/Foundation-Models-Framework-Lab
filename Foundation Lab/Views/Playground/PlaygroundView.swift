@@ -45,6 +45,12 @@ struct PlaygroundView: View {
                 tokenUsageFraction: viewModel.tokenUsageFraction
             )
 
+            if viewModel.selectedModelRuntime == .onDevice {
+                ModelAvailabilityBanner()
+                    .padding(.horizontal, Spacing.medium)
+                    .padding(.top, Spacing.small)
+            }
+
             PlaygroundTranscriptView(
                 viewModel: viewModel,
                 configuration: experimentStore.activeExperiment,

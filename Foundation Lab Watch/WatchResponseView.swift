@@ -58,8 +58,38 @@ struct WatchResponseView: View {
         } catch is CancellationError {
             return
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = friendlyMessage(for: error)
             hasCompleted = true
         }
+    }
+
+    private func friendlyMessage(for error: Error) -> String {
+        if let pccError = error as? PrivateCloudComputeLanguageModel.Error {
+            switch pccError {
+            case .networkFailure:
+                return String(localized: "Private Cloud Compute couldn’t connect. Check your network and try again.")
+            case .quotaLimitReached:
+                return String(localized: "Private Cloud Compute has reached its request limit. Try again later.")
+            case .serviceUnavailable:
+                return String(localized: "Private Cloud Compute is temporarily unavailable. Try again later.")
+            @unknown default:
+                return String(localized: "Private Cloud Compute couldn’t complete the request. Try again later.")
+            }
+        }
+
+        if let generationError = error as? LanguageModelSession.GenerationError {
+            switch generationError {
+            case .exceededContextWindowSize:
+                return String(localized: "This prompt was too long for the model context window.")
+            case .guardrailViolation, .refusal:
+                return String(localized: "The model declined this request. Try a different prompt.")
+            case .rateLimited:
+                return String(localized: "Too many requests right now. Try again in a moment.")
+            default:
+                return String(localized: "The model couldn’t generate a response. Try again later.")
+            }
+        }
+
+        return error.localizedDescription
     }
 }

@@ -20,6 +20,12 @@ extension ChatViewModel {
     }
 
     func startVoiceMode() async {
+        if let availabilityMessage = onDeviceAvailabilityMessage {
+            errorMessage = availabilityMessage
+            showError = true
+            return
+        }
+
         guard let startID = beginVoiceStart() else { return }
 
         let granted = await permissionManager.requestAllPermissions()
@@ -222,6 +228,10 @@ extension ChatViewModel {
     }
 
     func message(for error: Error) -> String {
+        if let availabilityMessage = onDeviceAvailabilityMessage {
+            return availabilityMessage
+        }
+
         let handledMessage = FoundationModelsErrorHandler.handleError(error)
         let opaqueFailure = handledMessage.contains("GenerationError error -1")
             || handledMessage.contains("LanguageModel-Error error -1")

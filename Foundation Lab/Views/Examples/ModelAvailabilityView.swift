@@ -10,9 +10,13 @@ import FoundationModelsKit
 import SwiftUI
 
 struct ModelAvailabilityView: View {
-  @State private var availabilityStatus = "Run the check to see whether the on-device model is ready."
+  @Environment(\.scenePhase) private var scenePhase
+  @State private var availabilityStatus = String(
+    localized: "Run the check to see whether the on-device model is ready."
+  )
   @State private var isChecking = false
   @State private var isAvailable: Bool?
+  @State private var unavailableReason: FoundationModelAvailabilityUnavailableReason?
 
   var body: some View {
     ExampleViewBase(
@@ -24,20 +28,30 @@ struct ModelAvailabilityView: View {
       codeExample: DefaultPrompts.modelAvailabilityCode,
       runLabel: "Check Availability",
       showsPrompt: false,
+      requiresOnDeviceModel: false,
       onRun: checkAvailability,
       onReset: resetStatus
     ) {
       VStack(spacing: Spacing.large) {
         GroupBox("Availability") {
-          HStack(alignment: .top, spacing: Spacing.medium) {
-            Image(systemName: availabilitySymbol)
-              .font(.title2)
-              .foregroundStyle(availabilityColor)
-              .accessibilityHidden(true)
+          VStack(alignment: .leading, spacing: Spacing.medium) {
+            HStack(alignment: .top, spacing: Spacing.medium) {
+              Image(systemName: availabilitySymbol)
+                .font(.title2)
+                .foregroundStyle(availabilityColor)
+                .accessibilityHidden(true)
 
-            Text(availabilityStatus)
-              .font(.body)
-              .frame(maxWidth: .infinity, alignment: .leading)
+              Text(availabilityStatus)
+                .font(.body)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            if unavailableReason == .appleIntelligenceNotEnabled {
+              Button("Open Settings") {
+                ModelAvailabilitySupport.openAppleIntelligenceSettings()
+              }
+              .buttonStyle(.borderedProminent)
+            }
           }
           .padding(.top, Spacing.small)
         }
@@ -63,6 +77,16 @@ struct ModelAvailabilityView: View {
         }
       }
     }
+    .task {
+      await checkAvailability()
+    }
+    .onChange(of: scenePhase) { _, newPhase in
+      if newPhase == .active {
+        Task {
+          await checkAvailability()
+        }
+      }
+    }
   }
 
   private func checkAvailability() async {
@@ -72,33 +96,41 @@ struct ModelAvailabilityView: View {
 
     let availability = FoundationModelAvailabilityUseCase().execute()
     isAvailable = availability.isAvailable
+    unavailableReason = availability.reason
     availabilityStatus = availabilityMessage(for: availability)
   }
 
   private func resetStatus() {
-    availabilityStatus = "Run the check to see whether the on-device model is ready."
+    availabilityStatus = String(localized: "Run the check to see whether the on-device model is ready.")
     isAvailable = nil
+    unavailableReason = nil
     isChecking = false // Also reset the checking state
   }
 
   private func availabilityMessage(for result: FoundationModelAvailability) -> String {
     guard !result.isAvailable else {
-      return "Apple Intelligence is available and the on-device model is ready."
+      return String(localized: "Apple Intelligence is available and the on-device model is ready.")
     }
 
     switch result.reason {
     case .deviceNotEligible:
-      return "Apple Intelligence is not available because this device is not eligible. "
-        + "Foundation Lab requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ "
-        + "on supported Apple Intelligence hardware."
+      return String(
+        localized: """
+        Apple Intelligence is not available because this device is not eligible. Foundation Lab requires \
+        iOS 26.0+, macOS 26.0+, or visionOS 26.0+ on supported Apple Intelligence hardware.
+        """
+      )
     case .appleIntelligenceNotEnabled:
-      return "Apple Intelligence is not enabled. Turn it on in Settings, then try again."
+      return String(localized: "Apple Intelligence is not enabled. Turn it on in Settings, then try again.")
     case .modelNotReady:
-      return "The on-device model is still downloading. Wait for it to finish, then check again."
+      return String(localized: "The on-device model is still downloading. Wait for it to finish, then check again.")
     case .unknown, .none:
-      return "Apple Intelligence is not available on this device right now. "
-        + "This feature requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ "
-        + "and a compatible Apple device with Apple Intelligence enabled."
+      return String(
+        localized: """
+        Apple Intelligence is not available on this device right now. This feature requires iOS 26.0+, \
+        macOS 26.0+, or visionOS 26.0+ and a compatible Apple device with Apple Intelligence enabled.
+        """
+      )
     }
   }
 

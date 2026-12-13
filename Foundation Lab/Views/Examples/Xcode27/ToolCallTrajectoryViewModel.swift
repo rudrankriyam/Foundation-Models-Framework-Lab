@@ -90,7 +90,7 @@ final class ToolCallTrajectoryViewModel {
             return
         } catch {
             guard activeRunID == runID else { return }
-            errorMessage = error.localizedDescription
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
     }
 

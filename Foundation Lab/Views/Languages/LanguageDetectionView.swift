@@ -22,11 +22,21 @@ struct LanguageDetectionView: View {
                     ProgressView("Checking language support…")
                         .frame(maxWidth: .infinity, minHeight: 160)
                 } else if languageService.supportedLanguages.isEmpty {
-                    ContentUnavailableView(
-                        "No Languages Reported",
-                        systemImage: "character.book.closed",
-                        description: Text("Refresh to ask the current runtime again.")
-                    )
+                    ContentUnavailableView {
+                        Label("No Languages Reported", systemImage: "character.book.closed")
+                    } description: {
+                        Text(
+                            ModelAvailabilitySupport.onDeviceUnavailabilityMessage()
+                                ?? String(localized: "Refresh to ask the current runtime again.")
+                        )
+                    } actions: {
+                        if ModelAvailabilitySupport.isAppleIntelligenceDisabled {
+                            Button("Open Settings") {
+                                ModelAvailabilitySupport.openAppleIntelligenceSettings()
+                            }
+                            .buttonStyle(.borderedProminent)
+                        }
+                    }
                 } else {
                     languageListSection
                 }

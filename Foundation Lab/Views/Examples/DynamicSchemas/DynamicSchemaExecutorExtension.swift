@@ -24,6 +24,11 @@ extension ExampleExecutor {
 
     /// Execute a custom async operation and capture the result
     func execute(_ operation: @escaping () async throws -> String) async {
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            errorMessage = availabilityMessage
+            return
+        }
+
         isRunning = true
         defer { isRunning = false }
         errorMessage = nil
@@ -70,6 +75,11 @@ extension ExampleExecutor {
         generationOptions: FoundationModelGenerationOptions? = nil,
         formatter: @escaping (GeneratedContent) -> String
     ) async {
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            errorMessage = availabilityMessage
+            return
+        }
+
         isRunning = true
         defer { isRunning = false }
         errorMessage = nil

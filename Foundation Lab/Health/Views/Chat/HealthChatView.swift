@@ -27,6 +27,9 @@ struct HealthChatView: View {
                     maxContextSize: viewModel.maxContextSize,
                     tokenUsageFraction: viewModel.tokenUsageFraction
                 )
+                ModelAvailabilityBanner()
+                    .padding(.horizontal, Spacing.medium)
+                    .padding(.top, Spacing.small)
                 messagesView
 
                 HealthChatInputView(

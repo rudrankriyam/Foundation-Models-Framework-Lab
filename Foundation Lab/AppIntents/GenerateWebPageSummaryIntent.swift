@@ -17,15 +17,17 @@ struct GenerateWebPageSummaryIntent: AppIntent {
     var url: String
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        let response = try await GenerateWebPageSummaryUseCase().execute(
-            GenerateWebPageSummaryRequest(
-                url: url,
-                context: FoundationModelInvocationContext(
-                    source: .appIntent,
-                    localeIdentifier: Locale.current.identifier
+        let response = try await ModelAvailabilitySupport.performOnDevice {
+            try await GenerateWebPageSummaryUseCase().execute(
+                GenerateWebPageSummaryRequest(
+                    url: url,
+                    context: FoundationModelInvocationContext(
+                        source: .appIntent,
+                        localeIdentifier: Locale.current.identifier
+                    )
                 )
             )
-        )
+        }
 
         return .result(value: response.content)
     }

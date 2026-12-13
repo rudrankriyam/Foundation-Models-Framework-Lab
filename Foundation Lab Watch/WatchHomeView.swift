@@ -7,6 +7,7 @@ import FoundationModels
 import SwiftUI
 
 struct WatchHomeView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @State private var model = PrivateCloudComputeLanguageModel()
     @State private var prompt = ""
 
@@ -17,6 +18,11 @@ struct WatchHomeView: View {
                 .navigationDestination(for: String.self) { prompt in
                     WatchResponseView(model: model, prompt: prompt)
                 }
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                model = PrivateCloudComputeLanguageModel()
+            }
         }
     }
 

@@ -17,6 +17,7 @@ struct RiskyToolConfirmationDemoView: View {
             description: String(localized: "Keep side-effect authorization inside app-owned tool code"),
             currentPrompt: $currentPrompt,
             codeExample: ToolApprovalCodeExample.source,
+            requiresOnDeviceModel: false,
             onRun: prepareReview,
             onReset: reset
         ) {

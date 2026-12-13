@@ -272,7 +272,7 @@ private extension ModelCompareEngine {
         } catch {
             guard !Task.isCancelled else { return .cancelled }
 
-            let errorDescription = error.localizedDescription
+            let errorDescription = FoundationModelsErrorHandler.handleError(error)
             logger.error(
                 "Streaming failed for \(source.displayName, privacy: .public): \(errorDescription, privacy: .public)"
             )

@@ -11,18 +11,24 @@ struct AdapterStudioContent: View {
 #if os(macOS)
         @Bindable var viewModel = viewModel
 
-        Group {
-            switch stage {
-            case .settings:
-                AdapterStudioSettingsView(viewModel: viewModel)
-            case .runs:
-                AdapterStudioRunsView(viewModel: viewModel)
-            case .evaluation:
-                AdapterStudioEvaluationView(viewModel: viewModel)
-            case .preview:
-                AdapterStudioPreviewView(viewModel: viewModel)
-            case .output:
-                AdapterStudioOutputView(viewModel: viewModel)
+        VStack(spacing: 0) {
+            ModelAvailabilityBanner()
+                .padding(.horizontal, Spacing.large)
+                .padding(.top, Spacing.medium)
+
+            Group {
+                switch stage {
+                case .settings:
+                    AdapterStudioSettingsView(viewModel: viewModel)
+                case .runs:
+                    AdapterStudioRunsView(viewModel: viewModel)
+                case .evaluation:
+                    AdapterStudioEvaluationView(viewModel: viewModel)
+                case .preview:
+                    AdapterStudioPreviewView(viewModel: viewModel)
+                case .output:
+                    AdapterStudioOutputView(viewModel: viewModel)
+                }
             }
         }
         .alert(

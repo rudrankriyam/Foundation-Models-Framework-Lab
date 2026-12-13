@@ -25,6 +25,8 @@ struct SpotlightRAGLiveView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
+                ModelAvailabilityBanner()
+
                 SpotlightRAGIndexSection(model: model)
                 SpotlightRAGConfigurationSection(model: model)
 

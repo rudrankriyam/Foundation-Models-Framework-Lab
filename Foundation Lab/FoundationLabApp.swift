@@ -13,6 +13,7 @@ import SwiftData
 
 @main
 struct FoundationLabApp: App {
+    @Environment(\.scenePhase) private var scenePhase
     @State private var unavailabilityReason: FoundationModelAvailabilityUnavailableReason?
     @State private var showModelUnavailableWarning = false
 
@@ -29,6 +30,11 @@ struct FoundationLabApp: App {
                 .onAppear {
                     FoundationLabAppShortcuts.updateAppShortcutParameters()
                     checkModelAvailability()
+                }
+                .onChange(of: scenePhase) { _, newPhase in
+                    if newPhase == .active {
+                        checkModelAvailability()
+                    }
                 }
                 .tint(.main)
                 .sheet(isPresented: $showModelUnavailableWarning) {

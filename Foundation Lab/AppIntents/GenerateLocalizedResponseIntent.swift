@@ -39,16 +39,18 @@ struct GenerateLocalizedResponseIntent: AppIntent {
             }
             .joined(separator: "\n\n")
 
-        let result = try await FoundationModelTextGenerationUseCase().execute(
-            FoundationModelTextGenerationRequest(
-                prompt: prompt,
-                systemPrompt: mergedSystemPrompt.isEmpty ? nil : mergedSystemPrompt,
-                context: FoundationModelInvocationContext(
-                    source: .appIntent,
-                    localeIdentifier: Locale.current.identifier
+        let result = try await ModelAvailabilitySupport.performOnDevice {
+            try await FoundationModelTextGenerationUseCase().execute(
+                FoundationModelTextGenerationRequest(
+                    prompt: prompt,
+                    systemPrompt: mergedSystemPrompt.isEmpty ? nil : mergedSystemPrompt,
+                    context: FoundationModelInvocationContext(
+                        source: .appIntent,
+                        localeIdentifier: Locale.current.identifier
+                    )
                 )
             )
-        )
+        }
 
         return .result(value: result.content)
     }

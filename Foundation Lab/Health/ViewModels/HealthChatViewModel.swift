@@ -146,6 +146,11 @@ final class HealthChatViewModel {
             responseTask = nil
         }
 
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            presentError(availabilityMessage, context: .response)
+            return
+        }
+
         do {
             await saveMessageToSession(content, isFromUser: true)
 
@@ -162,7 +167,6 @@ final class HealthChatViewModel {
             logger.error("Failed to generate response: \(error.localizedDescription, privacy: .public)")
             let errorText = FoundationModelsErrorHandler.handleError(error)
             presentError(errorText, context: .response)
-            await saveMessageToSession(errorText, isFromUser: false)
         }
     }
 

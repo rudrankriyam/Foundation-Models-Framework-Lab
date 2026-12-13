@@ -251,7 +251,7 @@ private extension ImageInputViewModel {
             return
         } catch {
             guard activeRunID == id, self.selection?.id == selection.id else { return }
-            errorMessage = error.localizedDescription
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
     }
 

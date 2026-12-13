@@ -93,12 +93,31 @@ struct UsagePerformanceTraceView: View {
             }
         }
 
+        guard validateRunPreconditions(id: id) else { return }
+
+        await executeTrace(prompt: prompt, id: id)
+    }
+
+    private func validateRunPreconditions(id: UUID) -> Bool {
         guard #available(iOS 27.0, macOS 27.0, visionOS 27.0, *) else {
-            guard runID == id else { return }
-            errorMessage = String(localized: "Response usage requires an OS 27 runtime.")
-            return
+            if runID == id {
+                errorMessage = String(localized: "Response usage requires an OS 27 runtime.")
+            }
+            return false
         }
 
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            if runID == id {
+                errorMessage = availabilityMessage
+            }
+            return false
+        }
+
+        return true
+    }
+
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+    private func executeTrace(prompt: String, id: UUID) async {
         do {
             let session = LanguageModelSession()
             let clock = ContinuousClock()
@@ -131,7 +150,7 @@ struct UsagePerformanceTraceView: View {
             return
         } catch {
             guard runID == id, currentPrompt == prompt else { return }
-            errorMessage = error.localizedDescription
+            errorMessage = FoundationModelsErrorHandler.handleError(error)
         }
     }
 

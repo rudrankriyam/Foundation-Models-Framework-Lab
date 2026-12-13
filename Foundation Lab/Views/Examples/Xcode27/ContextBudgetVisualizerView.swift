@@ -163,45 +163,59 @@ private extension ContextBudgetVisualizerView {
             }
         }
 
+        guard #available(iOS 26.4, macOS 26.4, visionOS 26.4, *) else {
+            measurementNote = String(
+                localized: "Model token counting requires version 26.4 or later; no estimates are shown."
+            )
+            return
+        }
+
+        if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
+            guard activeMeasurementID == measurementID, currentPrompt == prompt else { return }
+            errorMessage = availabilityMessage
+            measurementNote = availabilityMessage
+            return
+        }
+
+        await measureBudget(prompt: prompt, measurementID: measurementID)
+    }
+
+    @available(iOS 26.4, macOS 26.4, visionOS 26.4, *)
+    private func measureBudget(prompt: String, measurementID: UUID) async {
         do {
-            if #available(iOS 26.4, macOS 26.4, visionOS 26.4, *) {
-                let model = SystemLanguageModel.default
-                let promptTokens = try await model.tokenCount(for: Prompt(prompt))
-                var historyTokens: [String: Int] = [:]
+            let model = SystemLanguageModel.default
+            let promptTokens = try await model.tokenCount(for: Prompt(prompt))
+            var historyTokens: [String: Int] = [:]
 
-                for sample in ContextBudgetSimulation.entriesToMeasure {
-                    try Task.checkCancellation()
-                    historyTokens[sample.id] = try await model.tokenCount(for: sample.transcriptEntries)
-                }
-
-                guard let contextSize = try await readyContextSize(for: model) else {
-                    guard activeMeasurementID == measurementID, currentPrompt == prompt else { return }
-                    let message = String(
-                        localized: "The on-device model is still preparing. Try again when Apple Intelligence is ready."
-                    )
-                    errorMessage = message
-                    measurementNote = message
-                    return
-                }
-
+            for sample in ContextBudgetSimulation.entriesToMeasure {
                 try Task.checkCancellation()
-                guard activeMeasurementID == measurementID, currentPrompt == prompt else { return }
-
-                measuredContextSize = contextSize
-                measuredPromptTokens = promptTokens
-                measuredHistoryTokens = historyTokens
-                measurementNote = String(localized: "Measured with SystemLanguageModel.tokenCount(for:).")
-            } else {
-                measurementNote = String(
-                    localized: "Model token counting requires version 26.4 or later; no estimates are shown."
-                )
+                historyTokens[sample.id] = try await model.tokenCount(for: sample.transcriptEntries)
             }
+
+            guard let contextSize = try await readyContextSize(for: model) else {
+                guard activeMeasurementID == measurementID, currentPrompt == prompt else { return }
+                let message = String(
+                    localized: "The on-device model is still preparing. Try again when Apple Intelligence is ready."
+                )
+                errorMessage = message
+                measurementNote = message
+                return
+            }
+
+            try Task.checkCancellation()
+            guard activeMeasurementID == measurementID, currentPrompt == prompt else { return }
+
+            measuredContextSize = contextSize
+            measuredPromptTokens = promptTokens
+            measuredHistoryTokens = historyTokens
+            measurementNote = String(localized: "Measured with SystemLanguageModel.tokenCount(for:).")
         } catch is CancellationError {
             return
         } catch {
             guard activeMeasurementID == measurementID, currentPrompt == prompt else { return }
-            errorMessage = error.localizedDescription
-            measurementNote = error.localizedDescription
+            let message = FoundationModelsErrorHandler.handleError(error)
+            errorMessage = message
+            measurementNote = message
         }
     }
 
