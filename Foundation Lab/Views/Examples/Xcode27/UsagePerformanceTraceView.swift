@@ -93,27 +93,21 @@ struct UsagePerformanceTraceView: View {
             }
         }
 
-        guard validateRunPreconditions(id: id) else { return }
-
-        await executeTrace(prompt: prompt, id: id)
-    }
-
-    private func validateRunPreconditions(id: UUID) -> Bool {
         guard #available(iOS 27.0, macOS 27.0, visionOS 27.0, *) else {
             if runID == id {
                 errorMessage = String(localized: "Response usage requires an OS 27 runtime.")
             }
-            return false
+            return
         }
 
         if let availabilityMessage = ModelAvailabilitySupport.onDeviceUnavailabilityMessage() {
             if runID == id {
                 errorMessage = availabilityMessage
             }
-            return false
+            return
         }
 
-        return true
+        await executeTrace(prompt: prompt, id: id)
     }
 
     @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
