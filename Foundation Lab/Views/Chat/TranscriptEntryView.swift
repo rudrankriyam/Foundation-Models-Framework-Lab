@@ -77,6 +77,9 @@ struct TranscriptEntryView: View {
         case .instructions:
             EmptyView()
 
+        case .data:
+            EmptyView()
+
         @unknown default:
             EmptyView()
         }

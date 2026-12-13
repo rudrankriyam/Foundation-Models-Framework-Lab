@@ -172,7 +172,8 @@ extension SpeechRecognizer {
     }
 
     func processAudioBuffer(_ buffer: AVAudioPCMBuffer) {
-        guard let channelData = buffer.floatChannelData?[0] else {
+        guard buffer.format.channelCount > 0,
+              let channelData = buffer.floatChannelData?[0] else {
             return
         }
         let frameLength = Int(buffer.frameLength)

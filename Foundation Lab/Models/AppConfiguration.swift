@@ -23,11 +23,12 @@ enum AppConfiguration {
         /// Target window size in tokens after applying sliding window
         static let targetWindowSize = 2000
 
-        /// Fetches the context size from the model.
+        /// Fetches the context size from the model, falling back to `defaultMaxTokens` when unavailable.
         static func contextSize(
             for model: SystemLanguageModel = .default
         ) async -> Int {
-            return model.contextSize
+            let size = model.contextSize
+            return size > 0 ? size : defaultMaxTokens
         }
 
         static func contextSize(

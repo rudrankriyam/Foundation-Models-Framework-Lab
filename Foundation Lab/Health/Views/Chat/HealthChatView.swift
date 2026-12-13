@@ -198,6 +198,9 @@ struct HealthTranscriptEntryView: View {
             // Don't show instructions in chat UI
             EmptyView()
 
+        case .data:
+            EmptyView()
+
         @unknown default:
             EmptyView()
         }

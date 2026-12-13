@@ -160,6 +160,18 @@ extension SessionTranscriptSnapshot {
             capture(output, ordinal: ordinal)
         case .response(let response):
             capture(response, ordinal: ordinal)
+        case .data:
+            Capture(
+                entry: Entry(
+                    id: "\(ordinal)-\(transcriptEntry.id)",
+                    frameworkID: transcriptEntry.id,
+                    ordinal: ordinal,
+                    kind: .unknown,
+                    summary: String(localized: "Data entry"),
+                    segments: [],
+                    fields: []
+                )
+            )
         @unknown default:
             Capture(
                 entry: Entry(
@@ -364,6 +376,8 @@ extension SessionTranscriptSnapshot {
                 return url.lastPathComponent
             }
             return String(localized: "\(image.cgImage.width) × \(image.cgImage.height) pixels")
+        case .data:
+            return String(localized: "Data attachment")
         @unknown default:
             return String(localized: "A newer attachment type was emitted.")
         }

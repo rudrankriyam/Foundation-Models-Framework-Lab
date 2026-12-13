@@ -116,54 +116,12 @@ private extension GeminiDeveloperVideoLanguageModelExecutor {
         var didAttachVideo = false
 
         for entry in transcript {
-            switch entry {
-            case let .instructions(instructions):
-                systemParts.append(contentsOf: try geminiParts(
-                    from: instructions.segments,
-                    entry: entry
-                ))
-
-            case let .prompt(prompt):
-                var parts = try geminiParts(
-                    from: prompt.segments,
-                    entry: entry
-                )
-                if !didAttachVideo {
-                    parts.insert(
-                        .inlineData(
-                            data: configuration.videoData,
-                            mimeType: configuration.videoMimeType
-                        ),
-                        at: 0
-                    )
-                    didAttachVideo = true
-                }
-                appendContent(role: "user", parts: parts, to: &contents)
-
-            case let .response(response):
-                let parts = try geminiParts(
-                    from: response.segments,
-                    entry: entry
-                )
-                appendContent(role: "model", parts: parts, to: &contents)
-
-            case .reasoning:
-                continue
-
-            case .toolCalls, .toolOutput:
-                throw LanguageModelError.unsupportedCapability(
-                    .init(
-                        capability: .toolCalling,
-                        debugDescription: "Tool transcript entries are not supported by this video wrapper."
-                    )
-                )
-
-            @unknown default:
-                throw unsupportedTranscriptError(
-                    entry,
-                    detail: "The transcript contains an unknown entry type."
-                )
-            }
+            try appendConvertedEntry(
+                entry,
+                systemParts: &systemParts,
+                contents: &contents,
+                didAttachVideo: &didAttachVideo
+            )
         }
 
         guard didAttachVideo, !contents.isEmpty else {
@@ -176,6 +134,56 @@ private extension GeminiDeveloperVideoLanguageModelExecutor {
                 ? nil
                 : GeminiDeveloperAPIClient.Content(role: nil, parts: systemParts)
         )
+    }
+
+    func appendConvertedEntry(
+        _ entry: Transcript.Entry,
+        systemParts: inout [GeminiDeveloperAPIClient.Part],
+        contents: inout [GeminiDeveloperAPIClient.Content],
+        didAttachVideo: inout Bool
+    ) throws {
+        switch entry {
+        case let .instructions(instructions):
+            systemParts.append(contentsOf: try geminiParts(from: instructions.segments, entry: entry))
+
+        case let .prompt(prompt):
+            var parts = try geminiParts(from: prompt.segments, entry: entry)
+            if !didAttachVideo {
+                parts.insert(
+                    .inlineData(data: configuration.videoData, mimeType: configuration.videoMimeType),
+                    at: 0
+                )
+                didAttachVideo = true
+            }
+            appendContent(role: "user", parts: parts, to: &contents)
+
+        case let .response(response):
+            let parts = try geminiParts(from: response.segments, entry: entry)
+            appendContent(role: "model", parts: parts, to: &contents)
+
+        case .reasoning:
+            return
+
+        case .toolCalls, .toolOutput:
+            throw LanguageModelError.unsupportedCapability(
+                .init(
+                    capability: .toolCalling,
+                    debugDescription: "Tool transcript entries are not supported by this video wrapper."
+                )
+            )
+
+        case .data:
+            throw unsupportedTranscriptError(
+                entry,
+                detail: "Data transcript entries are not supported by this video wrapper."
+            )
+
+        @unknown default:
+            throw unsupportedTranscriptError(
+                entry,
+                detail: "The transcript contains an unknown entry type."
+            )
+        }
     }
 
     func appendContent(

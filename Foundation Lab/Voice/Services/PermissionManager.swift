@@ -289,7 +289,7 @@ final class PermissionManager: PermissionServiceProtocol {
     }
 
     func openSettings() {
-        #if os(iOS)
+        #if os(iOS) || os(visionOS)
         if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
             UIApplication.shared.open(settingsURL)
         }

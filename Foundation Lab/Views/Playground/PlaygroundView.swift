@@ -484,6 +484,8 @@ private extension PlaygroundView {
                 )]
             }
             return []
+        case .data:
+            return []
         @unknown default:
             return []
         }

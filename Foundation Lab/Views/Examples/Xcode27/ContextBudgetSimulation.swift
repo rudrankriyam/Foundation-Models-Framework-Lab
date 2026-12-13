@@ -149,9 +149,9 @@ extension ContextBudgetSimulation {
     var processedEntries: [Entry] {
         switch policy {
         case .preserveAll:
-            sourceEntries
+            return sourceEntries
         case .keepRecent:
-            sourceEntries.map { entry in
+            return sourceEntries.map { entry in
                 guard entry.id == "instructions" || entry.id == "tools" || entry.id == "latest" else {
                     return Entry(
                         id: entry.id,
@@ -165,8 +165,11 @@ extension ContextBudgetSimulation {
                 return entry
             }
         case .summarizeEarlier:
-            [
-                sourceEntries[0],
+            var entries: [Entry] = []
+            if let first = sourceEntries.first {
+                entries.append(first)
+            }
+            entries.append(
                 Entry(
                     id: Self.summaryEntry.id,
                     title: Self.summaryEntry.title,
@@ -174,9 +177,12 @@ extension ContextBudgetSimulation {
                     originalTokens: combinedEarlierTokens,
                     resultingTokens: historyTokenCounts?[Self.summaryEntry.id],
                     disposition: .summarized
-                ),
-                sourceEntries[4]
-            ]
+                )
+            )
+            if sourceEntries.count > 1, let last = sourceEntries.last {
+                entries.append(last)
+            }
+            return entries
         }
     }
 
