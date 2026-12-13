@@ -15,7 +15,7 @@ struct ModelUnavailableView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label("Apple Intelligence Is Unavailable", systemImage: "sparkles.slash")
+            Label("Apple Intelligence Is Unavailable", systemImage: "exclamationmark.triangle")
         } description: {
             Text(descriptionText)
                 .multilineTextAlignment(.center)

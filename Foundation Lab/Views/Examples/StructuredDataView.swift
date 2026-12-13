@@ -24,7 +24,7 @@ struct StructuredDataView: View {
       onRun: executeStructuredData,
       onReset: resetToDefaults
     ) {
-      VStack(spacing: 16) {
+      VStack(alignment: .leading, spacing: 16) {
         Label(
           "The response includes a title, author, genre, and description.",
           systemImage: "info.circle"

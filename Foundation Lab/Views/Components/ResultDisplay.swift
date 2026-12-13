@@ -67,7 +67,10 @@ struct ResultDisplay: View {
   }
 
   private var formattedResult: AttributedString {
-    (try? AttributedString(markdown: result)) ?? AttributedString(result)
+    let options = AttributedString.MarkdownParsingOptions(
+      interpretedSyntax: .inlineOnlyPreservingWhitespace
+    )
+    return (try? AttributedString(markdown: result, options: options)) ?? AttributedString(result)
   }
 
   private func copyToClipboard() {

@@ -10,11 +10,24 @@ struct PlaygroundTranscriptView: View {
     let runSuggestedPrompt: () -> Void
     let openLibrary: () -> Void
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: Spacing.medium) {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        PlaygroundHeaderView(
+                            configuration: configuration,
+                            toolCount: configuration.selectedTools.count
+                        )
+
+                        if viewModel.selectedModelRuntime == .onDevice {
+                            ModelAvailabilityBanner()
+                                .padding(.horizontal, Spacing.medium)
+                        }
+                    }
+
                     if isEmpty {
                         PlaygroundEmptyState(
                             configuration: configuration,
@@ -57,7 +70,7 @@ struct PlaygroundTranscriptView: View {
                 scrollToLatest(using: proxy)
             }
         }
-        .defaultScrollAnchor(.bottom)
+        .defaultScrollAnchor(isEmpty && dynamicTypeSize.isAccessibilitySize ? .top : .bottom)
     }
 
     private var transcriptEntries: [TranscriptDisplayEntry] {

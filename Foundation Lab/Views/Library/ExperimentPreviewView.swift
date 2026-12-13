@@ -28,10 +28,11 @@ struct ExperimentPreviewView: View {
                     Text(LocalizedStringKey(configuration.kind.displayName))
                 }
                 LabeledContent("Runtime") {
-                    Label {
-                        Text(LocalizedStringKey(configuration.modelRuntime.displayName))
-                    } icon: {
+                    HStack(spacing: Spacing.xSmall) {
                         Image(systemName: configuration.modelRuntime.systemImage)
+                            .foregroundStyle(.tint)
+                            .accessibilityHidden(true)
+                        Text(LocalizedStringKey(configuration.modelRuntime.displayName))
                     }
                 }
             }

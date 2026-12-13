@@ -7,6 +7,7 @@ struct PlaygroundView: View {
     @Environment(ExperimentStore.self) private var experimentStore
     @Environment(NavigationCoordinator.self) private var navigationCoordinator
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let viewModel: ChatViewModel
     @State private var scrollID: String?
 #if os(macOS)
@@ -32,12 +33,14 @@ struct PlaygroundView: View {
         @Bindable var approvalCoordinator = viewModel.toolMutationApprovalCoordinator
 
         VStack(spacing: 0) {
-            PlaygroundHeaderView(
-                configuration: experimentStore.activeExperiment,
-                toolCount: experimentStore.activeExperiment.selectedTools.count
-            )
+            if !dynamicTypeSize.isAccessibilitySize {
+                PlaygroundHeaderView(
+                    configuration: experimentStore.activeExperiment,
+                    toolCount: experimentStore.activeExperiment.selectedTools.count
+                )
 
-            Divider()
+                Divider()
+            }
 
             TokenUsageBar(
                 currentTokenCount: viewModel.currentTokenCount,
@@ -45,7 +48,7 @@ struct PlaygroundView: View {
                 tokenUsageFraction: viewModel.tokenUsageFraction
             )
 
-            if viewModel.selectedModelRuntime == .onDevice {
+            if !dynamicTypeSize.isAccessibilitySize, viewModel.selectedModelRuntime == .onDevice {
                 ModelAvailabilityBanner()
                     .padding(.horizontal, Spacing.medium)
                     .padding(.top, Spacing.small)

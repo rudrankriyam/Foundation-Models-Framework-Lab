@@ -24,6 +24,7 @@ struct PlaygroundHeaderView: View {
         .padding(.vertical, Spacing.medium)
         .frame(maxWidth: FoundationLabLayout.transcriptContentWidth, alignment: .leading)
         .frame(maxWidth: .infinity)
+        .fixedSize(horizontal: false, vertical: true)
         .background(Color.secondaryBackgroundColor)
     }
 
@@ -43,6 +44,7 @@ struct PlaygroundHeaderView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -63,6 +65,15 @@ struct PlaygroundHeaderView: View {
                     experimentTypeLabel
                     runtimeLabel
                 }
+
+                if toolCount > 0 {
+                    toolCountLabel
+                }
+            }
+
+            VStack(alignment: .leading, spacing: Spacing.xSmall) {
+                experimentTypeLabel
+                runtimeLabel
 
                 if toolCount > 0 {
                     toolCountLabel

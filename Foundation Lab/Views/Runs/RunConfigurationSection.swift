@@ -20,10 +20,11 @@ struct RunConfigurationSection: View {
 
         Section("Model") {
             LabeledContent("Runtime") {
-                Label {
-                    Text(LocalizedStringKey(run.configuration.modelRuntime.displayName))
-                } icon: {
+                HStack(spacing: Spacing.xSmall) {
                     Image(systemName: run.configuration.modelRuntime.systemImage)
+                        .foregroundStyle(.tint)
+                        .accessibilityHidden(true)
+                    Text(LocalizedStringKey(run.configuration.modelRuntime.displayName))
                 }
             }
 

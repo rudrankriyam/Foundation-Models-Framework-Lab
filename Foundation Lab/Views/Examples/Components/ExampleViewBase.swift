@@ -188,6 +188,9 @@ struct ExampleViewBase<Content: View>: View {
 struct PromptSuggestions: View {
   let suggestions: [String]
   let onSelect: (String) -> Void
+#if os(iOS)
+  @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+#endif
 
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.small) {
@@ -195,7 +198,7 @@ struct PromptSuggestions: View {
         .font(.headline)
 
       LazyVGrid(
-        columns: [GridItem(.adaptive(minimum: 180), spacing: Spacing.small)],
+        columns: [GridItem(.adaptive(minimum: minimumColumnWidth), spacing: Spacing.small)],
         alignment: .leading,
         spacing: Spacing.small
       ) {
@@ -203,13 +206,35 @@ struct PromptSuggestions: View {
           Button(action: { onSelect(suggestion) }, label: {
             Text(suggestion)
               .font(.callout)
+              .foregroundStyle(.primary)
               .multilineTextAlignment(.leading)
-              .frame(maxWidth: .infinity, alignment: .leading)
+              .fixedSize(horizontal: false, vertical: true)
+              .padding(.horizontal, Spacing.medium)
+              .padding(.vertical, Spacing.small)
+              .frame(
+                maxWidth: .infinity,
+                minHeight: FoundationLabLayout.minimumTouchTarget,
+                maxHeight: .infinity,
+                alignment: .leading
+              )
+              .background(.tint.opacity(0.10), in: .rect(cornerRadius: CornerRadius.small))
+              .overlay {
+                RoundedRectangle(cornerRadius: CornerRadius.small)
+                  .strokeBorder(.quaternary, lineWidth: 1)
+              }
           })
-          .buttonStyle(.bordered)
+          .buttonStyle(.plain)
         }
       }
     }
+  }
+
+  private var minimumColumnWidth: CGFloat {
+#if os(iOS)
+    horizontalSizeClass == .compact ? 160 : 220
+#else
+    220
+#endif
   }
 }
 
