@@ -96,7 +96,7 @@ private struct AgentTurnPhaseRow: View {
 
             Spacer(minLength: Spacing.small)
 
-            Image(systemName: isSelected ? "checkmark" : "chevron.right")
+            Image(systemName: isSelected ? "checkmark" : "chevron.forward")
                 .foregroundStyle(isSelected ? phase.tint : .secondary)
                 .accessibilityHidden(true)
         }

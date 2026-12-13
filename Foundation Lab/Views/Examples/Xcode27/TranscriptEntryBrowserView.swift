@@ -34,7 +34,7 @@ struct TranscriptEntryBrowserView: View {
 
                             Spacer(minLength: Spacing.small)
 
-                            Image(systemName: entry.id == selectedEntryID ? "checkmark.circle.fill" : "chevron.right")
+                            Image(systemName: entry.id == selectedEntryID ? "checkmark.circle.fill" : "chevron.forward")
                                 .foregroundStyle(entry.id == selectedEntryID ? Color.accentColor : .secondary)
                                 .accessibilityHidden(true)
                         }

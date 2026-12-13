@@ -60,6 +60,7 @@ struct ToolTrajectoryPathView: View {
                     Image(systemName: item.systemImage)
                         .foregroundStyle(item.tint)
                         .frame(width: 24, height: 24)
+                        .flipsForRightToLeftLayoutDirection(item.systemImage == "arrow.turn.down.right")
 
                     VStack(alignment: .leading, spacing: Spacing.xSmall) {
                         Text(item.title)

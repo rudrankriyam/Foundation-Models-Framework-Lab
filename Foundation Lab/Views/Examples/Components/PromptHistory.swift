@@ -16,7 +16,7 @@ struct PromptHistory: View {
             Button(action: toggleExpanded) {
                 Label(
                     "Recent",
-                    systemImage: isExpanded ? "chevron.down" : "chevron.right"
+                    systemImage: isExpanded ? "chevron.down" : "chevron.forward"
                 )
                 .font(.callout)
                 .frame(maxWidth: .infinity, alignment: .leading)
