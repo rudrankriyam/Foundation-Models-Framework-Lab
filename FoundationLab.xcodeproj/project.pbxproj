@@ -558,7 +558,6 @@
 				INFOPLIST_KEY_NSContactsUsageDescription = "Foundation Lab uses contacts access to search contacts and create new contacts with your confirmation when you run the Contacts tool in Playground.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Foundation Lab reads your authorized Health data—including steps, heart rate, sleep, active energy, distance, and workouts—to display in the Health dashboard and answer your questions in Health Chat and Playground.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Rudrank Riyam. All rights reserved.";
-				"INFOPLIST_KEY_NSLocationUsageDescription[sdk=macosx*]" = "Foundation Lab uses your current location when you run the Location tool in Playground to look up addresses, calculate distances, and find nearby places.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Foundation Lab uses your current location when you run the Location tool in Playground to look up addresses, calculate distances, and find nearby places.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Foundation Lab uses the microphone to transcribe voice input in Playground.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Foundation Lab uses reminders access to read your reminders and create, update, or complete reminders with your confirmation when you run the Reminders tool in Playground or Shortcuts.";
@@ -643,7 +642,6 @@
 				INFOPLIST_KEY_NSContactsUsageDescription = "Foundation Lab uses contacts access to search contacts and create new contacts with your confirmation when you run the Contacts tool in Playground.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Foundation Lab reads your authorized Health data—including steps, heart rate, sleep, active energy, distance, and workouts—to display in the Health dashboard and answer your questions in Health Chat and Playground.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Rudrank Riyam. All rights reserved.";
-				"INFOPLIST_KEY_NSLocationUsageDescription[sdk=macosx*]" = "Foundation Lab uses your current location when you run the Location tool in Playground to look up addresses, calculate distances, and find nearby places.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Foundation Lab uses your current location when you run the Location tool in Playground to look up addresses, calculate distances, and find nearby places.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Foundation Lab uses the microphone to transcribe voice input in Playground.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Foundation Lab uses reminders access to read your reminders and create, update, or complete reminders with your confirmation when you run the Reminders tool in Playground or Shortcuts.";
