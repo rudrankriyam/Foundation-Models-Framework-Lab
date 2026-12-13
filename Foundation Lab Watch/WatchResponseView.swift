@@ -77,9 +77,9 @@ struct WatchResponseView: View {
             }
         }
 
-        if let generationError = error as? LanguageModelSession.GenerationError {
-            switch generationError {
-            case .exceededContextWindowSize:
+        if let languageModelError = error as? LanguageModelError {
+            switch languageModelError {
+            case .contextSizeExceeded:
                 return String(localized: "This prompt was too long for the model context window.")
             case .guardrailViolation, .refusal:
                 return String(localized: "The model declined this request. Try a different prompt.")
