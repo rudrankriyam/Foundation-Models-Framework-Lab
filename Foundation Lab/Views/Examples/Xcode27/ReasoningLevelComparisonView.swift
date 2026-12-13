@@ -18,7 +18,7 @@ struct ReasoningLevelComparisonView: View {
         ContentUnavailableView(
             "OS 27 Required",
             systemImage: "brain.head.profile.slash",
-            description: Text("Live reasoning levels require the Xcode 27 SDK and an OS 27 runtime.")
+            description: Text("Live reasoning levels require iOS 27, macOS 27, or visionOS 27.")
         )
         .navigationTitle("Reasoning Levels")
     }

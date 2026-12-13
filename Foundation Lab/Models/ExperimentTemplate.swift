@@ -83,7 +83,7 @@ enum ExperimentLibraryCatalog: String, Hashable, Identifiable {
         case .languages:
             return String(localized: "Languages")
         case .xcode27:
-            return String(localized: "Xcode 27")
+            return String(localized: "OS 27")
         }
     }
 }
@@ -404,8 +404,8 @@ extension ExperimentTemplate {
         ),
         ExperimentTemplate(
             id: "xcode-27",
-            title: "Xcode 27",
-            summary: "Build and measure experiments with the Xcode 27 SDK.",
+            title: "OS 27",
+            summary: "Explore Foundation Models APIs introduced in iOS 27, macOS 27, and visionOS 27.",
             systemImage: "apple.intelligence",
             track: .workflows,
             launch: .workshop(.xcode27),

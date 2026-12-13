@@ -18,7 +18,7 @@ struct ToolCallingModeLabView: View {
         ContentUnavailableView(
             "OS 27 Required",
             systemImage: "wrench.and.screwdriver.fill",
-            description: Text("Live tool-calling modes require the Xcode 27 SDK and an OS 27 runtime.")
+            description: Text("Live tool-calling modes require iOS 27, macOS 27, or visionOS 27.")
         )
         .navigationTitle("Tool Calling Modes")
     }

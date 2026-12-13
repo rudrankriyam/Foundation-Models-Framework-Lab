@@ -121,6 +121,17 @@ struct GeminiVideoInputView: View {
                 .lineLimit(8...12)
                 .textFieldStyle(.roundedBorder)
 
+            Label(
+                """
+                Requires your own Google AI Studio API key (kept in memory for this session). Running this lab \
+                sends the selected video and prompt to Google’s Gemini API.
+                """,
+                systemImage: "network"
+            )
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+
             if let errorMessage = viewModel.errorMessage {
                 Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
                     .font(.callout)
@@ -138,6 +149,16 @@ struct GeminiVideoInputView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.glassProminent)
+                }
+                .controlSize(.large)
+            } else if viewModel.apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                HStack {
+                    Button("Reset", action: viewModel.reset)
+                        .buttonStyle(.glass)
+
+                    Button("Enter Gemini API Key", systemImage: "key", action: showAPIKey)
+                        .buttonStyle(.glassProminent)
+                        .frame(maxWidth: .infinity)
                 }
                 .controlSize(.large)
             } else {
@@ -195,8 +216,19 @@ private struct GeminiAPIKeySheet: View {
                 Section {
                     SecureField("AI Studio API key", text: $apiKey)
                         .privacySensitive()
+
+                    if let aiStudioURL = URL(string: "https://aistudio.google.com/apikey") {
+                        Link(destination: aiStudioURL) {
+                            Label("Get an API Key in Google AI Studio", systemImage: "arrow.up.right.square")
+                        }
+                    }
                 } footer: {
-                    Text("Kept in memory for this session.")
+                    Text(
+                        """
+                        Kept in memory for this session only. Selected videos and prompts are sent directly to \
+                        Google’s Gemini API when you run an analysis.
+                        """
+                    )
                 }
             }
             .navigationTitle("Gemini API Key")

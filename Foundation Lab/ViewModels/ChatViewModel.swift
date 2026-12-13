@@ -415,7 +415,7 @@ extension ChatViewModel {
         }
 
         return String(
-            localized: "Private Cloud Compute requires Xcode 27 and iOS, macOS, visionOS, or watchOS 27."
+            localized: "Private Cloud Compute requires iOS 27, macOS 27, visionOS 27, or watchOS 27."
         )
     }
 

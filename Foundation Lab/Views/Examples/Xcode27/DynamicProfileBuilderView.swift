@@ -17,7 +17,7 @@ struct DynamicProfileBuilderView: View {
         ContentUnavailableView(
             "OS 27 Required",
             systemImage: "slider.horizontal.below.rectangle",
-            description: Text("Live dynamic profiles require the Xcode 27 SDK and an OS 27 runtime.")
+            description: Text("Live dynamic profiles require iOS 27, macOS 27, or visionOS 27.")
         )
         .navigationTitle("Session Profile Builder")
     }

@@ -24,17 +24,14 @@ struct ImageInputResolutionFindingsView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
                 Label(
-                    """
-                    The interactive picker caps encoded files at 64 MB and estimated decoded buffers at 256 MB. \
-                    Use ImageInputProbe for boundary tests.
-                    """,
+                    "The interactive picker caps encoded files at 64 MB and estimated decoded buffers at 256 MB.",
                     systemImage: "shield.checkered"
                 )
                 .font(.footnote)
                 .foregroundStyle(.secondary)
 
                 Label(
-                    "Observed June 14, 2026 on macOS 27.0 beta build 26A5353q using the system model and a Display P3 JPEG.",
+                    "Observed on Apple Silicon macOS using the system model and a Display P3 JPEG.",
                     systemImage: "macbook"
                 )
                 .font(.footnote)
@@ -97,18 +94,6 @@ struct ImageInputResolutionFindingsView: View {
                     .font(.footnote.monospaced())
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
-
-                Divider()
-
-                Xcode27InfoRow(
-                    title: String(localized: "Reproduce it"),
-                    detail: String(localized: """
-                    Run Tools/ImageInputProbe/image_input_probe.py with known expected terms to measure transport and semantic correctness \
-                    on the current OS and model build.
-                    """),
-                    systemImage: "terminal",
-                    tint: .blue
-                )
             }
             .padding(.top, Spacing.small)
         }

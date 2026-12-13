@@ -23,15 +23,15 @@ enum ImageInputImportError: LocalizedError {
         case .fileTooLarge(let actualByteCount, let maximumByteCount):
             String(
                 localized: """
-                This file is \(Self.formattedByteCount(actualByteCount)), above the interactive lab's \
-                \(Self.formattedByteCount(maximumByteCount)) import limit. Use Tools/ImageInputProbe for large-file stress tests.
+                This file is \(Self.formattedByteCount(actualByteCount)), above the interactive lab’s \
+                \(Self.formattedByteCount(maximumByteCount)) import limit. Choose a smaller image to test in this lab.
                 """
             )
         case .decodedImageTooLarge(let byteCount, let maximumByteCount):
             String(
                 localized: """
-                This image needs about \(Self.formattedByteCount(byteCount)) to decode, above the interactive lab's \
-                \(Self.formattedByteCount(maximumByteCount)) safety limit. Use Tools/ImageInputProbe for resolution stress tests.
+                This image needs about \(Self.formattedByteCount(byteCount)) to decode, above the interactive lab’s \
+                \(Self.formattedByteCount(maximumByteCount)) safety limit. Choose a smaller image to test in this lab.
                 """
             )
         }

@@ -72,9 +72,9 @@ extension ExperimentTemplate {
     static func toolLibrarySummary(_ tool: FoundationLabBuiltInTool) -> String {
         switch tool {
         case .weather:
-            "Ground an answer in live conditions from Open-Meteo."
+            "Ground an answer in live weather conditions fetched from Open-Meteo."
         case .web:
-            "Search the web and return current, attributable results."
+            "Search the web through Search1API and return current, attributable results."
         case .contacts:
             "Search authorized Contacts data by name."
         case .calendar:

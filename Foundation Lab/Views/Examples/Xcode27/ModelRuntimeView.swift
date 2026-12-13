@@ -270,7 +270,7 @@ private struct ModelCapabilityRow: Identifiable {
         case false:
             String(localized: "Not reported by this model.")
         case nil:
-            String(localized: "Capability inspection requires the Xcode 27 SDK and an OS 27 runtime.")
+            String(localized: "Capability inspection requires iOS 27, macOS 27, or visionOS 27.")
         }
     }
 

@@ -15,7 +15,7 @@ struct SessionStateLabView: View {
             unavailableView(description: "Session state property wrappers require an OS 27 runtime.")
         }
         #else
-        unavailableView(description: "Session state property wrappers require the Xcode 27.3 SDK.")
+        unavailableView(description: "Session state property wrappers require a newer Foundation Models runtime.")
         #endif
     }
 

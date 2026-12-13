@@ -452,7 +452,7 @@ nonisolated enum GeminiDeveloperAPIError: LocalizedError, Sendable {
     var errorDescription: String? {
         switch self {
         case .apiKeyMissing:
-            return String(localized: "Enter a Gemini API key or launch with GEMINI_API_KEY.")
+            return String(localized: "Enter your Gemini API key using the API Key button in the toolbar to run this lab.")
         case .emptyPrompt:
             return String(localized: "The transcript did not contain a prompt Gemini can send.")
         case .emptyVideo:

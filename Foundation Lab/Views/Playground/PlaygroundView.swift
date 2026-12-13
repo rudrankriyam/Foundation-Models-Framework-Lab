@@ -18,7 +18,7 @@ struct PlaygroundView: View {
     @SceneStorage(FoundationLabPreferenceKey.playgroundInspectorIsVisible)
     private var showsInspector = false
 #endif
-#if os(iOS)
+#if !os(macOS)
     @State private var showsSettings = false
 #endif
     @State private var showsDiscardConfirmation = false
@@ -86,7 +86,7 @@ struct PlaygroundView: View {
                     discardAndCreate: createExperiment
                 )
 
-#if os(iOS)
+#if !os(macOS)
                 SettingsToolbarButton(isPresented: $showsSettings)
 #endif
             }
@@ -147,7 +147,7 @@ struct PlaygroundView: View {
 #endif
             }
         }
-#if os(iOS)
+#if !os(macOS)
         .sheet(isPresented: $showsSettings) {
             NavigationStack {
                 SettingsView()
@@ -157,7 +157,7 @@ struct PlaygroundView: View {
         .sheet(isPresented: $approvalCoordinator.isPresentingRequest) {
             ToolMutationApprovalSheet(coordinator: approvalCoordinator)
         }
-#if os(iOS)
+#if !os(macOS)
         .onChange(of: approvalCoordinator.isPresentingRequest) { _, isPresenting in
             if isPresenting {
                 showsSettings = false
