@@ -487,6 +487,14 @@ private extension PlaygroundView {
                 )]
             }
             return []
+        case .data(let data):
+            if #available(iOS 27.2, macOS 27.2, visionOS 27.2, *) {
+                return [FoundationLabExperimentEvent(
+                    role: .assistant,
+                    text: "[Data: \(data.contentType.summary(of: data.content))]"
+                )]
+            }
+            return []
         @unknown default:
             return []
         }
