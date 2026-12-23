@@ -3,7 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from subprocess import CalledProcessError, CompletedProcess
+from subprocess import CalledProcessError, CompletedProcess, TimeoutExpired
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -237,6 +237,56 @@ class CLITests(unittest.TestCase):
                 new_callable=io.StringIO,
             ):
                 self.assertEqual(command(arguments), EXIT_USAGE)
+
+    def test_interrupted_training_keeps_saved_checkpoints(self):
+        outcomes = {
+            "cancelled": (KeyboardInterrupt(), EXIT_FAILURE),
+            "timed out": (TimeoutExpired(cmd=[], timeout=1), EXIT_FAILURE),
+            "failed": (CompletedProcess(args=[], returncode=3), 3),
+        }
+        commands = {
+            "train-adapter": ("train_adapter", run_train_adapter),
+            "train-draft": ("train_draft", run_train_draft),
+        }
+
+        for name, (module, command) in commands.items():
+            for outcome, (result, status) in outcomes.items():
+                with self.subTest(command=name, outcome=outcome), (
+                    tempfile.TemporaryDirectory()
+                ) as directory:
+                    toolkit = Path(directory)
+                    python = toolkit / "venv" / "bin" / "python"
+                    python.parent.mkdir(parents=True)
+                    python.touch()
+                    train_data = toolkit / "train.jsonl"
+                    train_data.touch()
+                    checkpoint = toolkit / "checkpoints" / "epoch-1.pt"
+                    arguments = self.parser.parse_args(
+                        [
+                            name,
+                            "--train-data",
+                            str(train_data),
+                            "--checkpoint-dir",
+                            str(checkpoint.parent),
+                        ]
+                    )
+
+                    def train(*_args, **_kwargs):
+                        checkpoint.write_text("weights")
+                        if isinstance(result, BaseException):
+                            raise result
+                        return result
+
+                    with patch(
+                        f"adapter_cli.commands.{module}.get_toolkit_path",
+                        return_value=toolkit,
+                    ), patch(
+                        f"adapter_cli.commands.{module}.subprocess.run",
+                        side_effect=train,
+                    ), patch("sys.stdout", new_callable=io.StringIO):
+                        self.assertEqual(command(arguments), status)
+
+                    self.assertTrue(checkpoint.exists())
 
 
 if __name__ == "__main__":
