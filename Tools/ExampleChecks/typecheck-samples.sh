@@ -103,4 +103,7 @@ if [ "$failures" -gt 0 ]; then
     echo "If one of these is not Swift, name it in Tools/ExampleChecks/not-swift.txt."
 fi
 echo "$((${#samples[@]} - failures)) of ${#samples[@]} samples compile"
+if [ "$failures" -eq 0 ] && [ "$extracted" = false ]; then
+    echo "error: extract-samples.py reported a problem, see the start of this output"
+fi
 [ "$failures" -eq 0 ] && [ "$extracted" = true ]
