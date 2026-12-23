@@ -56,7 +56,7 @@ final class HealthChatViewModel {
         case .response:
             String(localized: "The model couldn’t generate a response. Try again.")
         case .deletion:
-            String(localized: "The saved messages are still on this device. Try again.")
+            String(localized: "Some saved messages or health readings may still be on this device. Try again.")
         }
     }
 
@@ -76,7 +76,7 @@ final class HealthChatViewModel {
     private(set) var session: LanguageModelSession
     private var configurationTask: Task<Void, Never>?
     private var modelContext: ModelContext?
-    private(set) var hasSavedMessages = false
+    private(set) var hasSavedData = false
     private var responseTask: Task<Void, Never>?
     private let healthDataManager: HealthDataManager
     private let languageModel = SystemLanguageModel.default
@@ -133,7 +133,7 @@ final class HealthChatViewModel {
 
     func setModelContext(_ context: ModelContext) {
         modelContext = context
-        hasSavedMessages = HealthSession.hasSavedMessages(in: context)
+        hasSavedData = (try? SavedHealthData.exists(in: context)) ?? true
     }
 
     // MARK: - Public Methods
@@ -165,26 +165,13 @@ final class HealthChatViewModel {
     }
 
     func deleteConversation() {
-        if let modelContext {
-            do {
-                try HealthSession.deleteSavedMessages(in: modelContext)
-                hasSavedMessages = false
-            } catch {
-                logger.error("Failed to delete saved messages: \(error.localizedDescription, privacy: .public)")
-                presentError(
-                    String(localized: "The saved messages are still on this device. Try again."),
-                    context: .deletion
-                )
-                return
-            }
-        }
-
         responseTask?.cancel()
         responseTask = nil
         conversationEngine.clear()
         errorMessage = nil
         showError = false
         syncConversationState()
+        deleteSavedData()
     }
 
     func tearDown() {
@@ -237,6 +224,22 @@ private extension HealthChatViewModel {
         maxContextSize = conversationEngine.maxContextSize
         isSummarizing = conversationEngine.isSummarizing
         sessionCount = conversationEngine.sessionCount
+    }
+
+    func deleteSavedData() {
+        guard let modelContext else { return }
+
+        do {
+            try SavedHealthData.deleteAll(in: modelContext)
+            hasSavedData = false
+        } catch {
+            logger.error("Failed to delete saved Health data: \(error.localizedDescription, privacy: .public)")
+            hasSavedData = true
+            presentError(
+                String(localized: "Some saved messages or health readings may still be on this device. Try again."),
+                context: .deletion
+            )
+        }
     }
 
     private func presentError(_ message: String, context: ErrorContext) {

@@ -32,25 +32,6 @@ final class HealthSession {
         self.endDate = Date()
         self.summary = summary
     }
-
-    /// Earlier versions saved every Health chat message. Nothing writes these records now.
-    static func hasSavedMessages(in context: ModelContext) -> Bool {
-        let sessionCount = (try? context.fetchCount(FetchDescriptor<HealthSession>())) ?? 0
-        let messageCount = (try? context.fetchCount(FetchDescriptor<BuddyMessage>())) ?? 0
-        return sessionCount + messageCount > 0
-    }
-
-    static func deleteSavedMessages(in context: ModelContext) throws {
-        do {
-            // Deleting a session does not delete its messages.
-            try context.fetch(FetchDescriptor<BuddyMessage>()).forEach(context.delete)
-            try context.fetch(FetchDescriptor<HealthSession>()).forEach(context.delete)
-            try context.save()
-        } catch {
-            context.rollback()
-            throw error
-        }
-    }
 }
 
 @Model

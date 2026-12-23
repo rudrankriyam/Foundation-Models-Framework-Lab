@@ -84617,6 +84617,70 @@
         }
       }
     },
+    "Some saved messages or health readings may still be on this device. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einige gespeicherte Nachrichten oder Gesundheitswerte sind möglicherweise noch auf diesem Gerät. Versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some saved messages or health readings may still be on this device. Try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es posible que algunos mensajes o mediciones de salud guardados sigan en este dispositivo. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certains messages ou mesures de santé enregistrés sont peut-être encore sur cet appareil. Réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcuni messaggi o misurazioni sulla salute salvati potrebbero essere ancora su questo dispositivo. Riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存されたメッセージや健康の測定値の一部が、まだこのデバイスに残っている可能性があります。もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 메시지나 건강 측정값 일부가 아직 이 기기에 남아 있을 수 있습니다. 다시 시도하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algumas mensagens ou medições de saúde salvas ainda podem estar neste dispositivo. Tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分已保存的消息或健康读数可能仍在此设备上。请重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分已儲存的訊息或健康讀數可能仍在此裝置上。請再試一次。"
+          }
+        }
+      }
+    },
     "Something went wrong. %@" : {
       "localizations" : {
         "de" : {
@@ -89930,70 +89994,6 @@
         }
       }
     },
-    "The saved messages are still on this device. Try again." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die gespeicherten Nachrichten sind noch auf diesem Gerät. Versuche es erneut."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The saved messages are still on this device. Try again."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los mensajes guardados siguen en este dispositivo. Inténtalo de nuevo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les messages enregistrés sont toujours sur cet appareil. Réessayez."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I messaggi salvati sono ancora su questo dispositivo. Riprova."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存されたメッセージはまだこのデバイスに残っています。もう一度お試しください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "저장된 메시지가 아직 이 기기에 있습니다. 다시 시도하세요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As mensagens salvas ainda estão neste dispositivo. Tente novamente."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已保存的消息仍在此设备上。请重试。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已儲存的訊息仍在此裝置上。請再試一次。"
-          }
-        }
-      }
-    },
     "The schema uses @Guide annotations for the rating, strengths, limitations, and recommendation." : {
       "localizations" : {
         "de" : {
@@ -91658,66 +91658,66 @@
         }
       }
     },
-    "This removes this chat and any Health messages saved by earlier versions of the app." : {
+    "This removes this chat, and any messages and health readings that earlier versions of the app saved on this device. Data in the Health app is not affected." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dadurch werden dieser Chat und alle Health-Nachrichten entfernt, die von früheren Versionen der App gespeichert wurden."
+            "value" : "Dadurch werden dieser Chat sowie alle Nachrichten und Gesundheitswerte entfernt, die frühere Versionen der App auf diesem Gerät gespeichert haben. Daten in der Health-App sind nicht betroffen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This removes this chat and any Health messages saved by earlier versions of the app."
+            "value" : "This removes this chat, and any messages and health readings that earlier versions of the app saved on this device. Data in the Health app is not affected."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esto elimina este chat y los mensajes de salud guardados por versiones anteriores de la app."
+            "value" : "Esto elimina este chat y todos los mensajes y mediciones de salud que versiones anteriores de la app guardaron en este dispositivo. Los datos de la app Salud no se ven afectados."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cela supprime ce chat ainsi que les messages Santé enregistrés par les versions précédentes de l’app."
+            "value" : "Cela supprime ce chat, ainsi que les messages et les mesures de santé que les versions précédentes de l’app ont enregistrés sur cet appareil. Les données de l’app Santé ne sont pas concernées."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rimuove questa chat e tutti i messaggi sulla salute salvati dalle versioni precedenti dell’app."
+            "value" : "Rimuove questa chat e tutti i messaggi e le misurazioni sulla salute che le versioni precedenti dell’app hanno salvato su questo dispositivo. I dati nell’app Salute non vengono modificati."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このチャットと、以前のバージョンのアプリが保存したヘルスメッセージが削除されます。"
+            "value" : "このチャットと、以前のバージョンのアプリがこのデバイスに保存したメッセージおよび健康の測定値が削除されます。ヘルスケアアプリのデータには影響しません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 채팅과 이전 버전의 앱이 저장한 건강 메시지가 모두 제거됩니다."
+            "value" : "이 채팅과 이전 버전의 앱이 이 기기에 저장한 메시지 및 건강 측정값이 모두 제거됩니다. 건강 앱의 데이터는 영향을 받지 않습니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Isso remove este chat e todas as mensagens de Saúde salvas por versões anteriores do app."
+            "value" : "Isso remove este chat e todas as mensagens e medições de saúde que versões anteriores do app salvaram neste dispositivo. Os dados do app Saúde não são afetados."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这将删除此聊天以及旧版 App 保存的所有健康消息。"
+            "value" : "这将删除此聊天，以及旧版 App 在此设备上保存的所有消息和健康读数。“健康” App 中的数据不受影响。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這將刪除此聊天以及舊版 App 儲存的所有健康訊息。"
+            "value" : "這將刪除此聊天，以及舊版 App 在此裝置上儲存的所有訊息和健康讀數。「健康」App 中的資料不受影響。"
           }
         }
       }
