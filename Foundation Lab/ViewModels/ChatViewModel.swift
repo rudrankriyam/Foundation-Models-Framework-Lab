@@ -70,19 +70,7 @@ final class ChatViewModel {
 
     private var onDeviceAvailabilityMessage: String? {
         guard selectedModelRuntime == .onDevice else { return nil }
-
-        switch SystemLanguageModel.default.availability {
-        case .available:
-            return nil
-        case .unavailable(.deviceNotEligible):
-            return String(localized: "This device does not support Apple Intelligence.")
-        case .unavailable(.appleIntelligenceNotEnabled):
-            return String(localized: "Turn on Apple Intelligence in Settings, then try again.")
-        case .unavailable(.modelNotReady):
-            return String(localized: "The on-device model is still preparing. Try again when Apple Intelligence is ready.")
-        @unknown default:
-            return String(localized: "The on-device model is currently unavailable.")
-        }
+        return SystemLanguageModel.default.unavailableMessage
     }
 
     var canSelectPrivateCloudCompute: Bool {

@@ -131,22 +131,22 @@ struct GeminiVideoInputView: View {
             if viewModel.isRunning {
                 HStack {
                     Button("Reset", action: viewModel.reset)
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
 
                     Button(role: .cancel, action: viewModel.cancelAnalysis) {
                         Label("Stop", systemImage: "stop.fill")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.glassProminent)
+                    .prominentGlassButtonStyle()
                 }
                 .controlSize(.large)
             } else {
                 HStack {
                     Button("Reset", action: viewModel.reset)
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
 
                     Button("Analyze Video", systemImage: "play.fill", action: viewModel.startAnalysis)
-                        .buttonStyle(.glassProminent)
+                        .prominentGlassButtonStyle()
                         .frame(maxWidth: .infinity)
                         .disabled(viewModel.prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }

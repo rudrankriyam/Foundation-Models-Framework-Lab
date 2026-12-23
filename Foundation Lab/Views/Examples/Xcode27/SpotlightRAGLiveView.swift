@@ -57,7 +57,7 @@ struct SpotlightRAGLiveView: View {
                             systemImage: model.isRunning ? "stop.fill" : "sparkle.magnifyingglass",
                             action: toggleRun
                         )
-                        .buttonStyle(.glassProminent)
+                        .prominentGlassButtonStyle()
                         .frame(maxWidth: .infinity)
                         .disabled(!model.isRunning && !model.canRun)
                         .controlSize(.large)

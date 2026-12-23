@@ -27,14 +27,14 @@ struct LibraryView: View {
         .navigationTitle("Library")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.large)
-        #else
+        #elseif os(macOS)
         .navigationSubtitle("Ready-made recipes and saved experiments")
         #endif
         .searchable(
             text: $searchText,
             prompt: "Search Library"
         )
-#if os(iOS)
+#if !os(macOS)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 SettingsToolbarButton(isPresented: $showsSettings)
