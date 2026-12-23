@@ -30,14 +30,7 @@ public struct FoundationModelsNutritionAnalyzer: NutritionAnalyzing {
                 generating: NutritionParsePayload.self
             )
 
-            let insightsResponse = try await session.respond(
-                to: Prompt(
-                    nutritionInsightsPrompt(
-                        parsedNutrition: parseResponse.content,
-                        responseLanguage: request.responseLanguage
-                    )
-                )
-            )
+            let insights = try await insights(for: parseResponse.content, request: request, session: session)
 
             let tokenCount = await session.transcript.tokenCount()
 
@@ -48,7 +41,7 @@ public struct FoundationModelsNutritionAnalyzer: NutritionAnalyzing {
                     proteinGrams: parseResponse.content.proteinGrams,
                     carbsGrams: parseResponse.content.carbsGrams,
                     fatGrams: parseResponse.content.fatGrams,
-                    insights: insightsResponse.content
+                    insights: insights
                 ),
                 metadata: FoundationModelExecutionMetadata(
                     provider: "Foundation Models",
@@ -57,6 +50,34 @@ public struct FoundationModelsNutritionAnalyzer: NutritionAnalyzing {
             )
         } catch {
             return try Self.heuristicResult(for: request, recoveringFrom: error)
+        }
+    }
+
+    private func insights(
+        for parsedNutrition: NutritionParsePayload,
+        request: AnalyzeNutritionRequest,
+        session: LanguageModelSession
+    ) async throws -> String {
+        do {
+            return try await session.respond(
+                to: Prompt(
+                    nutritionInsightsPrompt(
+                        parsedNutrition: parsedNutrition,
+                        responseLanguage: request.responseLanguage
+                    )
+                )
+            ).content
+        } catch where FoundationModelErrorProjection.project(error)?.category == .guardrailViolation {
+            return localizedNutritionSummary(
+                NutritionTotals(
+                    foodName: parsedNutrition.foodName,
+                    calories: parsedNutrition.calories,
+                    protein: parsedNutrition.proteinGrams,
+                    carbs: parsedNutrition.carbsGrams,
+                    fat: parsedNutrition.fatGrams
+                ),
+                responseLanguage: request.responseLanguage
+            )
         }
     }
 

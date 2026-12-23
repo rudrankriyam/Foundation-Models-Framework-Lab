@@ -28,7 +28,7 @@ enum NutritionHeuristic {
 
     private static func portions(in description: String) -> [Portion]? {
         let words = description.lowercased()
-            .replacing(",", with: " and ")
+            .replacing(/[,&+]/, with: " and ")
             .split { !$0.isLetter && !$0.isNumber }
             .map(String.init)
         var portions: [Portion] = []
@@ -39,7 +39,7 @@ enum NutritionHeuristic {
         while index < words.count {
             if let match = longestMatch(in: words[index...]) {
                 guard !followsFood else { return nil }
-                guard quantity == nil || match.reference.isCountable else { return nil }
+                guard (quantity ?? 1) == 1 || match.reference.isCountable else { return nil }
                 portions.append(Portion(reference: match.reference, quantity: quantity ?? 1))
                 quantity = nil
                 followsFood = true
@@ -98,7 +98,7 @@ private struct NutritionReference {
     let fat: Int
 }
 
-private struct NutritionTotals {
+struct NutritionTotals {
     let foodName: String
     let calories: Int
     let protein: Int
@@ -112,8 +112,8 @@ private let nutritionReferences: [NutritionReference] = [
     NutritionReference(name: "banana", aliases: ["banana", "bananas"], isCountable: true, calories: 105, protein: 1, carbs: 27, fat: 0),
     NutritionReference(name: "greek yogurt", aliases: ["greek yogurt"], isCountable: false, calories: 150, protein: 17, carbs: 8, fat: 4),
     NutritionReference(name: "yogurt", aliases: ["yogurt", "curd"], isCountable: false, calories: 120, protein: 12, carbs: 9, fat: 3),
-    NutritionReference(name: "blueberries", aliases: ["blueberries", "blueberry"], isCountable: false, calories: 42, protein: 1, carbs: 11, fat: 0),
-    NutritionReference(name: "almonds", aliases: ["almonds", "almond"], isCountable: false, calories: 164, protein: 6, carbs: 6, fat: 14),
+    NutritionReference(name: "blueberries", aliases: ["blueberries"], isCountable: false, calories: 42, protein: 1, carbs: 11, fat: 0),
+    NutritionReference(name: "almonds", aliases: ["almonds"], isCountable: false, calories: 164, protein: 6, carbs: 6, fat: 14),
     NutritionReference(name: "oatmeal", aliases: ["oatmeal", "oats"], isCountable: false, calories: 150, protein: 5, carbs: 27, fat: 3),
     NutritionReference(name: "pizza slice", aliases: ["pizza slice", "pizza slices", "slice of pizza", "slices of pizza", "pizza"], isCountable: true, calories: 285, protein: 12, carbs: 36, fat: 10),
     NutritionReference(name: "protein shake", aliases: ["protein shake", "protein shakes"], isCountable: true, calories: 180, protein: 25, carbs: 10, fat: 4),
@@ -123,7 +123,7 @@ private let nutritionReferences: [NutritionReference] = [
     NutritionReference(name: "apple", aliases: ["apple", "apples"], isCountable: true, calories: 95, protein: 0, carbs: 25, fat: 0)
 ]
 
-private func localizedNutritionSummary(
+func localizedNutritionSummary(
     _ values: NutritionTotals,
     responseLanguage: String
 ) -> String {
