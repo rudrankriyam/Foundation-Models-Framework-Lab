@@ -29,7 +29,7 @@ struct GeminiVideoPreview: View {
                 togglePlayback()
             }
             .labelStyle(.iconOnly)
-            .buttonStyle(.glassProminent)
+            .prominentGlassButtonStyle()
             .padding(Spacing.small)
         }
         .clipShape(.rect(cornerRadius: CornerRadius.medium))

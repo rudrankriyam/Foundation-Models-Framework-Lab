@@ -32,7 +32,7 @@ struct DataContentLabLiveView: View {
                 ) {
                     Task { await model.run() }
                 }
-                .buttonStyle(.glassProminent)
+                .prominentGlassButtonStyle()
                 .controlSize(.large)
                 .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
                 .disabled(model.isRunning)

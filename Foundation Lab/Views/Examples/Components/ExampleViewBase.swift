@@ -140,7 +140,7 @@ struct ExampleViewBase<Content: View>: View {
       }
       .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
     }
-    .buttonStyle(.glassProminent)
+    .prominentGlassButtonStyle()
     .disabled(
       !isExecuting && showsPrompt
         && currentPrompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty

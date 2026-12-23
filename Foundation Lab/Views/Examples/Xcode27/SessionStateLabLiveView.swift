@@ -94,7 +94,7 @@ struct SessionStateLabLiveView: View {
 
                 HStack(spacing: Spacing.small) {
                     Button("New Session", systemImage: "arrow.counterclockwise", action: model.startNewSession)
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
                         .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
                         .disabled(model.isExecuting)
 
@@ -103,7 +103,7 @@ struct SessionStateLabLiveView: View {
                         systemImage: model.isStopping ? "hourglass" : (model.isRunning ? "stop.fill" : "paperplane.fill"),
                         action: toggleRun
                     )
-                    .buttonStyle(.glassProminent)
+                    .prominentGlassButtonStyle()
                     .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
                     .disabled(model.isStopping || (!model.isRunning && !model.canRun))
                 }

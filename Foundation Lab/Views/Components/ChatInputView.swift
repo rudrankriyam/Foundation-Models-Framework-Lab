@@ -129,7 +129,7 @@ private extension ChatInputView {
         } else {
             Button("Send Message", systemImage: "arrow.up", action: sendMessage)
                 .labelStyle(.iconOnly)
-                .buttonStyle(.glassProminent)
+                .prominentGlassButtonStyle()
                 .controlSize(.large)
                 .frame(
                     minWidth: FoundationLabLayout.minimumTouchTarget,
@@ -148,7 +148,7 @@ private extension ChatInputView {
     ) -> some View {
         Button(title, systemImage: systemImage, action: action)
             .labelStyle(.iconOnly)
-            .buttonStyle(.glass)
+            .glassButtonStyle()
             .controlSize(.large)
             .tint(tint)
             .frame(
