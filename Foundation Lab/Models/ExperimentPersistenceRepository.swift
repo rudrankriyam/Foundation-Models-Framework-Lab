@@ -13,6 +13,7 @@ actor ExperimentPersistenceRepository {
     private static let legacySavedExperimentsKey = "foundationLab.savedExperiments"
     private static let legacyRunsKey = "foundationLab.experimentRuns"
     private static let storageFileName = "experiment-library-v1.json"
+    private static let runsFileName = "experiment-runs-v1.json"
 
     private let storageURL: URL
     private let fileManager = FileManager.default
@@ -30,13 +31,29 @@ actor ExperimentPersistenceRepository {
         guard !Task.isCancelled, revision >= latestAttemptedRevision else { return false }
         latestAttemptedRevision = revision
 
-        let data = try encoder.encode(document)
+        var library = document
+        library.runs = []
+        let libraryData = try encoder.encode(library)
+        let runsData = try encoder.encode(document.runs)
         try fileManager.createDirectory(
             at: storageURL.deletingLastPathComponent(),
             withIntermediateDirectories: true
         )
-        try data.write(to: storageURL, options: .atomic)
+        try writeRuns(runsData, excludedFromBackup: document.runs.contains(where: \.holdsPersonalData))
+        try libraryData.write(to: storageURL, options: .atomic)
         return true
+    }
+
+    private func writeRuns(_ data: Data, excludedFromBackup: Bool) throws {
+        var runsURL = Self.runsURL(besides: storageURL)
+        try data.write(to: runsURL, options: .atomic)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = excludedFromBackup
+        try runsURL.setResourceValues(values)
+    }
+
+    private nonisolated static func runsURL(besides storageURL: URL) -> URL {
+        storageURL.deletingLastPathComponent().appending(path: runsFileName)
     }
 
     nonisolated static func storageURL(for directory: URL?) -> URL {
@@ -67,6 +84,56 @@ actor ExperimentPersistenceRepository {
 
     @MainActor
     static func restoreCollections(
+        from storageURL: URL,
+        userDefaults: UserDefaults,
+        fileManager: FileManager,
+        decoder: JSONDecoder
+    ) -> ExperimentCollectionRestoration {
+        var restoration = restoreLibrary(
+            from: storageURL,
+            userDefaults: userDefaults,
+            fileManager: fileManager,
+            decoder: decoder
+        )
+        guard !restoration.blocksWrites else { return restoration }
+
+        let runsURL = runsURL(besides: storageURL)
+        guard fileManager.fileExists(atPath: runsURL.path) else {
+            // Earlier versions kept runs inside the library file; saving moves them out of it.
+            restoration.shouldPersist = restoration.shouldPersist || !restoration.document.runs.isEmpty
+            return restoration
+        }
+
+        do {
+            let runs = try ExperimentPersistenceDocument.decodeCollection(
+                FoundationLabExperimentRun.self,
+                from: Data(contentsOf: runsURL),
+                decoder: decoder
+            )
+            restoration.document.runs = runs.values
+            guard runs.discardedElementCount > 0 else { return restoration }
+        } catch {
+            guard backUpCorruptStorageFile(at: runsURL, fileManager: fileManager) else {
+                restoration.blocksWrites = true
+                restoration.message = String(
+                    localized: """
+                        Couldn’t fully restore the experiment library because its file is unreadable. \
+                        Your in-memory work is still available.
+                        """
+                )
+                return restoration
+            }
+        }
+
+        restoration.shouldPersist = true
+        restoration.message = restoration.message ?? String(
+            localized: "Couldn’t fully restore some damaged experiment library entries. Your in-memory work is still available."
+        )
+        return restoration
+    }
+
+    @MainActor
+    private static func restoreLibrary(
         from storageURL: URL,
         userDefaults: UserDefaults,
         fileManager: FileManager,
@@ -229,11 +296,14 @@ private extension ExperimentPersistenceRepository {
         at storageURL: URL,
         fileManager: FileManager
     ) -> Bool {
-        let backupURL = storageURL.deletingLastPathComponent().appending(
+        var backupURL = storageURL.deletingLastPathComponent().appending(
             path: "experiment-library-corrupt-\(UUID().uuidString).json"
         )
         do {
             try fileManager.moveItem(at: storageURL, to: backupURL)
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try? backupURL.setResourceValues(values)
             return true
         } catch {
             return false
@@ -247,5 +317,12 @@ private extension ExperimentPersistenceRepository {
 
     nonisolated static var emptyDocument: ExperimentPersistenceDocument {
         ExperimentPersistenceDocument(schemaVersion: currentSchemaVersion)
+    }
+}
+
+private extension FoundationLabExperimentRun {
+    /// Tool output from these sources is recorded in the run's events.
+    nonisolated var holdsPersonalData: Bool {
+        !Set(configuration.selectedTools).isDisjoint(with: [.calendar, .contacts, .health, .location, .reminders])
     }
 }
