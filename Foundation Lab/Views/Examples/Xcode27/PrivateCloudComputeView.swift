@@ -28,7 +28,7 @@ struct PrivateCloudComputeView: View {
                         Text("Reset")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.glass)
+                    .glassButtonStyle()
 
                     Button(action: toggleInspection) {
                         Label(
@@ -37,7 +37,7 @@ struct PrivateCloudComputeView: View {
                         )
                         .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.glassProminent)
+                    .prominentGlassButtonStyle()
                 }
                 .controlSize(.large)
 

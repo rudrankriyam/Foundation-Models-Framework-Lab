@@ -85,6 +85,21 @@ struct PlaygroundView: View {
 #endif
             }
         }
+#if os(visionOS)
+        .sheet(isPresented: $showsInspector) {
+            NavigationStack {
+                PlaygroundInspectorView(
+                    experimentStore: experimentStore,
+                    viewModel: viewModel,
+                    applyConfiguration: applyInspectorConfiguration
+                )
+                .navigationTitle("Configuration")
+                .toolbar {
+                    Button("Done", action: dismissInspector)
+                }
+            }
+        }
+#else
         .inspector(isPresented: $showsInspector) {
             if showsInspector {
                 Group {
@@ -141,6 +156,7 @@ struct PlaygroundView: View {
 #endif
             }
         }
+#endif
 #if os(iOS)
         .sheet(isPresented: $showsSettings) {
             NavigationStack {

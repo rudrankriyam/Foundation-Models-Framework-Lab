@@ -28,7 +28,7 @@ struct RunsView: View {
         .navigationTitle("Runs")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.large)
-        #else
+        #elseif os(macOS)
         .navigationSubtitle("Exact configurations, output, and timing")
         #endif
         .searchable(text: $searchText, prompt: "Search runs")

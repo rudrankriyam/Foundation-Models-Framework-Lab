@@ -27,7 +27,7 @@ struct LibraryView: View {
         .navigationTitle("Library")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.large)
-        #else
+        #elseif os(macOS)
         .navigationSubtitle("Ready-made recipes and saved experiments")
         #endif
         .searchable(

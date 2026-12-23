@@ -65,7 +65,7 @@ struct HealthChatInputView: View {
 
                 Button("Send Message", systemImage: "arrow.up", action: sendMessage)
                 .labelStyle(.iconOnly)
-                .buttonStyle(.glassProminent)
+                .prominentGlassButtonStyle()
                 .controlSize(.large)
                 .frame(
                     minWidth: FoundationLabLayout.minimumTouchTarget,
