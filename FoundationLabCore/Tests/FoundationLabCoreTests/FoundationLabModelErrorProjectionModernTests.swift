@@ -7,7 +7,7 @@ import FoundationModelsKit
 
 private enum FoundationModelsModernRuntimeSupport {
     private static let requiredSymbol =
-        "_$s16FoundationModels9GenerablePAAE20promptRepresentationAA6PromptVvg"
+        "$s16FoundationModels9GenerablePAAE20promptRepresentationAA6PromptVvg"
 
     static let isAvailable = dlsym(
         UnsafeMutableRawPointer(bitPattern: -2),

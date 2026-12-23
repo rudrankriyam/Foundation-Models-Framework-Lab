@@ -2433,6 +2433,262 @@
         }
       }
     },
+    "The conversation changed while the model was responding. Wait for it to finish, then try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Unterhaltung wurde geändert, während das Modell antwortete. Warte, bis es fertig ist, und versuche es dann erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The conversation changed while the model was responding. Wait for it to finish, then try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conversación cambió mientras el modelo respondía. Espera a que termine e inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conversation a changé pendant la réponse du modèle. Attendez qu’il ait terminé, puis réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conversazione è cambiata mentre il modello rispondeva. Attendi che finisca, poi riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデルの応答中に会話が変更されました。完了するまで待ってから、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델이 응답하는 동안 대화가 변경되었습니다. 완료될 때까지 기다린 후 다시 시도하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A conversa mudou enquanto o modelo respondia. Aguarde a conclusão e tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型响应时对话发生了更改。请等待完成后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型回應時對話已變更。請等待完成後再試一次。"
+          }
+        }
+      }
+    },
+    "The model can’t read part of this conversation. Start a new experiment and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Modell kann einen Teil dieser Unterhaltung nicht lesen. Starte ein neues Experiment und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The model can’t read part of this conversation. Start a new experiment and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo no puede leer parte de esta conversación. Inicia un nuevo experimento e inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle ne peut pas lire une partie de cette conversation. Commencez une nouvelle expérience et réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello non può leggere una parte di questa conversazione. Avvia un nuovo esperimento e riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデルはこの会話の一部を読み取れません。新しい実験を開始して、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델이 이 대화의 일부를 읽을 수 없습니다. 새 실험을 시작한 후 다시 시도하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo não consegue ler parte desta conversa. Inicie um novo experimento e tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型无法读取此对话的部分内容。请开始新的实验，然后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型無法讀取此對話的部分內容。請開始新的實驗，然後再試一次。"
+          }
+        }
+      }
+    },
+    "The model doesn’t support something this request needs. Change the request or choose another model." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Modell unterstützt etwas nicht, das diese Anfrage benötigt. Ändere die Anfrage oder wähle ein anderes Modell."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The model doesn’t support something this request needs. Change the request or choose another model."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo no admite algo que esta solicitud necesita. Cambia la solicitud o elige otro modelo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle ne prend pas en charge un élément requis par cette requête. Modifiez la requête ou choisissez un autre modèle."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello non supporta qualcosa di necessario per questa richiesta. Modifica la richiesta o scegli un altro modello."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このリクエストに必要な機能にモデルが対応していません。リクエストを変更するか、別のモデルを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델이 이 요청에 필요한 기능을 지원하지 않습니다. 요청을 변경하거나 다른 모델을 선택하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo não oferece suporte a algo que esta solicitação precisa. Altere a solicitação ou escolha outro modelo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型不支持此请求所需的功能。请更改请求或选择其他模型。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型不支援此請求所需的功能。請更改請求或選擇其他模型。"
+          }
+        }
+      }
+    },
+    "The model took too long to respond. Try again or shorten the prompt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Modell hat zu lange für die Antwort gebraucht. Versuche es erneut oder kürze den Prompt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The model took too long to respond. Try again or shorten the prompt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo tardó demasiado en responder. Inténtalo de nuevo o acorta el prompt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle a mis trop de temps à répondre. Réessayez ou raccourcissez le prompt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello ha impiegato troppo tempo a rispondere. Riprova o accorcia il prompt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデルの応答に時間がかかりすぎました。もう一度試すか、プロンプトを短くしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델이 응답하는 데 너무 오래 걸렸습니다. 다시 시도하거나 프롬프트를 줄이세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo demorou demais para responder. Tente novamente ou encurte o prompt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型响应时间过长。请重试或缩短提示词。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型回應時間過長。請再試一次或縮短提示詞。"
+          }
+        }
+      }
+    },
     "The prompt is sent to the active profile in the shared session" : {
       "localizations" : {
         "de" : {
