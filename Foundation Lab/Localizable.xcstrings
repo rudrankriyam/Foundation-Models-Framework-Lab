@@ -1526,13 +1526,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提示词处剩余"
+            "value" : "发送提示词时剩余"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提示詞處剩餘"
+            "value" : "傳送提示詞時剩餘"
           }
         }
       }
@@ -5410,7 +5410,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "產生本地化回應"
+            "value" : "產生在地化回應"
           }
         }
       }
@@ -6099,7 +6099,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ヘルスデータを利用できません"
+            "value" : "ヘルスケアデータを利用できません"
           }
         },
         "ko" : {
@@ -12326,7 +12326,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "探したいのは?"
+            "value" : "探したいのは？"
           }
         },
         "ko" : {
@@ -19899,7 +19899,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コンテキストウィンドウ"
+            "value" : "コンテキストウインドウ"
           }
         },
         "ko" : {
@@ -23562,7 +23562,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "許可, 必須, 禁止"
+            "value" : "許可、必須、禁止"
           }
         },
         "ko" : {
@@ -24092,7 +24092,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此回合的 App 策略"
+            "value" : "此轮次的 App 策略"
           }
         },
         "zh-Hant" : {
@@ -24866,7 +24866,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此演示中批准"
+            "value" : "已在此示範中核准"
           }
         }
       }
@@ -24918,7 +24918,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pergunte"
+            "value" : "Perguntar"
           }
         },
         "zh-Hans" : {
@@ -26360,7 +26360,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elija vídeo"
+            "value" : "Elegir vídeo"
           }
         },
         "fr" : {
@@ -27920,7 +27920,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "현재 장치"
+            "value" : "현재 기기"
           }
         },
         "pt-BR" : {
@@ -30050,7 +30050,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "格式化陣列出錯 : %@"
+            "value" : "格式化陣列出錯：%@"
           }
         }
       }
@@ -30108,13 +30108,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "格式化内容出错 : %@"
+            "value" : "格式化内容出错：%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "格式化內容錯誤 : %@"
+            "value" : "格式化內容出錯：%@"
           }
         }
       }
@@ -32348,13 +32348,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从 App 状态"
+            "value" : "来自 App 状态"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從 App 狀態"
+            "value" : "來自 App 狀態"
           }
         }
       }
@@ -33122,7 +33122,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "硬件"
+            "value" : "硬體"
           }
         }
       }
@@ -35594,7 +35594,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "限界に達しました。リセット %@"
+            "value" : "上限に達しました。リセット: %@"
           }
         },
         "ko" : {
@@ -35682,7 +35682,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "線性項目"
+            "value" : "線性條目"
           }
         }
       }
@@ -35692,7 +35692,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listen Sie die wichtigsten Punkte stichpunktartig auf."
+            "value" : "Liste die wichtigsten Erkenntnisse in Stichpunkten auf."
           }
         },
         "en" : {
@@ -35704,7 +35704,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enumere los puntos clave en una lista."
+            "value" : "Enumera las conclusiones principales en viñetas."
           }
         },
         "fr" : {
@@ -37602,7 +37602,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "尚未有語言報告。"
+            "value" : "尚未回報任何語言。"
           }
         }
       }
@@ -37858,7 +37858,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未包含已取回的內容。"
+            "value" : "未包含已擷取的內容。"
           }
         }
       }
@@ -39894,7 +39894,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controles objetivos"
+            "value" : "Verificações objetivas"
           }
         },
         "zh-Hans" : {
@@ -42265,7 +42265,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busca somente para leitura"
+            "value" : "Busca somente leitura"
           }
         },
         "zh-Hans" : {
@@ -43993,7 +43993,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restaure os padrões deste exemplo"
+            "value" : "Restaura os padrões deste exemplo"
           }
         },
         "zh-Hans" : {
@@ -44127,7 +44127,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "获取内容"
+            "value" : "检索到的内容"
           }
         },
         "zh-Hant" : {
@@ -45407,7 +45407,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储附件"
+            "value" : "保存附件"
           }
         },
         "zh-Hant" : {
@@ -48668,7 +48668,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelo de sistema"
+            "value" : "Modelo do sistema"
           }
         },
         "zh-Hans" : {
@@ -53026,13 +53026,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未信任的工具输出"
+            "value" : "不受信任的工具输出"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未信任的工具輸出"
+            "value" : "不受信任的工具輸出"
           }
         }
       }
@@ -54172,7 +54172,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esperando por um tokenizer"
+            "value" : "Aguardando o tokenizador"
           }
         },
         "zh-Hans" : {
@@ -54760,7 +54760,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "工作坊"
+            "value" : "研討會"
           }
         }
       }
@@ -59112,13 +59112,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "添加源..."
+            "value" : "添加源…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新增來源..."
+            "value" : "新增來源…"
           }
         }
       }
@@ -60118,7 +60118,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "健康データについて質問する"
+            "value" : "ヘルスケアデータについて質問する"
           }
         },
         "ko" : {
@@ -60228,7 +60228,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pregunte por datos de Salud"
+            "value" : "Pregunte sobre los datos de Salud"
           }
         },
         "fr" : {
@@ -60246,7 +60246,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "健康データについて質問する"
+            "value" : "ヘルスケアデータについて質問する"
           }
         },
         "ko" : {
@@ -60292,7 +60292,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pregunte por la imagen"
+            "value" : "Pregunte sobre la imagen"
           }
         },
         "fr" : {
@@ -60356,7 +60356,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pregunte por las notas indexadas"
+            "value" : "Pregunte sobre las notas indexadas"
           }
         },
         "fr" : {
@@ -60484,7 +60484,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pregunte por sus fuentes"
+            "value" : "Pregunte sobre sus fuentes"
           }
         },
         "fr" : {
@@ -62048,7 +62048,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ランタイムでオブジェクトスキーマを作成"
+            "value" : "実行時にオブジェクトスキーマを作成"
           }
         },
         "ko" : {
@@ -63548,13 +63548,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "检查语言支持..."
+            "value" : "检查语言支持…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檢查語言支援..."
+            "value" : "檢查語言支援…"
           }
         }
       }
@@ -64444,7 +64444,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拷贝消息"
+            "value" : "复制消息"
           }
         },
         "zh-Hant" : {
@@ -64811,7 +64811,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "健康データをロードできませんでした"
+            "value" : "ヘルスケアデータをロードできませんでした"
           }
         },
         "ko" : {
@@ -64875,7 +64875,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新しい実験を作成しますか?"
+            "value" : "新しい実験を作成しますか？"
           }
         },
         "ko" : {
@@ -65515,7 +65515,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "インデックス付きソースをすべて削除しますか?"
+            "value" : "インデックス付きソースをすべて削除しますか？"
           }
         },
         "ko" : {
@@ -65579,7 +65579,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "実行履歴をすべて削除しますか?"
+            "value" : "実行履歴をすべて削除しますか？"
           }
         },
         "ko" : {
@@ -65643,7 +65643,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この会話を削除しますか?"
+            "value" : "この会話を削除しますか？"
           }
         },
         "ko" : {
@@ -65707,7 +65707,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この保存された実験を削除しますか?"
+            "value" : "この保存された実験を削除しますか？"
           }
         },
         "ko" : {
@@ -66609,7 +66609,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "장치 언어"
+            "value" : "기기 언어"
           }
         },
         "pt-BR" : {
@@ -66813,7 +66813,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文件问答"
+            "value" : "文档问答"
           }
         },
         "zh-Hant" : {
@@ -69315,7 +69315,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文件"
+            "value" : "檔案"
           }
         }
       }
@@ -70909,13 +70909,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在生成答案..."
+            "value" : "正在生成答案…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在產生答案..."
+            "value" : "正在產生答案…"
           }
         }
       }
@@ -72445,13 +72445,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导入图像..."
+            "value" : "导入图像…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "匯入影像..."
+            "value" : "匯入影像…"
           }
         }
       }
@@ -72509,13 +72509,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在导入替换..."
+            "value" : "正在导入替换…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在匯入替換..."
+            "value" : "正在匯入替換…"
           }
         }
       }
@@ -72829,13 +72829,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "索引四个示例笔记..."
+            "value" : "索引四个示例笔记…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "索引四個範例筆記..."
+            "value" : "索引四個範例筆記…"
           }
         }
       }
@@ -74027,7 +74027,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "健康データを読み込み中…"
+            "value" : "ヘルスケアデータを読み込み中…"
           }
         },
         "ko" : {
@@ -74045,13 +74045,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在加载健康数据..."
+            "value" : "正在加载健康数据…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在載入健康資料..."
+            "value" : "正在載入健康資料…"
           }
         }
       }
@@ -74109,13 +74109,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在加载支持的语言..."
+            "value" : "正在加载支持的语言…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在載入支援的語言..."
+            "value" : "正在載入支援的語言…"
           }
         }
       }
@@ -74435,7 +74435,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本地化 App 模式"
+            "value" : "在地化 App 模式"
           }
         }
       }
@@ -75243,7 +75243,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "利用可能な健康データがありません"
+            "value" : "利用可能なヘルスケアデータがありません"
           }
         },
         "ko" : {
@@ -78275,7 +78275,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "項目"
+            "value" : "專案"
           }
         }
       }
@@ -78379,7 +78379,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "健康データの読み取り"
+            "value" : "ヘルスケアデータの読み取り"
           }
         },
         "ko" : {
@@ -81603,7 +81603,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜尋設置"
+            "value" : "搜尋設定"
           }
         }
       }
@@ -82173,13 +82173,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜索来源..."
+            "value" : "搜索来源…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜尋來源..."
+            "value" : "搜尋來源…"
           }
         }
       }
@@ -91588,7 +91588,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不可讀的參數"
+            "value" : "無法讀取的引數"
           }
         }
       }
@@ -92652,7 +92652,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "どのような食事を見積もればよいですか?"
+            "value" : "どの食事を推定しますか？"
           }
         },
         "ko" : {
@@ -92716,7 +92716,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "どのような睡眠データが利用可能ですか?"
+            "value" : "どのような睡眠データが利用可能ですか？"
           }
         },
         "ko" : {
@@ -92844,7 +92844,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "雨について言及しているハイキングのアドバイスはどれですか?"
+            "value" : "雨について言及しているハイキングのアドバイスはどれですか？"
           }
         },
         "ko" : {
