@@ -262,7 +262,10 @@ extension ChatViewModel {
     }
 
     var needsDateRefreshBeforeRun: Bool {
-        sessionCount == 1 && FoundationLabBuiltInTool.needsDateRefresh(for: selectedTools, before: session.transcript)
+        !isLoading
+            && !session.isResponding
+            && sessionCount == 1
+            && FoundationLabBuiltInTool.needsDateRefresh(for: selectedTools, before: session.transcript)
     }
 
     func applyGenerationOptions(_ options: FoundationModelGenerationOptions) {
