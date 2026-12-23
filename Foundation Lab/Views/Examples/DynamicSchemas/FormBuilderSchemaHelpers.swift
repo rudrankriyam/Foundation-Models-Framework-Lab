@@ -218,25 +218,10 @@ extension FormBuilderSchemaView {
         )
     }
 
-    func describeSchema(_ schema: DynamicGenerationSchema) -> String {
-        var description = "Schema Definition:\n"
-        description += "Fields:\n"
-
-        // Note: In a real implementation, we would need access to schema internals
-        // For now, we just show the basic info
-        description += "  [Schema details would be displayed here]\n"
-
-        return description
-    }
-
-    func getPattern(from schema: DynamicGenerationSchema) -> String? {
-        // This is a simplified version - in real implementation would need to inspect schema internals
-        return nil
-    }
-
-    func getRange(from schema: DynamicGenerationSchema) -> (Any?, Any?)? {
-        // This is a simplified version - in real implementation would need to inspect schema internals
-        return nil
+    func describeSchema(_ schema: GenerationSchema) throws -> String {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        return String(data: try encoder.encode(schema), encoding: .utf8) ?? String(localized: "Unable to format")
     }
 
     func formatGeneratedContent(_ content: GeneratedContent) -> String {
