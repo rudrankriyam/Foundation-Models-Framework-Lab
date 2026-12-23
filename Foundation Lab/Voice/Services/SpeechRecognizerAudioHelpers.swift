@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import FoundationLabCore
 import Speech
 import AVFoundation
 import AVFAudio
@@ -74,12 +75,14 @@ extension SpeechRecognizer {
         }
     }
 
-    func configureAudioSessionIfNeeded() async throws {
+    func configureAudioSessionIfNeeded(lease: UUID) async throws {
         logger.debug("Configuring audio session for speech recognition")
 
         #if os(iOS)
         do {
-            try await Self.configureAudioSession()
+            try await AudioSessionLeaseCoordinator.voice.activate(lease) {
+                try await Self.configureAudioSession()
+            }
             logger.debug("Audio session configured successfully")
         } catch is CancellationError {
             throw CancellationError()
