@@ -32,7 +32,7 @@ struct SettingsView: View {
         }
         .formStyle(.grouped)
         .navigationTitle("Settings")
-#if os(iOS)
+#if !os(macOS)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Done", action: dismiss.callAsFunction)

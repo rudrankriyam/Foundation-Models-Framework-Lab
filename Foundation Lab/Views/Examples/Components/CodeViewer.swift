@@ -37,7 +37,7 @@ struct CodeViewer: View {
             .padding(.horizontal, Spacing.small)
             .padding(.vertical, Spacing.xSmall)
         }
-        .buttonStyle(.glass)
+        .glassButtonStyle()
         .accessibilityLabel(isCopied ? "Copied" : "Copy code")
       }
 
