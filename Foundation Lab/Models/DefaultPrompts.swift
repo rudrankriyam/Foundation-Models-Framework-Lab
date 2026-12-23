@@ -124,12 +124,6 @@ enum DefaultPrompts {
   static let creativeWritingInstructions =
     "You are a creative writing assistant. Help users develop compelling stories, characters, and narratives."
 
-  static let journalingInstructions =
-    """
-    You are a gentle journaling coach. Offer empathetic prompts, a short uplifting message,
-    2-3 sentence starters, 3 summary bullets, and a few themes without judgment.
-    """
-
   // Model Availability
   static let modelAvailabilitySuggestions = [
     "Check if Apple Intelligence is available",
@@ -224,66 +218,6 @@ let review = response.content
 """
   }
 #endif
-
-  static func streamingResponseCode(prompt: String) -> String {
-    let escapedPrompt = codeEscaped(prompt)
-    return """
-import FoundationModels
-
-let session = LanguageModelSession()
-
-// Stream the response token by token
-let stream = session.streamResponse(to: "\(escapedPrompt)")
-for try await partialResponse in stream {
-}
-"""
-  }
-
-  static func journalingCode(prompt: String) -> String {
-    let escapedPrompt = codeEscaped(prompt)
-    return """
-import FoundationLabCore
-import FoundationModels
-
-// Uses JournalEntrySummary struct from FoundationLabCore
-let session = LanguageModelSession(
-    instructions: Instructions("\(journalingInstructions)")
-)
-let response = try await session.respond(
-    to: "\(escapedPrompt)",
-    generating: JournalEntrySummary.self
-)
-let summary = response.content
-
-"""
-  }
-
-  static func creativeWritingCode(prompt: String, instructions: String? = nil) -> String {
-    var code = "import FoundationModels\n\n"
-    code += "// Uses StoryOutline struct from DataModels.swift\n"
-    let escapedPrompt = codeEscaped(prompt)
-
-    if let instructions = instructions, !instructions.isEmpty {
-      let escapedInstructions = codeEscaped(instructions)
-      code += "// Create session with creative writing instructions\n"
-      code += "let session = LanguageModelSession(\n"
-      code += "    instructions: Instructions(\"\(escapedInstructions)\")\n"
-      code += ")\n\n"
-    } else {
-      code += "let session = LanguageModelSession()\n\n"
-    }
-
-    code += "let response = try await session.respond(\n"
-    code += "    to: \"\(escapedPrompt)\",\n"
-    code += "    generating: StoryOutline.self\n"
-    code += ")\n\n"
-    code += "let story = response.content\n"
-    code += "print(\"Title: \\(story.title)\")\n"
-    code += "print(\"Genre: \\(story.genre)\")\n"
-    code += "print(\"Themes: \\(story.themes.joined(separator: \", \"))\")"
-
-    return code
-  }
 
   static let modelAvailabilityCode = """
 import FoundationModelsKit

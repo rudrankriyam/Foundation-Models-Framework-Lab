@@ -204,6 +204,11 @@ struct HealthTranscriptEntryView: View {
             // Don't show instructions in chat UI
             EmptyView()
 
+        case .data(let data):
+            if #available(iOS 27.2, macOS 27.2, visionOS 27.2, *) {
+                TranscriptDataEntryView(entry: data)
+            }
+
         @unknown default:
             EmptyView()
         }

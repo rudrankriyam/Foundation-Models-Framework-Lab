@@ -9,6 +9,7 @@ import FoundationModelsKit
 import CoreGraphics
 
 import FoundationModels
+import UniformTypeIdentifiers
 
 struct SessionTranscriptSnapshot: Equatable, Sendable {
     struct Entry: Equatable, Identifiable, Sendable {
@@ -19,6 +20,7 @@ struct SessionTranscriptSnapshot: Equatable, Sendable {
             case toolCalls
             case toolOutput
             case response
+            case data
             case unknown
 
             var title: String {
@@ -35,6 +37,8 @@ struct SessionTranscriptSnapshot: Equatable, Sendable {
                     String(localized: "Tool Output")
                 case .response:
                     String(localized: "Response")
+                case .data:
+                    String(localized: "Data Entry")
                 case .unknown:
                     String(localized: "Unknown Entry")
                 }
@@ -54,6 +58,8 @@ struct SessionTranscriptSnapshot: Equatable, Sendable {
                     "wrench.and.screwdriver"
                 case .response:
                     "sparkles"
+                case .data:
+                    "doc"
                 case .unknown:
                     "questionmark.circle"
                 }
@@ -160,19 +166,47 @@ extension SessionTranscriptSnapshot {
             capture(output, ordinal: ordinal)
         case .response(let response):
             capture(response, ordinal: ordinal)
+        case .data(let data):
+            if #available(iOS 27.2, macOS 27.2, visionOS 27.2, *) {
+                capture(data, ordinal: ordinal)
+            } else {
+                unknownCapture(transcriptEntry, ordinal: ordinal)
+            }
         @unknown default:
-            Capture(
-                entry: Entry(
-                    id: "\(ordinal)-unknown",
-                    frameworkID: String(localized: "Unavailable"),
-                    ordinal: ordinal,
-                    kind: .unknown,
-                    summary: transcriptEntry.description,
-                    segments: [],
-                    fields: []
-                )
-            )
+            unknownCapture(transcriptEntry, ordinal: ordinal)
         }
+    }
+
+    private static func unknownCapture(_ transcriptEntry: Transcript.Entry, ordinal: Int) -> Capture {
+        Capture(
+            entry: Entry(
+                id: "\(ordinal)-unknown",
+                frameworkID: String(localized: "Unavailable"),
+                ordinal: ordinal,
+                kind: .unknown,
+                summary: transcriptEntry.description,
+                segments: [],
+                fields: []
+            )
+        )
+    }
+
+    @available(iOS 27.2, macOS 27.2, visionOS 27.2, *)
+    private static func capture(_ data: Transcript.DataEntry, ordinal: Int) -> Capture {
+        Capture(
+            entry: Entry(
+                id: "\(ordinal)-\(data.id)",
+                frameworkID: data.id,
+                ordinal: ordinal,
+                kind: .data,
+                summary: data.contentType.summary(of: data.content),
+                segments: [],
+                fields: [
+                    Entry.Field(name: String(localized: "Content type"), value: data.contentType.identifier),
+                    Entry.Field(name: String(localized: "Metadata"), value: prettyJSON(data.metadata.jsonString))
+                ]
+            )
+        )
     }
 
     private static func capture(_ instructions: Transcript.Instructions, ordinal: Int) -> Capture {
@@ -343,7 +377,7 @@ extension SessionTranscriptSnapshot {
                 return Segment(
                     id: id,
                     kind: .attachment,
-                    label: attachment.label ?? String(localized: "Image attachment"),
+                    label: attachment.label ?? attachmentTitle(attachment.content),
                     content: attachmentDescription(attachment.content)
                 )
             @unknown default:
@@ -357,6 +391,13 @@ extension SessionTranscriptSnapshot {
         }
     }
 
+    private static func attachmentTitle(_ attachment: Transcript.Attachment) -> String {
+        if case .image = attachment {
+            return String(localized: "Image attachment")
+        }
+        return String(localized: "Data Attachment")
+    }
+
     private static func attachmentDescription(_ attachment: Transcript.Attachment) -> String {
         switch attachment {
         case .image(let image):
@@ -364,6 +405,11 @@ extension SessionTranscriptSnapshot {
                 return url.lastPathComponent
             }
             return String(localized: "\(image.cgImage.width) × \(image.cgImage.height) pixels")
+        case .data(let data):
+            if #available(iOS 27.2, macOS 27.2, visionOS 27.2, *) {
+                return data.contentType.summary(of: data.content)
+            }
+            return String(localized: "A newer attachment type was emitted.")
         @unknown default:
             return String(localized: "A newer attachment type was emitted.")
         }
