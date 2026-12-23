@@ -59,8 +59,18 @@ final class ExperimentStore {
             != Self.comparableConfiguration(savedExperiment)
     }
 
+    /// Reads the text typed in the Playground, which reaches the active experiment only when it runs.
+    /// The argument is the load revision that the text must belong to.
+    @ObservationIgnored var typedPrompt: @MainActor (Int) -> String = { _ in "" }
+
+    var hasUnsentPrompt: Bool {
+        let prompt = typedPrompt(activeExperimentLoadRevision)
+        return !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && prompt != activeExperiment.prompt
+    }
+
     /// True when the active edits differ from what was loaded and exist in neither the Library nor Runs.
     var hasUnrecoverableEdits: Bool {
+        if hasUnsentPrompt { return true }
         let activeConfiguration = Self.comparableConfiguration(activeExperiment)
         if let loadedExperiment, activeConfiguration == Self.comparableConfiguration(loadedExperiment) {
             return false
@@ -146,6 +156,7 @@ extension ExperimentStore {
         let configuration = run.configuration
         let isOutdated = savedExperiments.contains {
             $0.id == configuration.id
+                && $0.modifiedAt > configuration.modifiedAt
                 && Self.comparableConfiguration($0) != Self.comparableConfiguration(configuration)
         }
         open(isOutdated ? configuration.asNewExperiment() : configuration)
@@ -351,5 +362,6 @@ private extension ExperimentStore {
 private extension FoundationLabExperimentConfiguration {
     var hasContent: Bool {
         !name.isEmpty || !summary.isEmpty || !prompt.isEmpty || !instructions.isEmpty || !selectedTools.isEmpty
+            || modelRuntime != .onDevice || generationOptions != FoundationModelGenerationOptions()
     }
 }

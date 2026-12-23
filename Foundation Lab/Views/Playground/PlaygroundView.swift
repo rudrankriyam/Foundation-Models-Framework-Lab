@@ -38,19 +38,6 @@ struct PlaygroundView: View {
             )
 
             Divider()
-                .confirmationDialog(
-                    "Discard your changes?",
-                    isPresented: pendingExperimentBinding,
-                    titleVisibility: .visible,
-                    presenting: experimentStore.pendingExperiment
-                ) { configuration in
-                    Button("Discard Changes and Open", role: .destructive) {
-                        experimentStore.confirmPendingExperiment(configuration)
-                    }
-                    Button("Keep Editing", role: .cancel, action: experimentStore.cancelPendingExperiment)
-                } message: { _ in
-                    Text("Unsaved changes to this experiment will be lost.")
-                }
 
             TokenUsageBar(
                 currentTokenCount: viewModel.currentTokenCount,
@@ -195,17 +182,6 @@ struct PlaygroundView: View {
 }
 
 private extension PlaygroundView {
-    private var pendingExperimentBinding: Binding<Bool> {
-        Binding(
-            get: { experimentStore.pendingExperiment != nil },
-            set: { isPresented in
-                if !isPresented {
-                    experimentStore.cancelPendingExperiment()
-                }
-            }
-        )
-    }
-
     private var inspectorPreferredWidth: CGFloat {
 #if os(macOS)
         min(
@@ -345,7 +321,8 @@ private extension PlaygroundView {
     }
 
     private func requestNewExperiment() {
-        if experimentStore.hasUnsavedActiveExperiment, hasMeaningfulActiveExperiment {
+        if experimentStore.hasUnsentPrompt
+            || (experimentStore.hasUnsavedActiveExperiment && hasMeaningfulActiveExperiment) {
             showsDiscardConfirmation = true
         } else {
             createExperiment()

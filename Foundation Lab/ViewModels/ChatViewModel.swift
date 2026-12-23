@@ -304,6 +304,11 @@ extension ChatViewModel {
         isLoading = false
     }
 
+    /// The typed prompt, or an empty string while it still belongs to a previously loaded experiment.
+    func typedPrompt(forLoadRevision revision: Int) -> String {
+        activeExperimentLoadRevision == revision ? draftPrompt : ""
+    }
+
     func dismissError() {
         showError = false
         errorMessage = nil
