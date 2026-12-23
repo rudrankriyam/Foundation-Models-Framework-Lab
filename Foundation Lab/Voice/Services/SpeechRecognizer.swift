@@ -156,6 +156,7 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
     private(set) var audioEngine = AVAudioEngine()
     private var stateHandlers: [UUID: (SpeechRecognitionState) -> Void] = [:]
     var audioBufferCount = 0
+    var activeTapID: UUID?
     private var activeStartID: UUID?
     private var audioSessionLease = UUID()
 

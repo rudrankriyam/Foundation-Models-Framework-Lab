@@ -49,7 +49,8 @@ nonisolated private struct TransferredAudioBuffer: @unchecked Sendable {
 
 extension SpeechRecognizer {
     nonisolated private static func makeAudioTapHandler(
-        for recognizer: SpeechRecognizer
+        for recognizer: SpeechRecognizer,
+        tapID: UUID
     ) -> AVAudioNodeTapBlock {
         { [weak recognizer] buffer, _ in
             guard let bufferCopy = copyAudioBuffer(buffer) else { return }
@@ -57,7 +58,8 @@ extension SpeechRecognizer {
             let frameLength = bufferCopy.frameLength
 
             Task { @MainActor [weak recognizer] in
-                guard let recognizer, let request = recognizer.recognitionRequest else { return }
+                guard let recognizer, recognizer.activeTapID == tapID,
+                      let request = recognizer.recognitionRequest else { return }
                 let bufferCopy = transferredBuffer.value
                 request.append(bufferCopy)
                 recognizer.transcript.receiveAudio()
@@ -134,7 +136,9 @@ extension SpeechRecognizer {
         }
 
         audioBufferCount = 0
-        let audioTapHandler = Self.makeAudioTapHandler(for: self)
+        let tapID = UUID()
+        activeTapID = tapID
+        let audioTapHandler = Self.makeAudioTapHandler(for: self, tapID: tapID)
         inputNode.installTap(
             onBus: 0,
             bufferSize: 1024,
