@@ -17,5 +17,6 @@ struct ImageInputRunResult: Identifiable {
     let totalTokens: Int
     let transcriptEntryCount: Int
     let attachmentSegmentCount: Int
+    let toolCalls: [String]
     let duration: Duration
 }
