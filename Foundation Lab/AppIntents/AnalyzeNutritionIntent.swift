@@ -32,6 +32,10 @@ struct AnalyzeNutritionIntent: AppIntent {
             )
         )
 
-        return .result(value: response.analysis.insights)
+        guard response.isHeuristic else {
+            return .result(value: response.analysis.insights)
+        }
+        let note = String(localized: "Numbers come from a small built-in food table, because the model declined this meal.")
+        return .result(value: "\(note) \(response.analysis.insights)")
     }
 }
