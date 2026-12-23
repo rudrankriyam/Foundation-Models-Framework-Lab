@@ -15,7 +15,7 @@ struct UnionTypesSchemaView {}
 @main
 struct SchemaCheck {
     static func main() async {
-        var failures = checkPatterns() + checkUnknownEmails()
+        var failures = checkPatterns() + checkUnknownContactDetails()
         let model = SystemLanguageModel.default
 
         for example in examples {
@@ -32,7 +32,7 @@ struct SchemaCheck {
         }
 
         if model.isAvailable {
-            failures += await checkExtractedEmails()
+            failures += await checkExtractedContactDetails()
         } else {
             print("The on-device model is unavailable, so it did not check the guides.")
         }
@@ -65,49 +65,58 @@ struct SchemaCheck {
         return failures
     }
 
-    static let emailTexts: [(text: String, email: String?)] = [
-        ("Lin, lin+jobs@mail.my-firm.co.uk, 3 years of experience", "lin+jobs@mail.my-firm.co.uk"),
-        ("Ada Park, ada.park@example.com, 12 years of experience", "ada.park@example.com"),
-        ("Sean O'Brien, o'brien@example.ie, 5 years of experience", "o'brien@example.ie"),
-        ("Pat, first_last@sub.example.com, 7 years of experience", "first_last@sub.example.com"),
-        ("Kim, 4 years of experience", nil)
+    static let contactTexts: [(text: String, email: String?, phone: String?)] = [
+        ("Lin, lin+jobs@mail.my-firm.co.uk, +44 20 7946 0958, 3 years of experience",
+         "lin+jobs@mail.my-firm.co.uk", "+44 20 7946 0958"),
+        ("Ada Park, ada.park@example.com, (555) 123-4567, 12 years of experience", "ada.park@example.com", "(555) 123-4567"),
+        ("Sean O'Brien, o'brien@example.ie, 5 years of experience", "o'brien@example.ie", nil),
+        ("Pat, first_last@sub.example.com, 555.123.4567, 7 years of experience", "first_last@sub.example.com", "555.123.4567"),
+        ("Mei, phone 03-1234-5678, 7 years of experience", nil, "03-1234-5678"),
+        ("Kim, 4 years of experience", nil, nil)
     ]
 
-    static func checkUnknownEmails() -> Int {
-        var failures = 0
-        for (text, email) in emailTexts {
-            for (candidate, isKnown) in [(email, true), ("someone@example.com", false)] {
-                guard let candidate else { continue }
-                let json = "{\"personalInfo\": {\"email\": \"\(candidate)\"}}"
-                if ExtractedEmails.unknown(in: json, source: text).isEmpty != isKnown {
-                    print("error: \(candidate) is \(isKnown ? "" : "not ")in \"\(text)\"")
-                    failures += 1
-                }
-            }
+    static func checkUnknownContactDetails() -> Int {
+        var samples: [(key: String, value: String, text: String, isKnown: Bool)] = [
+            // A part of an address or a number is not the whole one.
+            ("email", "park@example.com", contactTexts[1].text, false),
+            ("phone", "7946 0958", contactTexts[0].text, false),
+            ("phone", "03-1234-567", contactTexts[4].text, false)
+        ]
+        for (text, email, phone) in contactTexts {
+            samples.append(("email", "someone@example.com", text, false))
+            samples.append(("phone", "(020) 794-6094", text, false))
+            if let email { samples.append(("email", email, text, true)) }
+            if let phone { samples.append(("phone", phone, text, true)) }
         }
-        // A part of an address is not the address.
-        if ExtractedEmails.unknown(in: "{\"email\": \"park@example.com\"}", source: emailTexts[1].text).isEmpty {
-            print("error: park@example.com passes for ada.park@example.com")
-            failures += 1
+
+        var failures = 0
+        for sample in samples {
+            let json = "{\"personalInfo\": {\"\(sample.key)\": \"\(sample.value)\"}}"
+            if ExtractedContactDetails.unknown(in: json, source: sample.text).isEmpty != sample.isKnown {
+                print("error: \(sample.value) is \(sample.isKnown ? "" : "not ")in \"\(sample.text)\"")
+                failures += 1
+            }
         }
         return failures
     }
 
-    /// The addresses must come out as written, and none where the text has none.
-    static func checkExtractedEmails() async -> Int {
+    /// The details must come out as written, and none where the text has none.
+    static func checkExtractedContactDetails() async -> Int {
         var failures = 0
-        for (text, email) in emailTexts {
+        for (text, email, phone) in contactTexts {
             do {
                 let response = try await LanguageModelSession().respond(
                     to: "Extract form data from: \(text)",
                     schema: root(generatedFormSchema())
                 )
-                let extracted = try response.content.value(String?.self, forProperty: "email")
-                if extracted == email {
-                    print("ok: \(email ?? "no address")")
-                } else {
-                    print("error: expected \(email ?? "no address"), got \(extracted ?? "none")")
-                    failures += 1
+                for (key, expected) in [("email", email), ("phone", phone)] {
+                    let extracted = try response.content.value(String?.self, forProperty: key)
+                    if extracted == expected {
+                        print("ok: \(expected ?? "no \(key)")")
+                    } else {
+                        print("error: expected \(expected ?? "no \(key)"), got \(extracted ?? "none")")
+                        failures += 1
+                    }
                 }
             } catch {
                 print("error: \(text): \(error)")

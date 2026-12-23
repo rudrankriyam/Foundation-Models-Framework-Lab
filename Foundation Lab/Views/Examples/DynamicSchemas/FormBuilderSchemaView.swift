@@ -76,7 +76,7 @@ struct FormBuilderSchemaView: View {
                     prompt: "Extract form data from: \(formData)",
                     schema: formSchema
                 ) { content in
-                    let extractedData = ExtractedEmails.flagUnknown(in: formatGeneratedContent(content), source: formData)
+                    let extractedData = ExtractedContactDetails.flagUnknown(in: formatGeneratedContent(content), source: formData)
                     return """
                     Generated Form Schema
 
@@ -113,7 +113,7 @@ struct FormBuilderSchemaView: View {
                     prompt: "Extract job application data from: \(formData)",
                     schema: extractionSchema
                 ) { content in
-                    let extractedData = ExtractedEmails.flagUnknown(in: formatGeneratedContent(content), source: formData)
+                    let extractedData = ExtractedContactDetails.flagUnknown(in: formatGeneratedContent(content), source: formData)
                     return """
                     Job Application Schema Template
 

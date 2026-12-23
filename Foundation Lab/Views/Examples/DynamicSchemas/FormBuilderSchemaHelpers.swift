@@ -33,11 +33,10 @@ extension FormBuilderSchemaView {
 
         if lowercased.contains("phone") || lowercased.contains("contact") {
             properties.append(
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "phone",
                     type: String.self,
-                    guides: [.pattern(SchemaPatterns.usPhoneNumber)],
-                    description: "Phone number (US format)",
+                    description: "Phone number",
                     isOptional: true
                 )
             )
@@ -143,10 +142,9 @@ extension FormBuilderSchemaView {
                     description: "Email address",
                     isOptional: true
                 ),
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "phone",
                     type: String.self,
-                    guides: [.pattern(SchemaPatterns.usPhoneNumber)],
                     description: "Phone number",
                     isOptional: true
                 )
