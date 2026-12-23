@@ -13,7 +13,7 @@ struct ProductionLanguageExampleView: View {
     @State private var detectedLanguage = ""
     @State private var selectedLanguage = "English (en-US)"
     @State private var foodDescription = "I had 2 scrambled eggs with toast for breakfast"
-    @State private var nutritionResult: NutritionAnalysis?
+    @State private var nutritionResult: AnalyzeNutritionResult?
     @State private var isRunning = false
     @State private var errorMessage: String?
 
@@ -55,7 +55,7 @@ struct ProductionLanguageExampleView: View {
                 }
 
                 if let result = nutritionResult {
-                    resultSection(result: result)
+                    resultSection(result: result.analysis, isHeuristic: result.isHeuristic)
                 }
 
                 implementationSectionView()
@@ -122,9 +122,17 @@ struct ProductionLanguageExampleView: View {
         }
     }
 
-    private func resultSection(result: NutritionAnalysis) -> some View {
+    private func resultSection(result: NutritionAnalysis, isHeuristic: Bool) -> some View {
         GroupBox("Generated Estimate") {
             VStack(alignment: .leading, spacing: Spacing.medium) {
+                if isHeuristic {
+                    Label(
+                        "Numbers come from a small built-in food table, because the model declined this meal.",
+                        systemImage: "exclamationmark.triangle"
+                    )
+                    .font(.callout)
+                }
+
                 LabeledContent("Parsed Meal", value: result.foodName)
                 LabeledContent("Estimated Calories") {
                     Text(result.calories, format: .number)
@@ -147,7 +155,7 @@ struct ProductionLanguageExampleView: View {
                     Divider()
 
                     VStack(alignment: .leading, spacing: Spacing.small) {
-                        Text("Model Summary")
+                        Text(isHeuristic ? "Summary" : "Model Summary")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.secondary)
 
@@ -184,7 +192,7 @@ struct ProductionLanguageExampleView: View {
                     )
                 )
             )
-            nutritionResult = response.analysis
+            nutritionResult = response
 
         } catch {
             errorMessage = String(
