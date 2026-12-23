@@ -239,7 +239,8 @@ private extension PlaygroundView {
         defer { isRecordingRun = false }
         let startedAt = Date.now
         let configuration = ensureConfigurationIsApplied(
-            configurationSnapshot(prompt: prompt)
+            configurationSnapshot(prompt: prompt),
+            beforeRun: true
         )
         experimentStore.updateActiveExperiment(configuration)
         let matchingPromptCountBeforeRun = transcriptPromptCount(matching: prompt)
@@ -345,7 +346,7 @@ private extension PlaygroundView {
     }
 
     private func prepareVoiceRun(prompt: String) {
-        let configuration = ensureConfigurationIsApplied(configurationSnapshot())
+        let configuration = ensureConfigurationIsApplied(configurationSnapshot(), beforeRun: true)
         experimentStore.updateActiveExperiment(configuration)
         pendingVoiceConfiguration = configuration
         pendingVoiceMatchingPromptCount = transcriptPromptCount(matching: prompt)
@@ -374,11 +375,12 @@ private extension PlaygroundView {
     }
 
     private func ensureConfigurationIsApplied(
-        _ configuration: FoundationLabExperimentConfiguration
+        _ configuration: FoundationLabExperimentConfiguration,
+        beforeRun: Bool = false
     ) -> FoundationLabExperimentConfiguration {
         let normalizedConfiguration = configuration.normalized
         viewModel.applyGenerationOptions(normalizedConfiguration.generationOptions)
-        guard viewModel.hasOutdatedDateContext || requiresSessionRebuild(
+        guard (beforeRun && viewModel.needsDateRefreshBeforeRun) || requiresSessionRebuild(
             normalizedConfiguration,
             comparedWith: viewModel.appliedExperimentConfiguration
         ) else {

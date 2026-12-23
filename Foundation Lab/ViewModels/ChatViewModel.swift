@@ -49,7 +49,6 @@ final class ChatViewModel {
     private(set) var selectedTools: [FoundationLabBuiltInTool] = []
     private(set) var appliedExperimentConfiguration: FoundationLabExperimentConfiguration?
     private(set) var activeExperimentLoadRevision: Int?
-    @ObservationIgnored private var sessionDay: DateComponents?
     private var samplingSeed: UInt64?
     var errorMessage: String?
     var showError: Bool = false
@@ -267,7 +266,6 @@ extension ChatViewModel {
             await fetchContextSize(for: effectiveConfiguration.modelRuntime)
         }
 
-        sessionDay = Self.currentDay
         appliedExperimentConfiguration = effectiveConfiguration
         if let loadRevision {
             activeExperimentLoadRevision = loadRevision
@@ -275,13 +273,8 @@ extension ChatViewModel {
         return effectiveConfiguration
     }
 
-    /// True when the session's tools were told a date or time zone that is no longer current.
-    var hasOutdatedDateContext: Bool {
-        selectedTools.contains(where: \.needsCurrentDate) && sessionDay != Self.currentDay
-    }
-
-    private static var currentDay: DateComponents {
-        Calendar.current.dateComponents([.year, .month, .day, .timeZone], from: .now)
+    var needsDateRefreshBeforeRun: Bool {
+        sessionCount == 1 && FoundationLabBuiltInTool.needsDateRefresh(for: selectedTools, before: session.transcript)
     }
 
     func applyGenerationOptions(_ options: FoundationModelGenerationOptions) {

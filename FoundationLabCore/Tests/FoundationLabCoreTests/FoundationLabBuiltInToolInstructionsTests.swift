@@ -1,5 +1,6 @@
 import Foundation
 import FoundationLabCore
+import FoundationModels
 import Testing
 
 struct FoundationLabBuiltInToolInstructionsTests {
@@ -20,6 +21,19 @@ struct FoundationLabBuiltInToolInstructionsTests {
         #expect(instructions.contains("Friday, 2026-12-25T00:00:00"))
         #expect(instructions.contains("Asia/Kolkata"))
         #expect(instructions.contains("th_TH"))
+    }
+
+    @Test func openConversationKeepsItsSession() {
+        let instructions = Transcript.Entry.instructions(.init(segments: [], toolDefinitions: []))
+        let prompt = Transcript.Entry.prompt(.init(segments: [.text(.init(content: "Remind me tomorrow"))]))
+        let newSession = Transcript(entries: [instructions])
+
+        #expect(FoundationLabBuiltInTool.needsDateRefresh(for: [.reminders], before: newSession))
+        #expect(!FoundationLabBuiltInTool.needsDateRefresh(for: [.weather], before: newSession))
+        #expect(!FoundationLabBuiltInTool.needsDateRefresh(
+            for: [.reminders],
+            before: Transcript(entries: [instructions, prompt])
+        ))
     }
 
     @Test func otherToolsKeepTheInstructionsUnchanged() {
