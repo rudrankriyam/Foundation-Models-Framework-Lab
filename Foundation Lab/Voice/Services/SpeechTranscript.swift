@@ -52,6 +52,11 @@ nonisolated struct SpeechTranscript: Equatable {
         return .restartRequest
     }
 
+    /// Keeps the text of a request that ends before its final result arrives.
+    mutating func interruptRequest() {
+        commitRequestText()
+    }
+
     private mutating func commitRequestText() {
         committedText = Self.join(committedText, requestText)
         requestText = ""

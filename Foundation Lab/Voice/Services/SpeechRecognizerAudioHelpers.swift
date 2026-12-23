@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import FoundationLabCore
 import Speech
 import AVFoundation
 import AVFAudio
@@ -48,7 +49,8 @@ nonisolated private struct TransferredAudioBuffer: @unchecked Sendable {
 
 extension SpeechRecognizer {
     nonisolated private static func makeAudioTapHandler(
-        for recognizer: SpeechRecognizer
+        for recognizer: SpeechRecognizer,
+        tapID: UUID
     ) -> AVAudioNodeTapBlock {
         { [weak recognizer] buffer, _ in
             guard let bufferCopy = copyAudioBuffer(buffer) else { return }
@@ -56,7 +58,8 @@ extension SpeechRecognizer {
             let frameLength = bufferCopy.frameLength
 
             Task { @MainActor [weak recognizer] in
-                guard let recognizer, let request = recognizer.recognitionRequest else { return }
+                guard let recognizer, recognizer.activeTapID == tapID,
+                      let request = recognizer.recognitionRequest else { return }
                 let bufferCopy = transferredBuffer.value
                 request.append(bufferCopy)
                 recognizer.transcript.receiveAudio()
@@ -74,12 +77,14 @@ extension SpeechRecognizer {
         }
     }
 
-    func configureAudioSessionIfNeeded() async throws {
+    func configureAudioSessionIfNeeded(lease: UUID) async throws {
         logger.debug("Configuring audio session for speech recognition")
 
         #if os(iOS)
         do {
-            try await Self.configureAudioSession()
+            try await AudioSessionLeaseCoordinator.voice.activate(lease) {
+                try await Self.configureAudioSession()
+            }
             logger.debug("Audio session configured successfully")
         } catch is CancellationError {
             throw CancellationError()
@@ -131,7 +136,9 @@ extension SpeechRecognizer {
         }
 
         audioBufferCount = 0
-        let audioTapHandler = Self.makeAudioTapHandler(for: self)
+        let tapID = UUID()
+        activeTapID = tapID
+        let audioTapHandler = Self.makeAudioTapHandler(for: self, tapID: tapID)
         inputNode.installTap(
             onBus: 0,
             bufferSize: 1024,
