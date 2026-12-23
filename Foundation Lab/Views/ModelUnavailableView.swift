@@ -40,23 +40,29 @@ struct ModelUnavailableView: View {
 #endif
     }
 
-    private var descriptionText: String {
+    private var descriptionText: LocalizedStringResource {
         guard let reason = reason else {
             return "The on-device model isn’t available right now. You can still browse recipes and saved runs."
         }
 
         switch reason {
         case .deviceNotEligible:
-            return "This device doesn’t support Apple Intelligence, which Foundation Lab needs to run the " +
-                   "on-device model. You can still browse recipes and saved runs."
+            return """
+            This device doesn’t support Apple Intelligence, which Foundation Lab needs to run the on-device model. \
+            You can still browse recipes and saved runs.
+            """
         case .appleIntelligenceNotEnabled:
             return "Turn on Apple Intelligence in Settings, then return to Foundation Lab and try again."
         case .modelNotReady:
-            return "The on-device model is still downloading. You can browse Foundation Lab now and try again " +
-                   "when the download finishes."
+            return """
+            The on-device model is still downloading. You can browse Foundation Lab now and try again \
+            when the download finishes.
+            """
         case .unknown:
-            return "Apple Intelligence is temporarily unavailable. You can browse recipes and saved runs, then " +
-                   "try the model again later."
+            return """
+            Apple Intelligence is temporarily unavailable. You can browse recipes and saved runs, \
+            then try the model again later.
+            """
         }
     }
 

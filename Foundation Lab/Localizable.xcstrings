@@ -7682,6 +7682,710 @@
         }
       }
     },
+    "Check whether Apple Intelligence and the on-device model are ready." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfen Sie, ob Apple Intelligence und das On-Device-Modell bereit sind."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check whether Apple Intelligence and the on-device model are ready."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compruebe si Apple Intelligence y el modelo en el dispositivo están listos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez si Apple Intelligence et le modèle embarqué sont prêts."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica se Apple Intelligence e il modello on-device sono pronti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence とオンデバイスモデルの準備ができているか確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence와 온디바이스 모델이 준비되었는지 확인합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique se o Apple Intelligence e o modelo no dispositivo estão prontos."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查 Apple Intelligence 和端侧模型是否已准备就绪。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查 Apple Intelligence 和裝置端模型是否已準備就緒。"
+          }
+        }
+      }
+    },
+    "Check Availability" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfügbarkeit prüfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Availability"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobar disponibilidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier la disponibilité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica disponibilità"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "利用可否を確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용 가능 여부 확인"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar disponibilidade"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查可用性"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查可用性"
+          }
+        }
+      }
+    },
+    "Run the check to see whether the on-device model is ready." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Führen Sie die Prüfung aus, um zu sehen, ob das On-Device-Modell bereit ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run the check to see whether the on-device model is ready."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejecute la comprobación para ver si el modelo en el dispositivo está listo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancez la vérification pour savoir si le modèle embarqué est prêt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegui la verifica per sapere se il modello on-device è pronto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認を実行して、オンデバイスモデルの準備ができているか調べます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인을 실행하여 온디바이스 모델이 준비되었는지 알아보세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Execute a verificação para saber se o modelo no dispositivo está pronto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行检查，查看端侧模型是否已准备就绪。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "執行檢查，查看裝置端模型是否已準備就緒。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is available and the on-device model is ready." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ist verfügbar und das On-Device-Modell ist bereit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence is available and the on-device model is ready."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence está disponible y el modelo en el dispositivo está listo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence est disponible et le modèle embarqué est prêt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence è disponibile e il modello on-device è pronto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence は利用可能で、オンデバイスモデルの準備ができています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence를 사용할 수 있고 온디바이스 모델이 준비되었습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Apple Intelligence está disponível e o modelo no dispositivo está pronto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence 可用，端侧模型已准备就绪。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence 可供使用，裝置端模型已準備就緒。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is not available because this device is not eligible. Foundation Lab requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ on supported Apple Intelligence hardware." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ist nicht verfügbar, weil dieses Gerät nicht unterstützt wird. Foundation Lab erfordert iOS 26.0+, macOS 26.0+ oder visionOS 26.0+ auf einem Gerät, das Apple Intelligence unterstützt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence is not available because this device is not eligible. Foundation Lab requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ on supported Apple Intelligence hardware."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence no está disponible porque este dispositivo no es compatible. Foundation Lab requiere iOS 26.0+, macOS 26.0+ o visionOS 26.0+ en un dispositivo compatible con Apple Intelligence."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence n’est pas disponible, car cet appareil n’est pas compatible. Foundation Lab nécessite iOS 26.0+, macOS 26.0+ ou visionOS 26.0+ sur un appareil prenant en charge Apple Intelligence."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence non è disponibile perché questo dispositivo non è supportato. Foundation Lab richiede iOS 26.0+, macOS 26.0+ o visionOS 26.0+ su un dispositivo che supporta Apple Intelligence."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスは対象外のため、Apple Intelligence を利用できません。Foundation Lab には、Apple Intelligence に対応したデバイスと iOS 26.0 以降、macOS 26.0 以降、または visionOS 26.0 以降が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기는 지원 대상이 아니므로 Apple Intelligence를 사용할 수 없습니다. Foundation Lab을 사용하려면 Apple Intelligence를 지원하는 기기와 iOS 26.0 이상, macOS 26.0 이상 또는 visionOS 26.0 이상이 필요합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Apple Intelligence não está disponível porque este dispositivo não é compatível. O Foundation Lab requer iOS 26.0+, macOS 26.0+ ou visionOS 26.0+ em um dispositivo compatível com o Apple Intelligence."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设备不符合条件，因此 Apple Intelligence 不可用。Foundation Lab 需要支持 Apple Intelligence 的设备，并运行 iOS 26.0+、macOS 26.0+ 或 visionOS 26.0+。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置不符合資格，因此無法使用 Apple Intelligence。Foundation Lab 需要支援 Apple Intelligence 的裝置，並執行 iOS 26.0+、macOS 26.0+ 或 visionOS 26.0+。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is not enabled. Turn it on in Settings, then try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ist nicht aktiviert. Aktivieren Sie es in den Einstellungen und versuchen Sie es dann erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence is not enabled. Turn it on in Settings, then try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence no está activado. Actívelo en Ajustes e inténtelo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence n’est pas activé. Activez-le dans Réglages, puis réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence non è attivo. Attivalo in Impostazioni, quindi riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence がオフになっています。「設定」でオンにしてから、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence가 꺼져 있습니다. 설정에서 켠 다음 다시 시도하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Apple Intelligence não está ativado. Ative-o em Ajustes e tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence 未启用。请在“设置”中打开，然后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence 未啟用。請在「設定」中開啟，然後再試一次。"
+          }
+        }
+      }
+    },
+    "The on-device model is still downloading. Wait for it to finish, then check again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das On-Device-Modell wird noch geladen. Warten Sie, bis der Download abgeschlossen ist, und prüfen Sie es dann erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The on-device model is still downloading. Wait for it to finish, then check again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo en el dispositivo aún se está descargando. Espere a que termine y vuelva a comprobarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle embarqué est encore en cours de téléchargement. Attendez la fin, puis vérifiez à nouveau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il download del modello on-device è ancora in corso. Attendi che finisca, quindi verifica di nuovo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンデバイスモデルはまだダウンロード中です。完了してから、もう一度確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "온디바이스 모델을 아직 다운로드하는 중입니다. 완료될 때까지 기다린 다음 다시 확인하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo no dispositivo ainda está sendo baixado. Aguarde o término e verifique novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端侧模型仍在下载。请等待下载完成，然后再次检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置端模型仍在下載。請等待下載完成，然後再次檢查。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is not available on this device right now. This feature requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ and a compatible Apple device with Apple Intelligence enabled." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ist auf diesem Gerät derzeit nicht verfügbar. Diese Funktion erfordert iOS 26.0+, macOS 26.0+ oder visionOS 26.0+ und ein kompatibles Apple-Gerät mit aktiviertem Apple Intelligence."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence is not available on this device right now. This feature requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ and a compatible Apple device with Apple Intelligence enabled."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence no está disponible en este dispositivo en este momento. Esta función requiere iOS 26.0+, macOS 26.0+ o visionOS 26.0+ y un dispositivo Apple compatible con Apple Intelligence activado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence n’est pas disponible sur cet appareil pour le moment. Cette fonctionnalité nécessite iOS 26.0+, macOS 26.0+ ou visionOS 26.0+ et un appareil Apple compatible sur lequel Apple Intelligence est activé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence non è al momento disponibile su questo dispositivo. Questa funzionalità richiede iOS 26.0+, macOS 26.0+ o visionOS 26.0+ e un dispositivo Apple compatibile con Apple Intelligence attivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在、このデバイスでは Apple Intelligence を利用できません。この機能には、iOS 26.0 以降、macOS 26.0 以降、または visionOS 26.0 以降と、Apple Intelligence をオンにした対応 Apple デバイスが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 이 기기에서 Apple Intelligence를 사용할 수 없습니다. 이 기능을 사용하려면 iOS 26.0 이상, macOS 26.0 이상 또는 visionOS 26.0 이상과 Apple Intelligence가 켜진 호환 Apple 기기가 필요합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Apple Intelligence não está disponível neste dispositivo no momento. Este recurso requer iOS 26.0+, macOS 26.0+ ou visionOS 26.0+ e um dispositivo Apple compatível com o Apple Intelligence ativado."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence 目前在此设备上不可用。此功能需要 iOS 26.0+、macOS 26.0+ 或 visionOS 26.0+，以及已启用 Apple Intelligence 的兼容 Apple 设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置目前無法使用 Apple Intelligence。此功能需要 iOS 26.0+、macOS 26.0+ 或 visionOS 26.0+，以及已啟用 Apple Intelligence 的相容 Apple 裝置。"
+          }
+        }
+      }
+    },
+    "A device that supports Apple Intelligence" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Gerät, das Apple Intelligence unterstützt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A device that supports Apple Intelligence"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dispositivo compatible con Apple Intelligence"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un appareil prenant en charge Apple Intelligence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dispositivo che supporta Apple Intelligence"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence に対応したデバイス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence를 지원하는 기기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um dispositivo compatível com o Apple Intelligence"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持 Apple Intelligence 的设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支援 Apple Intelligence 的裝置"
+          }
+        }
+      }
+    },
+    "iOS 26, macOS 26, or visionOS 26 or later" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26, macOS 26 oder visionOS 26 oder neuer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26, macOS 26, or visionOS 26 or later"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26, macOS 26 o visionOS 26 o posterior"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26, macOS 26 ou visionOS 26, ou version ultérieure"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26, macOS 26 o visionOS 26 o versioni successive"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26、macOS 26、または visionOS 26 以降"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26, macOS 26 또는 visionOS 26 이상"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26, macOS 26 ou visionOS 26 ou posterior"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26、macOS 26 或 visionOS 26 或更高版本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26、macOS 26 或 visionOS 26 或以上版本"
+          }
+        }
+      }
+    },
+    "Apple Intelligence turned on and its model downloaded" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence aktiviert und das zugehörige Modell geladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence turned on and its model downloaded"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence activado y su modelo descargado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence activé et son modèle téléchargé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence attivo e il relativo modello scaricato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence がオンで、モデルがダウンロード済みであること"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence가 켜져 있고 모델이 다운로드된 상태"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ativado e o modelo baixado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已打开 Apple Intelligence 并已下载其模型"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已開啟 Apple Intelligence 並已下載其模型"
+          }
+        }
+      }
+    },
     "Movie Genre" : {
       "comment" : "A label displayed below the text field for entering a movie genre.",
       "isCommentAutoGenerated" : true,
@@ -59759,6 +60463,326 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence 不可用"
+          }
+        }
+      }
+    },
+    "The on-device model isn’t available right now. You can still browse recipes and saved runs." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das On-Device-Modell ist derzeit nicht verfügbar. Sie können Rezepte und gespeicherte Ausführungen weiterhin ansehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The on-device model isn’t available right now. You can still browse recipes and saved runs."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo en el dispositivo no está disponible en este momento. Aún puede explorar las recetas y las ejecuciones guardadas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle embarqué n’est pas disponible pour le moment. Vous pouvez toujours parcourir les recettes et les exécutions enregistrées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello on-device non è disponibile al momento. Puoi comunque sfogliare le ricette e le esecuzioni salvate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンデバイスモデルは現在利用できません。レシピと保存した実行は引き続き閲覧できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 온디바이스 모델을 사용할 수 없습니다. 레시피와 저장된 실행 기록은 계속 볼 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo no dispositivo não está disponível no momento. Você ainda pode ver as receitas e as execuções salvas."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端侧模型目前不可用。你仍可浏览配方和已保存的运行记录。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置端模型目前無法使用。你仍可瀏覽配方和已儲存的執行記錄。"
+          }
+        }
+      }
+    },
+    "This device doesn’t support Apple Intelligence, which Foundation Lab needs to run the on-device model. You can still browse recipes and saved runs." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät unterstützt Apple Intelligence nicht. Foundation Lab benötigt es, um das On-Device-Modell auszuführen. Sie können Rezepte und gespeicherte Ausführungen weiterhin ansehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device doesn’t support Apple Intelligence, which Foundation Lab needs to run the on-device model. You can still browse recipes and saved runs."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo no es compatible con Apple Intelligence, que Foundation Lab necesita para ejecutar el modelo en el dispositivo. Aún puede explorar las recetas y las ejecuciones guardadas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil ne prend pas en charge Apple Intelligence, dont Foundation Lab a besoin pour exécuter le modèle embarqué. Vous pouvez toujours parcourir les recettes et les exécutions enregistrées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo dispositivo non supporta Apple Intelligence, necessario a Foundation Lab per eseguire il modello on-device. Puoi comunque sfogliare le ricette e le esecuzioni salvate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスは、Foundation Lab がオンデバイスモデルを実行するために必要な Apple Intelligence に対応していません。レシピと保存した実行は引き続き閲覧できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기는 Foundation Lab이 온디바이스 모델을 실행하는 데 필요한 Apple Intelligence를 지원하지 않습니다. 레시피와 저장된 실행 기록은 계속 볼 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo não é compatível com o Apple Intelligence, necessário para o Foundation Lab executar o modelo no dispositivo. Você ainda pode ver as receitas e as execuções salvas."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设备不支持 Apple Intelligence，而 Foundation Lab 需要它来运行端侧模型。你仍可浏览配方和已保存的运行记录。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置不支援 Apple Intelligence，而 Foundation Lab 需要它來執行裝置端模型。你仍可瀏覽配方和已儲存的執行記錄。"
+          }
+        }
+      }
+    },
+    "Turn on Apple Intelligence in Settings, then return to Foundation Lab and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivieren Sie Apple Intelligence in den Einstellungen, kehren Sie dann zu Foundation Lab zurück und versuchen Sie es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Apple Intelligence in Settings, then return to Foundation Lab and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active Apple Intelligence en Ajustes, vuelva a Foundation Lab e inténtelo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez Apple Intelligence dans Réglages, puis revenez dans Foundation Lab et réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva Apple Intelligence in Impostazioni, quindi torna in Foundation Lab e riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「設定」で Apple Intelligence をオンにしてから Foundation Lab に戻り、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 Apple Intelligence를 켠 다음 Foundation Lab으로 돌아와 다시 시도하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative o Apple Intelligence em Ajustes, volte ao Foundation Lab e tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“设置”中打开 Apple Intelligence，然后返回 Foundation Lab 重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「設定」中開啟 Apple Intelligence，然後回到 Foundation Lab 再試一次。"
+          }
+        }
+      }
+    },
+    "The on-device model is still downloading. You can browse Foundation Lab now and try again when the download finishes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das On-Device-Modell wird noch geladen. Sie können sich Foundation Lab jetzt ansehen und es nach dem Download erneut versuchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The on-device model is still downloading. You can browse Foundation Lab now and try again when the download finishes."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo en el dispositivo aún se está descargando. Puede explorar Foundation Lab ahora e intentarlo de nuevo cuando termine la descarga."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle embarqué est encore en cours de téléchargement. Vous pouvez parcourir Foundation Lab dès maintenant et réessayer une fois le téléchargement terminé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il download del modello on-device è ancora in corso. Puoi esplorare Foundation Lab ora e riprovare al termine del download."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンデバイスモデルはまだダウンロード中です。今は Foundation Lab を閲覧し、ダウンロードの完了後にもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "온디바이스 모델을 아직 다운로드하는 중입니다. 지금은 Foundation Lab을 둘러보고 다운로드가 끝나면 다시 시도하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo no dispositivo ainda está sendo baixado. Você pode explorar o Foundation Lab agora e tentar novamente quando o download terminar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端侧模型仍在下载。你现在可以浏览 Foundation Lab，下载完成后再试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置端模型仍在下載。你現在可以瀏覽 Foundation Lab，下載完成後再試一次。"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is temporarily unavailable. You can browse recipes and saved runs, then try the model again later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ist vorübergehend nicht verfügbar. Sie können Rezepte und gespeicherte Ausführungen ansehen und das Modell später erneut verwenden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence is temporarily unavailable. You can browse recipes and saved runs, then try the model again later."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence no está disponible temporalmente. Puede explorar las recetas y las ejecuciones guardadas y volver a probar el modelo más tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence est temporairement indisponible. Vous pouvez parcourir les recettes et les exécutions enregistrées, puis réessayer le modèle plus tard."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence non è temporaneamente disponibile. Puoi sfogliare le ricette e le esecuzioni salvate e riprovare il modello più tardi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence は一時的に利用できません。レシピと保存した実行を閲覧し、後でもう一度モデルをお試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence를 일시적으로 사용할 수 없습니다. 레시피와 저장된 실행 기록을 보다가 나중에 모델을 다시 사용해 보세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Apple Intelligence está temporariamente indisponível. Você pode ver as receitas e as execuções salvas e tentar usar o modelo mais tarde."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence 暂时不可用。你可以先浏览配方和已保存的运行记录，稍后再试用模型。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence 暫時無法使用。你可以先瀏覽配方和已儲存的執行記錄，稍後再試用模型。"
           }
         }
       }

@@ -64,7 +64,11 @@ struct ErrorRecoveryLabLiveView: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
 
-            if model.isModelAvailable {
+            if let unavailableMessage = model.unavailableMessage {
+                Label(unavailableMessage, systemImage: "exclamationmark.circle.fill")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            } else {
                 Button(
                     model.isRunning ? "Stop" : "Run",
                     systemImage: model.isRunning ? "stop.fill" : "play.fill"
@@ -78,10 +82,6 @@ struct ErrorRecoveryLabLiveView: View {
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
                 .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
-            } else {
-                Label("System model unavailable", systemImage: "exclamationmark.circle.fill")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
             }
         }
     }
