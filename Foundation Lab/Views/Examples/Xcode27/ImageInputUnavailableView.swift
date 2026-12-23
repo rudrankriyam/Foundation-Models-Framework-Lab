@@ -37,6 +37,8 @@ struct ImageInputUnavailableView: View {
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("Image Input")
+        #if !os(visionOS)
         .navigationSubtitle("Attachment reference")
+        #endif
     }
 }

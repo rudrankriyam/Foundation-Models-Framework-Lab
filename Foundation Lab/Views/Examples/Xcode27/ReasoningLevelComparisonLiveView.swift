@@ -106,7 +106,7 @@ struct ReasoningLevelComparisonLiveView: View {
                     systemImage: model.isStoppingRun ? "hourglass" : (model.isRunning ? "stop.fill" : "play.fill"),
                     action: toggleRun
                 )
-                .buttonStyle(.glassProminent)
+                .prominentGlassButtonStyle()
                 .controlSize(.large)
                 .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
                 .disabled(model.isStoppingRun || (!model.isRunning && !model.canRun))

@@ -25,7 +25,7 @@ struct ExperimentLibraryCatalogView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.large)
         .listStyle(.plain)
-        #else
+        #elseif os(macOS)
         .navigationSubtitle(catalog.subtitle)
         .listStyle(.inset)
         #endif
