@@ -13,6 +13,9 @@ actor ExperimentPersistenceRepository {
     private static let legacySavedExperimentsKey = "foundationLab.savedExperiments"
     private static let legacyRunsKey = "foundationLab.experimentRuns"
     private static let storageFileName = "experiment-library-v1.json"
+    private static let corruptFilePrefix = "experiment-library-corrupt-"
+    private static let runsDirectoryName = "Runs"
+    private static let runsFileName = "experiment-runs-v1.json"
 
     private let storageURL: URL
     private let fileManager = FileManager.default
@@ -30,13 +33,43 @@ actor ExperimentPersistenceRepository {
         guard !Task.isCancelled, revision >= latestAttemptedRevision else { return false }
         latestAttemptedRevision = revision
 
-        let data = try encoder.encode(document)
+        var library = document
+        library.runs = []
+        let libraryData = try encoder.encode(library)
+        let runsData = try encoder.encode(document.runs)
         try fileManager.createDirectory(
             at: storageURL.deletingLastPathComponent(),
             withIntermediateDirectories: true
         )
-        try data.write(to: storageURL, options: .atomic)
+        try writeRuns(runsData, excludedFromBackup: document.runs.contains(where: \.holdsPersonalData))
+        try libraryData.write(to: storageURL, options: .atomic)
         return true
+    }
+
+    private func writeRuns(_ data: Data, excludedFromBackup: Bool) throws {
+        let runsURL = Self.runsURL(besides: storageURL)
+        let directory = runsURL.deletingLastPathComponent()
+        try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+
+        // The directory carries the flag, so personal data is never on disk without it.
+        if excludedFromBackup {
+            try Self.setExcludedFromBackup(true, at: directory)
+        }
+        try data.write(to: runsURL, options: .atomic)
+        if !excludedFromBackup {
+            try Self.setExcludedFromBackup(false, at: directory)
+        }
+    }
+
+    private nonisolated static func setExcludedFromBackup(_ isExcluded: Bool, at url: URL) throws {
+        var url = url
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = isExcluded
+        try url.setResourceValues(values)
+    }
+
+    private nonisolated static func runsURL(besides storageURL: URL) -> URL {
+        storageURL.deletingLastPathComponent().appending(path: runsDirectoryName).appending(path: runsFileName)
     }
 
     nonisolated static func storageURL(for directory: URL?) -> URL {
@@ -67,6 +100,70 @@ actor ExperimentPersistenceRepository {
 
     @MainActor
     static func restoreCollections(
+        from storageURL: URL,
+        userDefaults: UserDefaults,
+        fileManager: FileManager,
+        decoder: JSONDecoder
+    ) -> ExperimentCollectionRestoration {
+        excludeCorruptFilesFromBackup(besides: storageURL, fileManager: fileManager)
+        var restoration = restoreLibrary(
+            from: storageURL,
+            userDefaults: userDefaults,
+            fileManager: fileManager,
+            decoder: decoder
+        )
+        guard !restoration.blocksWrites else { return restoration }
+
+        let runsURL = runsURL(besides: storageURL)
+        // Earlier versions kept runs inside the library file; saving moves them out of it.
+        restoration.shouldPersist = restoration.shouldPersist || !restoration.document.runs.isEmpty
+        guard fileManager.fileExists(atPath: runsURL.path) else { return restoration }
+
+        do {
+            let runs = try ExperimentPersistenceDocument.decodeCollection(
+                FoundationLabExperimentRun.self,
+                from: Data(contentsOf: runsURL),
+                decoder: decoder
+            )
+            // An older version, or an interrupted save, can leave other runs in the library file.
+            restoration.document.runs += runs.values
+            if runs.values.contains(where: \.holdsPersonalData) {
+                try? setExcludedFromBackup(true, at: runsURL.deletingLastPathComponent())
+            }
+            guard runs.discardedElementCount > 0 else { return restoration }
+        } catch {
+            guard backUpCorruptStorageFile(at: runsURL, fileManager: fileManager) else {
+                restoration.blocksWrites = true
+                restoration.message = String(
+                    localized: """
+                        Couldn’t fully restore the experiment library because its file is unreadable. \
+                        Your in-memory work is still available.
+                        """
+                )
+                return restoration
+            }
+        }
+
+        restoration.shouldPersist = true
+        restoration.message = restoration.message ?? String(
+            localized: "Couldn’t fully restore some damaged experiment library entries. Your in-memory work is still available."
+        )
+        return restoration
+    }
+
+    @MainActor
+    private static func excludeCorruptFilesFromBackup(besides storageURL: URL, fileManager: FileManager) {
+        let files = try? fileManager.contentsOfDirectory(
+            at: storageURL.deletingLastPathComponent(),
+            includingPropertiesForKeys: nil
+        )
+        for file in files ?? [] where file.lastPathComponent.hasPrefix(corruptFilePrefix) {
+            try? setExcludedFromBackup(true, at: file)
+        }
+    }
+
+    @MainActor
+    private static func restoreLibrary(
         from storageURL: URL,
         userDefaults: UserDefaults,
         fileManager: FileManager,
@@ -230,10 +327,11 @@ private extension ExperimentPersistenceRepository {
         fileManager: FileManager
     ) -> Bool {
         let backupURL = storageURL.deletingLastPathComponent().appending(
-            path: "experiment-library-corrupt-\(UUID().uuidString).json"
+            path: "\(corruptFilePrefix)\(UUID().uuidString).json"
         )
         do {
             try fileManager.moveItem(at: storageURL, to: backupURL)
+            try? setExcludedFromBackup(true, at: backupURL)
             return true
         } catch {
             return false
@@ -247,5 +345,17 @@ private extension ExperimentPersistenceRepository {
 
     nonisolated static var emptyDocument: ExperimentPersistenceDocument {
         ExperimentPersistenceDocument(schemaVersion: currentSchemaVersion)
+    }
+}
+
+private extension FoundationLabExperimentRun {
+    /// Tool output from these sources is recorded in the run's events.
+    nonisolated var holdsPersonalData: Bool {
+        let tools = Set(configuration.selectedTools)
+        guard !tools.isEmpty else {
+            // A list with a tool this version doesn't know decodes as empty, but the run still shows its use.
+            return events.contains { $0.kind == .toolCall || $0.kind == .toolResult }
+        }
+        return !tools.isDisjoint(with: [.calendar, .contacts, .health, .location, .reminders])
     }
 }
