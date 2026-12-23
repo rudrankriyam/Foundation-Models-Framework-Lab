@@ -176,6 +176,7 @@ extension DefaultPrompts {
     let escapedPrompt = codeEscaped(prompt)
     return """
 import FoundationLabCore
+import FoundationModelsKit
 
 let useCase = GenerateBookRecommendationUseCase()
 let response = try await useCase.execute(
@@ -231,10 +232,10 @@ print(response.rawContent.jsonString) // {"product_name": ..., "star_rating": ..
   static func generationGuidesCode(prompt: String) -> String {
     let escapedPrompt = codeEscaped(prompt)
     return """
+import FoundationLabCore
 import FoundationModels
-import FoundationModelsKit
 
-// Uses ProductReview struct from DataModels.swift
+// Uses ProductReview struct from FoundationLabCore
 let session = LanguageModelSession()
 let response = try await session.respond(
     to: "\(escapedPrompt)",
@@ -263,9 +264,10 @@ for try await partialResponse in stream {
   static func journalingCode(prompt: String) -> String {
     let escapedPrompt = codeEscaped(prompt)
     return """
+import FoundationLabCore
 import FoundationModels
 
-// Uses JournalEntrySummary struct from DataModels.swift
+// Uses JournalEntrySummary struct from FoundationLabCore
 let session = LanguageModelSession(
     instructions: Instructions("\(journalingInstructions)")
 )
@@ -306,7 +308,7 @@ let summary = response.content
   }
 
   static let modelAvailabilityCode = """
-import FoundationLabCore
+import FoundationModelsKit
 
 let result = FoundationModelAvailabilityUseCase().execute()
 
