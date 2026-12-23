@@ -22,6 +22,7 @@ final class ErrorRecoveryLabModel {
     }
     private(set) var result: ErrorRecoveryResult?
     private(set) var message: String?
+    private(set) var didFail = false
     private(set) var isRunning = false
 
     private var runTask: Task<Void, Never>?
@@ -39,14 +40,17 @@ final class ErrorRecoveryLabModel {
         runTask = Task {
             defer { isRunning = false }
             do {
-                result = try await ErrorRecoveryRunner().run(scenario)
-                if result == nil {
+                let outcome = try await ErrorRecoveryRunner().run(scenario)
+                try Task.checkCancellation()
+                result = outcome
+                if outcome == nil {
                     message = String(localized: "The model answered without an error this time.")
                 }
             } catch is CancellationError {
                 return
             } catch {
                 guard !Task.isCancelled else { return }
+                didFail = true
                 message = error.localizedDescription
             }
         }
@@ -59,5 +63,6 @@ final class ErrorRecoveryLabModel {
     private func clearOutcome() {
         result = nil
         message = nil
+        didFail = false
     }
 }

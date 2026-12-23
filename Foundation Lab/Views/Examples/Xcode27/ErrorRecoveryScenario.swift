@@ -71,7 +71,7 @@ enum ErrorRecoveryScenario: String, CaseIterable, Identifiable, Sendable {
         case .concurrentRequests:
             """
             func ask(_ prompt: String, in session: LanguageModelSession) async throws -> String {
-                while true {
+                for _ in 1...5 {
                     do {
                         return try await session.respond(to: prompt).content
                     } catch LanguageModelSession.Error.concurrentRequests {
@@ -81,6 +81,8 @@ enum ErrorRecoveryScenario: String, CaseIterable, Identifiable, Sendable {
                         } while session.isResponding
                     }
                 }
+                // Still busy after five tries: the caller gets the error.
+                return try await session.respond(to: prompt).content
             }
 
             // Either request can be the one that fails.

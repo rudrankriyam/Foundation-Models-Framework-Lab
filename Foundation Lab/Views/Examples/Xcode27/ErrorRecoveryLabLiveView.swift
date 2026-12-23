@@ -20,8 +20,8 @@ struct ErrorRecoveryLabLiveView: View {
                     Label {
                         Text(message)
                     } icon: {
-                        Image(systemName: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.orange)
+                        Image(systemName: model.didFail ? "exclamationmark.triangle.fill" : "info.circle.fill")
+                            .foregroundStyle(model.didFail ? Color.orange : Color.secondary)
                     }
                     .font(.callout)
                     .padding(Spacing.medium)

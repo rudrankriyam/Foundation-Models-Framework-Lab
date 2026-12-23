@@ -79,7 +79,7 @@ struct ErrorRecoveryRunner {
 
     private func ask(_ prompt: String, in session: LanguageModelSession) async throws -> (text: String, wasBusy: Bool) {
         var wasBusy = false
-        while true {
+        for _ in 1...5 {
             do {
                 return (try await session.respond(to: prompt, options: options).content, wasBusy)
             } catch LanguageModelSession.Error.concurrentRequests {
@@ -89,6 +89,7 @@ struct ErrorRecoveryRunner {
                 } while session.isResponding
             }
         }
+        return (try await session.respond(to: prompt, options: options).content, wasBusy)
     }
 
     private func recoverFromUnsupportedGuide() async throws -> ErrorRecoveryResult? {
