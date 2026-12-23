@@ -4,11 +4,14 @@
 //
 
 import Foundation
+import FoundationModels
+import Vision
 
 enum ImageInputRecipe: String, CaseIterable, Identifiable {
     case altText
     case screenshotBug
     case uiAudit
+    case textAndCodes
 
     var id: String { rawValue }
 
@@ -20,6 +23,8 @@ enum ImageInputRecipe: String, CaseIterable, Identifiable {
             String(localized: "Bug Report")
         case .uiAudit:
             String(localized: "UI Audit")
+        case .textAndCodes:
+            String(localized: "Text & Codes")
         }
     }
 
@@ -31,10 +36,39 @@ enum ImageInputRecipe: String, CaseIterable, Identifiable {
             String(localized: "Turn this screenshot into a concise bug report. Separate visible evidence from inference.")
         case .uiAudit:
             String(localized: "Audit this UI screenshot for accessibility and layout issues. Describe only visible evidence.")
+        case .textAndCodes:
+            String(localized: "Read the text and any barcodes or QR codes in this image.")
         }
     }
 
     var code: String {
+        switch self {
+        case .altText, .screenshotBug, .uiAudit:
+            promptOnlyCode
+        case .textAndCodes:
+            """
+            import CoreGraphics
+            import FoundationModels
+            import Vision
+
+            func readTextAndCodes(in cgImage: CGImage) async throws {
+                let session = LanguageModelSession(tools: [OCRTool(), BarcodeReaderTool()])
+
+                // The tools find the image by its label.
+                let image = Attachment<ImageAttachmentContent>(cgImage)
+                    .label("selected-image")
+
+                let response = try await session.respond {
+                    "Read the text and any barcodes or QR codes in this image."
+                    image
+                }
+                print(response.content)
+            }
+            """
+        }
+    }
+
+    private var promptOnlyCode: String {
         """
         import Foundation
         import FoundationModels
@@ -67,5 +101,19 @@ enum ImageInputRecipe: String, CaseIterable, Identifiable {
             print(session.transcript)
         }
         """
+    }
+}
+
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+extension ImageInputRecipe {
+    var tools: [any Tool] {
+        switch self {
+        case .altText, .screenshotBug, .uiAudit:
+            []
+        case .textAndCodes:
+            [OCRTool(), BarcodeReaderTool()]
+        }
     }
 }
