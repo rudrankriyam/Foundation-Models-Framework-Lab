@@ -11,11 +11,14 @@ import Observation
 @MainActor
 @Observable
 final class ExperimentStore {
-    private static let fallback = ExperimentStore()
+    private static var fallback: ExperimentStore?
     private static weak var activeStore: ExperimentStore?
 
     static var shared: ExperimentStore {
-        activeStore ?? fallback
+        if let store = activeStore ?? fallback { return store }
+        let store = ExperimentStore()
+        fallback = store
+        return store
     }
 
     var activeExperiment: FoundationLabExperimentConfiguration {
@@ -65,7 +68,9 @@ final class ExperimentStore {
 
     var hasUnsentPrompt: Bool {
         let prompt = typedPrompt(activeExperimentLoadRevision)
-        return !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && prompt != activeExperiment.prompt
+        return !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && prompt != activeExperiment.prompt
+            && prompt != loadedExperiment?.prompt
     }
 
     /// True when the active edits differ from what was loaded and exist in neither the Library nor Runs.
@@ -128,11 +133,12 @@ final class ExperimentStore {
 extension ExperimentStore {
     func activate() {
         if Self.activeStore == nil,
-           self !== Self.fallback,
-           Self.fallback.hasPendingActivationState {
-            let requestedExperiment = Self.fallback.pendingExperiment ?? Self.fallback.activeExperiment
-            Self.fallback.hasPendingActivationState = false
-            Self.fallback.pendingExperiment = nil
+           let fallback = Self.fallback,
+           self !== fallback,
+           fallback.hasPendingActivationState {
+            let requestedExperiment = fallback.pendingExperiment ?? fallback.activeExperiment
+            fallback.hasPendingActivationState = false
+            fallback.pendingExperiment = nil
             open(requestedExperiment)
         }
 

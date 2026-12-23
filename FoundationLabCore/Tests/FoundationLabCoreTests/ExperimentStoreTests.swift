@@ -3,16 +3,21 @@ import FoundationLabCore
 import Testing
 
 @MainActor
-struct ExperimentStoreTests {
+final class ExperimentStoreTests {
+    private let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
     private let store: ExperimentStore
     private let first = FoundationLabExperimentConfiguration(name: "First", prompt: "first")
     private let second = FoundationLabExperimentConfiguration(name: "Second", prompt: "second")
 
-    init() throws {
+    init() {
         store = ExperimentStore(
-            userDefaults: try #require(UserDefaults(suiteName: "ExperimentStoreTests-\(UUID().uuidString)")),
-            storageDirectory: URL.temporaryDirectory.appending(path: UUID().uuidString)
+            userDefaults: InMemoryUserDefaults(),
+            storageDirectory: directory
         )
+    }
+
+    deinit {
+        try? FileManager.default.removeItem(at: directory)
     }
 
     @Test func openingAsksOnlyWhenEditsWouldBeLost() throws {
@@ -37,6 +42,16 @@ struct ExperimentStoreTests {
 
         #expect((store.pendingExperiment != nil) == asks)
         #expect((store.activeExperiment.id == first.id) == asks)
+    }
+
+    @Test func loadedPromptLeftInTheFieldAfterAVoiceRunIsNotAnEdit() {
+        store.open(first)
+        store.typedPrompt = { _ in "first" }
+        store.updateActiveExperiment { $0.prompt = "spoken" }
+        recordRun()
+        store.open(second)
+
+        #expect(store.activeExperiment.id == second.id)
     }
 
     @Test func modelFallbackDoesNotHideARestoredDraft() {
@@ -73,6 +88,7 @@ struct ExperimentStoreTests {
         #expect(store.savedExperiments.first { $0.id == first.id }?.instructions == "Newer")
     }
 
+    @discardableResult
     private func recordRun() -> FoundationLabExperimentRun {
         let run = FoundationLabExperimentRun(
             configuration: store.activeExperiment,
@@ -86,4 +102,14 @@ struct ExperimentStoreTests {
         store.record(run)
         return run
     }
+}
+
+/// Keeps the tests out of the user's preferences.
+private final class InMemoryUserDefaults: UserDefaults, @unchecked Sendable {
+    private var values: [String: Any] = [:]
+
+    override func object(forKey defaultName: String) -> Any? { values[defaultName] }
+    override func data(forKey defaultName: String) -> Data? { values[defaultName] as? Data }
+    override func set(_ value: Any?, forKey defaultName: String) { values[defaultName] = value }
+    override func removeObject(forKey defaultName: String) { values[defaultName] = nil }
 }

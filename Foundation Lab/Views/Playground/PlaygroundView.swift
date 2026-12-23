@@ -213,11 +213,11 @@ private extension PlaygroundView {
             configuration,
             loadRevision: experimentStore.activeExperimentLoadRevision
         )
+        viewModel.draftPrompt = effectiveConfiguration.prompt
         if effectiveConfiguration != configuration {
             experimentStore.adaptActiveExperiment(to: effectiveConfiguration)
         }
         pendingVoiceConfiguration = nil
-        viewModel.draftPrompt = effectiveConfiguration.prompt
         scrollID = "bottom"
     }
 
