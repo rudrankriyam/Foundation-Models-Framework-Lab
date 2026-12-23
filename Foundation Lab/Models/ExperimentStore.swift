@@ -70,7 +70,7 @@ final class ExperimentStore {
         let prompt = typedPrompt(activeExperimentLoadRevision)
         return !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             && prompt != activeExperiment.prompt
-            && prompt != loadedExperiment?.prompt
+            && prompt != loadedPrompt
     }
 
     /// True when the active edits differ from what was loaded and exist in neither the Library nor Runs.
@@ -93,6 +93,8 @@ final class ExperimentStore {
     @ObservationIgnored private var activeExperimentPersistenceTask: Task<Bool, Never>?
     @ObservationIgnored private var hasPendingActivationState = false
     @ObservationIgnored private var loadedExperiment: FoundationLabExperimentConfiguration?
+    /// The prompt the Playground's field was filled with. Unlike `loadedExperiment`, saving does not change it.
+    @ObservationIgnored private var loadedPrompt: String?
     private var activePersistenceErrorMessage: String?
 
     init(
@@ -191,6 +193,7 @@ extension ExperimentStore {
         pendingExperiment = nil
         activeExperiment = experiment
         loadedExperiment = experiment
+        loadedPrompt = experiment.prompt
         activeExperimentLoadRevision += 1
         markPendingActivationStateIfNeeded()
         return experiment
@@ -217,6 +220,7 @@ extension ExperimentStore {
     func saveActiveExperiment() async -> FoundationLabExperimentConfiguration {
         let savedConfiguration = libraryRepository.save(activeExperiment)
         activeExperiment = savedConfiguration
+        loadedExperiment = savedConfiguration
         await flushPendingPersistence()
         return savedConfiguration
     }
@@ -291,6 +295,7 @@ private extension ExperimentStore {
         pendingExperiment = nil
         activeExperiment = configuration.normalized
         loadedExperiment = activeExperiment
+        loadedPrompt = activeExperiment.prompt
         activeExperimentLoadRevision += 1
     }
 

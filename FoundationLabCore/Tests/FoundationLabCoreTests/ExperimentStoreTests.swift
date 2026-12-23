@@ -54,6 +54,26 @@ final class ExperimentStoreTests {
         #expect(store.activeExperiment.id == second.id)
     }
 
+    @Test func undoingASavedChangeByHandIsAnEdit() async {
+        store.open(first)
+        store.updateActiveExperiment { $0.instructions = "Changed" }
+        await store.saveActiveExperiment()
+        store.updateActiveExperiment { $0.instructions = "" }
+        store.open(second)
+
+        #expect(store.pendingExperiment?.id == second.id)
+    }
+
+    @Test func savingAfterAVoiceRunDoesNotTurnTheLoadedPromptIntoAnEdit() async {
+        store.open(first)
+        store.typedPrompt = { _ in "first" }
+        store.updateActiveExperiment { $0.prompt = "spoken" }
+        await store.saveActiveExperiment()
+        store.open(second)
+
+        #expect(store.activeExperiment.id == second.id)
+    }
+
     @Test func modelFallbackDoesNotHideARestoredDraft() {
         store.updateActiveExperiment { $0.instructions = "Restored draft" }
         var adapted = store.activeExperiment
