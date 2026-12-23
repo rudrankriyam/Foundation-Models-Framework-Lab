@@ -98,6 +98,7 @@ final class ExperimentStore {
     @ObservationIgnored private var loadedExperiment: FoundationLabExperimentConfiguration?
     /// The Library or Runs copy behind the active experiment. Once deleted, the open experiment is the last copy.
     @ObservationIgnored private var storedOriginal: FoundationLabExperimentConfiguration?
+    @ObservationIgnored private var pendingOriginal: FoundationLabExperimentConfiguration?
     /// The prompt the Playground's field was filled with. Unlike `loadedExperiment`, saving does not change it.
     @ObservationIgnored private var loadedPrompt: String?
     private var activePersistenceErrorMessage: String?
@@ -155,13 +156,21 @@ extension ExperimentStore {
 
     /// Loads a configuration, or holds it for confirmation when that would discard unsaved edits.
     func open(_ configuration: FoundationLabExperimentConfiguration) {
+        open(configuration, original: nil)
+    }
+
+    private func open(
+        _ configuration: FoundationLabExperimentConfiguration,
+        original: FoundationLabExperimentConfiguration?
+    ) {
         if self === Self.fallback, Self.activeStore == nil {
             pendingExperiment = configuration
             hasPendingActivationState = true
         } else if hasUnrecoverableEdits {
             pendingExperiment = configuration
+            pendingOriginal = original
         } else {
-            load(configuration)
+            load(configuration, original: original)
         }
     }
 
@@ -173,11 +182,11 @@ extension ExperimentStore {
                 && $0.modifiedAt > configuration.modifiedAt
                 && Self.comparableConfiguration($0) != Self.comparableConfiguration(configuration)
         }
-        open(isOutdated ? configuration.asNewExperiment() : configuration)
+        open(isOutdated ? configuration.asNewExperiment() : configuration, original: configuration)
     }
 
     func confirmPendingExperiment(_ configuration: FoundationLabExperimentConfiguration) {
-        load(configuration)
+        load(configuration, original: pendingOriginal)
     }
 
     func cancelPendingExperiment() {
@@ -247,6 +256,10 @@ extension ExperimentStore {
 
     func record(_ run: FoundationLabExperimentRun) {
         libraryRepository.record(run)
+        if let loadedExperiment,
+           Self.comparableConfiguration(run.configuration) == Self.comparableConfiguration(loadedExperiment) {
+            storedOriginal = run.configuration
+        }
     }
 
     func deleteSavedExperiment(id: UUID) {
@@ -299,11 +312,14 @@ extension ExperimentStore {
 }
 
 private extension ExperimentStore {
-    func load(_ configuration: FoundationLabExperimentConfiguration) {
+    func load(
+        _ configuration: FoundationLabExperimentConfiguration,
+        original: FoundationLabExperimentConfiguration? = nil
+    ) {
         pendingExperiment = nil
         activeExperiment = configuration.normalized
         loadedExperiment = activeExperiment
-        storedOriginal = isStored(activeExperiment) ? activeExperiment : nil
+        storedOriginal = original ?? (isStored(activeExperiment) ? activeExperiment : nil)
         loadedPrompt = activeExperiment.prompt
         activeExperimentLoadRevision += 1
     }
