@@ -105,7 +105,7 @@ final class NavigationCoordinator {
     }
 
     private func openRecipe(_ configuration: FoundationLabExperimentConfiguration) {
-        ExperimentStore.shared.load(configuration.asNewExperiment())
+        ExperimentStore.shared.open(configuration.asNewExperiment())
         openPlayground()
     }
 

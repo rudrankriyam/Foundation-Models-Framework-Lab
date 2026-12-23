@@ -214,7 +214,7 @@ private extension PlaygroundView {
             loadRevision: experimentStore.activeExperimentLoadRevision
         )
         if effectiveConfiguration != configuration {
-            experimentStore.updateActiveExperiment(effectiveConfiguration)
+            experimentStore.adaptActiveExperiment(to: effectiveConfiguration)
         }
         pendingVoiceConfiguration = nil
         viewModel.draftPrompt = effectiveConfiguration.prompt
@@ -322,7 +322,8 @@ private extension PlaygroundView {
     }
 
     private func requestNewExperiment() {
-        if experimentStore.hasUnsavedActiveExperiment, hasMeaningfulActiveExperiment {
+        if experimentStore.hasUnsentPrompt
+            || (experimentStore.hasUnsavedActiveExperiment && hasMeaningfulActiveExperiment) {
             showsDiscardConfirmation = true
         } else {
             createExperiment()

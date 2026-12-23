@@ -49,6 +49,7 @@ struct AdaptiveNavigationView: View {
 #endif
         .onAppear {
             restorePersistedNavigationState()
+            experimentStore.typedPrompt = playgroundViewModel.typedPrompt(forLoadRevision:)
             navigationCoordinator.activate()
             experimentStore.activate()
         }
@@ -88,6 +89,7 @@ struct AdaptiveNavigationView: View {
                 Text("Your latest changes are still available in this session. Try saving again.")
             }
         }
+        .modifier(PendingExperimentAlert(experimentStore: experimentStore))
     }
 
     @ViewBuilder
