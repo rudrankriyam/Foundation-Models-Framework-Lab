@@ -202,7 +202,7 @@ final class HealthChatViewModel {
             presentError(errorText, context: .healthData)
         }
 
-        currentHealthMetrics = healthDataManager.currentMetrics
+        currentHealthMetrics = healthDataManager.hasValuesForToday ? healthDataManager.currentMetrics : [:]
     }
 }
 
