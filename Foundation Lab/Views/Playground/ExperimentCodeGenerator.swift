@@ -86,7 +86,7 @@ enum ExperimentCodeGenerator {
 
         return """
         let options = GenerationOptions(
-            sampling: \(sampling),
+            samplingMode: \(sampling),
             temperature: \(temperature),
             maximumResponseTokens: \(maximumResponseTokens)
         )
