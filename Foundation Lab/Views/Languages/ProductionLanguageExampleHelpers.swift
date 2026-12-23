@@ -15,6 +15,9 @@ extension ProductionLanguageExampleView {
     func implementationSectionView() -> some View {
         CodeDisclosure(
             code: """
+import FoundationLabCore
+import FoundationModelsKit
+
 let result = try await AnalyzeNutritionUseCase().execute(
     AnalyzeNutritionRequest(
         foodDescription: description,

@@ -1,0 +1,31 @@
+# The multi-line string literals in "Foundation Lab" that have a sign of code, but that
+# typecheck-samples.sh does not compile. Each line has the file and the first line of the literal,
+# and each heading has the reason.
+
+# Prose that mentions code
+Views/Examples/DynamicSchemas/GenerablePatternHelpers.swift: The @Generable macro automatically:
+Views/Examples/DynamicSchemas/GenerablePatternHelpers.swift: Movie Review demonstrates:
+Views/Examples/GenerationGuidesView.swift: @Guide(key:) maps productName, rating, and recommendation to product_name, star_rating, \
+Views/Examples/Xcode27/SessionStateLabLiveView.swift: @SessionState is declared inside a profile or dynamic instructions, which owns its value for the session's \
+
+# JSON
+Health/Tools/HealthDataTool.swift: {
+Health/Tools/HealthDataTool.swift: "\(metric.rawValue)": {
+Views/Examples/DynamicSchemas/BasicDynamicSchemaView.swift: {
+Views/Examples/DynamicSchemas/SchemaTextView.swift: {
+
+# Python
+Views/Examples/Xcode27/FMCLIPythonPlaygroundView.swift: # Install first: python3 -m pip install apple_fm_sdk
+
+# Swift in previews
+Views/Examples/Components/CodeViewer.swift: import FoundationModels
+Views/Examples/Components/CodeViewer.swift: @Generable
+Views/Examples/Components/CodeViewer.swift: // Basic chat example
+Views/Examples/Components/CodeViewer.swift: // Structured data example
+
+# Parts of an export; WriteExports.swift checks the whole
+Views/Playground/ExperimentCodeGenerator.swift: \(model)
+Views/Playground/ExperimentCodeGenerator.swift: import FoundationLabCore
+Views/Playground/ExperimentCodeGenerator.swift: \(imports)
+Views/Playground/ExperimentCodeGenerator.swift: let options = GenerationOptions(
+Views/Playground/ExperimentCodeGenerator.swift: let mutationConfirmation = ToolMutationConfirmationHandler { request in
