@@ -36,7 +36,7 @@ nonisolated enum ExtractedContactDetails {
         let address = /[\p{Latin}\d_][\p{Latin}\d._%+'-]*@[\p{Latin}\d.-]+\.\p{Latin}{2,}/
         let addresses = Set(source.matches(of: address).map { $0.output.lowercased() })
         // Also read "94105 (212) 555-0187" as two numbers, but only after a zip code that stands on its own.
-        let zipCode = /(^|[^\d ().\/+-])( ?)(\d{5}(?:-\d{4})?) +(?=[+(])/
+        let zipCode = /(^|[^\d ().\/+-])( *)(\d{5}(?:-\d{4})?) +(?=[+(])/
         let numbersText = source + "\n;\n" + source.replacing(zipCode) { "\($0.output.1)\($0.output.2)\($0.output.3); " }
         let numbers = phoneNumbers(in: numbersText)
         let numbersWithExtension = phoneNumbersWithExtension(in: numbersText)
