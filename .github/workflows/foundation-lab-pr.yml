@@ -15,6 +15,7 @@ on:
       - 'Package.resolved'
       - 'SampleCode.xcconfig'
       - 'Tools/BookPlaygrounds/**'
+      - 'Tools/ExampleChecks/**'
       - '.swiftlint.yml'
       - '.github/workflows/foundation-lab-pr.yml'
   workflow_dispatch:
@@ -67,3 +68,8 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             build-for-testing
+
+      # Runs even if a build failed, so that neither result hides the other.
+      - name: Typecheck displayed samples
+        if: ${{ !cancelled() }}
+        run: bash Tools/ExampleChecks/typecheck-samples.sh

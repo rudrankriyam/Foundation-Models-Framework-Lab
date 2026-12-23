@@ -71,12 +71,13 @@ struct FormBuilderSchemaView: View {
             do {
                 let formSchema = try createFormSchemaFromDescription(formDescription)
                 let schemaDescription = try describeSchema(formSchema)
+                let expectsPhone = asksForPhone(formDescription.lowercased())
 
                 await executor.executeDynamicSchema(
                     prompt: "Extract form data from: \(formData)",
                     schema: formSchema
                 ) { content in
-                    let extractedData = ExtractedContactDetails.flagUnknown(in: formatGeneratedContent(content), source: formData)
+                    let extractedData = extractedText(from: content, expectsPhone: expectsPhone)
                     return """
                     Generated Form Schema
 
@@ -113,7 +114,7 @@ struct FormBuilderSchemaView: View {
                     prompt: "Extract job application data from: \(formData)",
                     schema: extractionSchema
                 ) { content in
-                    let extractedData = ExtractedContactDetails.flagUnknown(in: formatGeneratedContent(content), source: formData)
+                    let extractedData = extractedText(from: content, expectsPhone: true)
                     return """
                     Job Application Schema Template
 
@@ -130,6 +131,14 @@ struct FormBuilderSchemaView: View {
         default:
             await executor.execute { "The selected mode is unavailable." }
         }
+    }
+
+    private func extractedText(from content: GeneratedContent, expectsPhone: Bool) -> String {
+        ExtractedContactDetails.flagUnknown(
+            in: formatGeneratedContent(content),
+            source: formData,
+            expectsPhone: expectsPhone
+        )
     }
 
     private func createFormSchemaFromDescription(_ description: String) throws -> GenerationSchema {

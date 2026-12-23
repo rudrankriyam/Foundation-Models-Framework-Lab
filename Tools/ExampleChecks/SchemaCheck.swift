@@ -91,6 +91,7 @@ struct SchemaCheck {
             ("phone", "555-123-4567", "Call me (555-123-4567).", true),
             ("phone", "03-1234-5678", "03\u{2010}1234\u{2212}5678, 03\u{2013}1111\u{30FC}2222", true),
             ("phone", "03-1111-2222", "03\u{2010}1234\u{2212}5678, 03\u{2013}1111\u{30FC}2222", true),
+            ("phone", "03\u{30FC}1234\u{30FC}5678", "03\u{30FC}1234\u{30FC}5678", true),
             ("phone", "03-1234-5678", "\u{3012}100-0001 03-1234-5678", true),
             ("phone", "555-123-4567", "555-123-4567 8 years", true),
             ("phone", "123-4567", "(555) 123-4567", false),
@@ -110,6 +111,11 @@ struct SchemaCheck {
                 print("error: \(sample.value) is \(sample.isKnown ? "" : "not ")in \"\(sample.text)\"")
                 failures += 1
             }
+        }
+        let leftOut = contactTexts.map { ExtractedContactDetails.leavesOutPhone(in: "{\"name\": \"Mei\"}", source: $0.text) }
+        if leftOut != contactTexts.map({ $0.phone != nil }) {
+            print("error: a phone number that was left out: \(leftOut)")
+            failures += 1
         }
         return failures
     }

@@ -9,7 +9,10 @@ trap 'rm -rf "$output"' EXIT
 extracted=true
 python3 Tools/ExampleChecks/extract-samples.py "$output/samples" || extracted=false
 
-swift build
+if ! swift build; then
+    echo "error: the package does not build, so the samples were not checked"
+    exit 1
+fi
 products="$(swift build --show-bin-path)"
 target="$(uname -m)-apple-macos27.3"
 examples="Foundation Lab/Views/Examples/Xcode27"

@@ -499,6 +499,14 @@ private extension PlaygroundView {
                 )]
             }
             return []
+        case .data(let data):
+            if #available(iOS 27.2, macOS 27.2, visionOS 27.2, *) {
+                return [FoundationLabExperimentEvent(
+                    role: .assistant,
+                    text: "[Data: \(data.contentType.summary(of: data.content))]"
+                )]
+            }
+            return []
         @unknown default:
             return []
         }
@@ -513,7 +521,9 @@ private extension PlaygroundView {
                 return structure.content.jsonString
             case .attachment(let attachment):
                 if #available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *) {
-                    return attachment.label.map { "[Attachment: \($0)]" } ?? "[Image attachment]"
+                    if let label = attachment.label { return "[Attachment: \(label)]" }
+                    if case .image = attachment.content { return "[Image attachment]" }
+                    return "[Data attachment]"
                 }
                 return nil
             @unknown default:
