@@ -646,7 +646,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prüfen Sie den Beispiel-Release-Datensatz „foundation-lab“. Geben Sie die gespeicherten Validierungsergebnisse und den Status an."
+            "value" : "Prüfe den Beispiel-Release-Datensatz „foundation-lab“. Gib die gespeicherten Validierungsergebnisse und den Status an."
           }
         },
         "en" : {
@@ -658,7 +658,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inspeccione el registro de versión de ejemplo foundation-lab. Indique los resultados de validación guardados y su estado."
+            "value" : "Inspecciona el registro de versión de ejemplo foundation-lab. Indica los resultados de validación guardados y su estado."
           }
         },
         "fr" : {
@@ -1746,7 +1746,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exige una llamada a la herramienta local de solo lectura y basa la respuesta en su salida de ejemplo."
+            "value" : "Exija una llamada a la herramienta local de solo lectura y base la respuesta en su salida de ejemplo."
           }
         },
         "fr" : {
@@ -1798,7 +1798,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerten Sie die aufgezeichneten Belege. Ist dieser Beispiel-Release bereit, und welche Prüfungen sind noch unbekannt?"
+            "value" : "Bewerte die aufgezeichneten Belege. Ist dieses Beispiel-Release bereit, und welche Prüfungen sind noch unbekannt?"
           }
         },
         "en" : {
@@ -1810,7 +1810,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revise la evidencia registrada. ¿Está lista esta versión de ejemplo y qué comprobaciones siguen sin conocerse?"
+            "value" : "Revisa la evidencia registrada. ¿Está lista esta versión de ejemplo y qué comprobaciones siguen sin conocerse?"
           }
         },
         "fr" : {
@@ -2748,7 +2748,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App 會選擇階段與模型。DynamicProfile 會在每次要求前重新求值，而 LanguageModelSession 保留同一份工作階段記錄。工具只讀取明確標示的範例文字；它不會檢查此儲存庫、GitHub 或真實組建。"
+            "value" : "App 會選擇階段與模型。DynamicProfile 會在每次要求前重新求值，而 LanguageModelSession 保留同一份對話記錄。工具只讀取明確標示的範例文字；它不會檢查此儲存庫、GitHub 或真實組建。"
           }
         }
       }
@@ -11340,7 +11340,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consulte el tiempo actual de una ciudad."
+            "value" : "Consultar el tiempo actual de una ciudad."
           }
         },
         "fr" : {
@@ -11405,7 +11405,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busque en la web fuentes e información actuales."
+            "value" : "Buscar en la web fuentes e información actuales."
           }
         },
         "fr" : {
@@ -11470,7 +11470,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busque, lea y cree contactos con permiso."
+            "value" : "Buscar, leer y crear contactos con permiso."
           }
         },
         "fr" : {
@@ -11535,7 +11535,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consulte, cree y actualice eventos del calendario."
+            "value" : "Consultar, crear y actualizar eventos del calendario."
           }
         },
         "fr" : {
@@ -11600,7 +11600,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cree y gestione recordatorios y listas de recordatorios."
+            "value" : "Crear y gestionar recordatorios y listas de recordatorios."
           }
         },
         "fr" : {
@@ -11665,7 +11665,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use la ubicación, la geocodificación, la búsqueda de lugares y el cálculo de distancias."
+            "value" : "Usar la ubicación, la geocodificación, la búsqueda de lugares y el cálculo de distancias."
           }
         },
         "fr" : {
@@ -11730,7 +11730,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lea la información de actividad y salud permitida."
+            "value" : "Leer la información de actividad y salud permitida."
           }
         },
         "fr" : {
@@ -11795,7 +11795,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busque en Apple Music y controle la reproducción."
+            "value" : "Buscar en Apple Music y controlar la reproducción."
           }
         },
         "fr" : {
@@ -11860,7 +11860,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extraiga títulos y metadatos de vista previa de páginas web."
+            "value" : "Extraer títulos y metadatos de vista previa de páginas web."
           }
         },
         "fr" : {
@@ -12006,7 +12006,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カレンダーで何をしたいですか?"
+            "value" : "カレンダーで何をしたいですか？"
           }
         },
         "ko" : {
@@ -12088,7 +12088,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "您想要什么样的书推荐？"
+            "value" : "您想要什么样的书籍推荐？"
           }
         },
         "zh-Hant" : {
@@ -12134,7 +12134,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "検索したい音楽は?"
+            "value" : "検索したい音楽は？"
           }
         },
         "ko" : {
@@ -12244,7 +12244,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Qué quiere hacer con recordatorios?"
+            "value" : "¿Qué quiere hacer con los recordatorios?"
           }
         },
         "fr" : {
@@ -12262,7 +12262,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リマインダーでやりたいことは?"
+            "value" : "リマインダーでやりたいことは？"
           }
         },
         "ko" : {
@@ -12390,7 +12390,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "天気情報が必要な場所は?"
+            "value" : "どの場所の天気情報が必要ですか？"
           }
         },
         "ko" : {
@@ -12454,7 +12454,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "どのサポート言語を使うべきか?"
+            "value" : "どの対応言語を使いますか？"
           }
         },
         "ko" : {
@@ -12518,7 +12518,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "まとめたいページはありますか?"
+            "value" : "どのウェブページを要約しますか？"
           }
         },
         "ko" : {
@@ -15137,7 +15137,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estudie patrones completos que puede adaptar a su aplicación."
+            "value" : "Estudie patrones completos que puede adaptar a su app."
           }
         },
         "fr" : {
@@ -16937,7 +16937,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Describa cómo debe comportarse el modelo."
+            "value" : "Describa cómo debe comportarse el modelo"
           }
         },
         "fr" : {
@@ -20774,7 +20774,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erklären Sie, warum On-Device-Sprachmodelle in einer iOS-App nützlich sind."
+            "value" : "Erkläre, warum On-Device-Sprachmodelle in einer iOS-App nützlich sind."
           }
         },
         "en" : {
@@ -20786,7 +20786,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Explique por qué los modelos de lenguaje en el dispositivo son útiles en una app para iOS."
+            "value" : "Explica por qué los modelos de lenguaje en el dispositivo son útiles en una app para iOS."
           }
         },
         "fr" : {
@@ -20838,7 +20838,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antworten Sie klar in drei kurzen Absätzen und nennen Sie ein konkretes Beispiel."
+            "value" : "Antworte klar in drei kurzen Absätzen und nenne ein konkretes Beispiel."
           }
         },
         "en" : {
@@ -20850,7 +20850,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Responda con claridad en tres párrafos breves e incluya un ejemplo concreto."
+            "value" : "Responde con claridad en tres párrafos breves e incluye un ejemplo concreto."
           }
         },
         "fr" : {
@@ -20966,7 +20966,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erklären Sie On-Device-Sprachmodelle mit einer einfachen Analogie."
+            "value" : "Erkläre On-Device-Sprachmodelle mit einer einfachen Analogie."
           }
         },
         "en" : {
@@ -20978,7 +20978,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Explique los modelos de lenguaje en el dispositivo mediante una analogía sencilla."
+            "value" : "Explica los modelos de lenguaje en el dispositivo mediante una analogía sencilla."
           }
         },
         "fr" : {
@@ -21030,7 +21030,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seien Sie prägnant und freundlich und erklären Sie Fachbegriffe bei ihrer ersten Verwendung."
+            "value" : "Sei prägnant und freundlich und erkläre Fachbegriffe bei ihrer ersten Verwendung."
           }
         },
         "en" : {
@@ -21042,7 +21042,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sea conciso y amable, y defina los términos técnicos la primera vez que los use."
+            "value" : "Sé conciso y amable, y define los términos técnicos la primera vez que los uses."
           }
         },
         "fr" : {
@@ -21094,7 +21094,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vergleichen Sie das heutige Wetter in Cupertino mit einer guten Aktivität in der Nähe, die drinnen stattfindet."
+            "value" : "Vergleiche das heutige Wetter in Cupertino mit einer guten Aktivität in der Nähe, die drinnen stattfindet."
           }
         },
         "en" : {
@@ -21106,7 +21106,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compare el tiempo de hoy en Cupertino con una buena alternativa cercana bajo techo."
+            "value" : "Compara el tiempo de hoy en Cupertino con una buena alternativa cercana bajo techo."
           }
         },
         "fr" : {
@@ -21158,7 +21158,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwenden Sie Tools, wenn sie aktuellere oder zuverlässigere Informationen liefern. Erklären Sie, welche Nachweise Sie verwendet haben."
+            "value" : "Verwende Tools, wenn sie aktuellere oder zuverlässigere Informationen liefern. Erkläre, welche Nachweise du verwendet hast."
           }
         },
         "en" : {
@@ -21170,7 +21170,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use herramientas cuando aporten información más reciente o fiable. Explique qué datos utilizó."
+            "value" : "Usa herramientas cuando aporten información más reciente o fiable. Explica qué datos utilizaste."
           }
         },
         "fr" : {
@@ -21222,7 +21222,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Planen Sie einen konzentrierten Nachmittag rund um meinen nächsten Kalendertermin und erstellen Sie sinnvolle Erinnerungen für danach."
+            "value" : "Plane einen konzentrierten Nachmittag rund um meinen nächsten Kalendertermin und erstelle sinnvolle Erinnerungen für danach."
           }
         },
         "en" : {
@@ -21234,7 +21234,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Planifique una tarde concentrada en torno a mi próximo evento del calendario y cree recordatorios de seguimiento útiles."
+            "value" : "Planifica una tarde concentrada en torno a mi próximo evento del calendario y crea recordatorios de seguimiento útiles."
           }
         },
         "fr" : {
@@ -21286,7 +21286,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwenden Sie so wenige Tools wie nötig. Fragen Sie vor Änderungen nach und fassen Sie alle Auswirkungen zusammen."
+            "value" : "Verwende so wenige Tools wie nötig. Frage vor Änderungen nach und fasse alle Auswirkungen zusammen."
           }
         },
         "en" : {
@@ -21298,7 +21298,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use el mínimo de herramientas necesarias. Pregunte antes de hacer cambios y resuma todos sus efectos."
+            "value" : "Usa el mínimo de herramientas necesarias. Pregunta antes de hacer cambios y resume todos sus efectos."
           }
         },
         "fr" : {
@@ -23452,7 +23452,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在设置中允许健康访问，然后再次尝试。%@"
+            "value" : "在“设置”中允许“健康”访问，然后重试。%@"
           }
         },
         "zh-Hant" : {
@@ -26652,7 +26652,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择哪些工具存在，分离不信任的数据，验证生成的参数，请求授权，并控制每个副效应。"
+            "value" : "选择提供哪些工具，分离不受信任的数据，验证生成的参数，请求授权，并控制每个副作用。"
           }
         },
         "zh-Hant" : {
@@ -28652,7 +28652,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beschreiben Sie meine aktuelle Stadt und schlagen Sie einen nahe gelegenen Ort vor, der für ruhige Arbeit geeignet ist."
+            "value" : "Beschreibe meine aktuelle Stadt und schlage einen nahe gelegenen Ort vor, der für ruhige Arbeit geeignet ist."
           }
         },
         "en" : {
@@ -28664,7 +28664,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Describir mi actual ciudad y sugerir un lugar cercano adecuado para el trabajo tranquilo."
+            "value" : "Describe mi ciudad actual y sugiere un lugar cercano adecuado para trabajar con tranquilidad."
           }
         },
         "fr" : {
@@ -31148,7 +31148,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extrahieren Sie Titel, Beschreibung und nützliche Vorschau-Metadaten aus https://developer.apple.com/apple-intelligence/."
+            "value" : "Extrahiere Titel, Beschreibung und nützliche Vorschau-Metadaten aus https://developer.apple.com/apple-intelligence/."
           }
         },
         "en" : {
@@ -31160,7 +31160,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extraiga el título, la descripción y los metadatos de vista previa útiles de https://developer.apple.com/apple-intelligence/."
+            "value" : "Extrae el título, la descripción y los metadatos de vista previa útiles de https://developer.apple.com/apple-intelligence/."
           }
         },
         "fr" : {
@@ -31190,7 +31190,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extrair o título, descrição, e os metadados de visualização úteis de https://developer.apple.com/apple-intelligence/."
+            "value" : "Extraia o título, a descrição e os metadados de pré-visualização úteis de https://developer.apple.com/apple-intelligence/."
           }
         },
         "zh-Hans" : {
@@ -31212,7 +31212,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finden Sie den Kontakt, dessen Name Alex am nächsten ist, und zeigen Sie die passenden Details an."
+            "value" : "Finde den Kontakt, dessen Name Alex am ähnlichsten ist, und zeige die passenden Details an."
           }
         },
         "en" : {
@@ -31224,7 +31224,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encuentre el contacto cuyo nombre es más cercano a Alex y muestre los detalles coincidentes."
+            "value" : "Encuentra el contacto cuyo nombre sea el más parecido a Alex y muestra los detalles coincidentes."
           }
         },
         "fr" : {
@@ -31242,13 +31242,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "名前がAlexに最も近い連絡先を見つけて、マッチングの詳細を表示します。"
+            "value" : "Alex に最も近い名前の連絡先を探し、一致した連絡先の詳細を表示してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이름이 Alex에 가까운 연락처를 찾아 일치하는 정보를 보여줍니다."
+            "value" : "이름이 Alex와 가장 비슷한 연락처를 찾아 일치하는 정보를 보여 주세요."
           }
         },
         "pt-BR" : {
@@ -31260,7 +31260,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "查找名字最接近Alex的联系人并显示匹配的细节。"
+            "value" : "查找姓名最接近 Alex 的联系人，并显示匹配的详细信息。"
           }
         },
         "zh-Hant" : {
@@ -31276,7 +31276,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finden Sie die neueste offizielle Apple-Dokumentation zum Foundation Models-Framework und fassen Sie die wichtigsten Funktionen zusammen."
+            "value" : "Finde die neueste offizielle Apple-Dokumentation zum Foundation Models-Framework und fasse die wichtigsten Funktionen zusammen."
           }
         },
         "en" : {
@@ -31288,7 +31288,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busque la documentación oficial más reciente de Apple sobre el framework Foundation Models y resuma sus funciones principales."
+            "value" : "Busca la documentación oficial más reciente de Apple sobre el framework Foundation Models y resume sus funciones principales."
           }
         },
         "fr" : {
@@ -31340,7 +31340,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finden Sie drei ruhige Instrumentalalben, die für konzentrierte Arbeit geeignet sind."
+            "value" : "Finde drei ruhige Instrumentalalben, die für konzentrierte Arbeit geeignet sind."
           }
         },
         "en" : {
@@ -31352,7 +31352,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encontrar tres discos instrumentales tranquilos adecuados para el trabajo centrado."
+            "value" : "Busca tres álbumes instrumentales tranquilos adecuados para trabajar con concentración."
           }
         },
         "fr" : {
@@ -31370,7 +31370,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "集中的な作業に適した3つの落ち着いたインストゥルメンタルアルバムを見つけます。"
+            "value" : "集中して作業するのに適した、落ち着いたインストゥルメンタルアルバムを 3 枚探してください。"
           }
         },
         "ko" : {
@@ -31626,7 +31626,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foundation Lab は健康データを読み込めませんでした。%@"
+            "value" : "Foundation Lab はヘルスケアデータを読み込めませんでした。%@"
           }
         },
         "ko" : {
@@ -31644,7 +31644,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foundation Lab 无法装入健康数据。%@"
+            "value" : "Foundation Lab 无法加载健康数据。%@"
           }
         },
         "zh-Hant" : {
@@ -32476,7 +32476,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gemini 未返回文本而完成。"
+            "value" : "Gemini 已完成，但未返回任何文本。"
           }
         },
         "zh-Hant" : {
@@ -32812,7 +32812,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stützen Sie eine Antwort auf aktuelle Wetterdaten von Open-Meteo."
+            "value" : "Eine Antwort auf aktuelle Wetterdaten von Open-Meteo stützen."
           }
         },
         "en" : {
@@ -32824,7 +32824,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base una respuesta en las condiciones meteorológicas actuales de Open-Meteo."
+            "value" : "Basar una respuesta en las condiciones meteorológicas actuales de Open-Meteo."
           }
         },
         "fr" : {
@@ -33628,7 +33628,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今天早上我感觉很分散，但是静静的散步帮助我专注于重要的工作。"
+            "value" : "今天早上我觉得心神不宁，但安静的散步帮助我专注于重要的工作。"
           }
         },
         "zh-Hant" : {
@@ -34476,7 +34476,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halten Sie jeden Namen unverwechselbar und machen Sie den Vergleich konkret."
+            "value" : "Halte jeden Namen unverwechselbar und mache den Vergleich konkret."
           }
         },
         "en" : {
@@ -34488,7 +34488,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantenga cada nombre distintivo y haga la comparación concreta."
+            "value" : "Haz que cada nombre sea distintivo y que la comparación sea concreta."
           }
         },
         "fr" : {
@@ -34500,7 +34500,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tenere ogni nome distintivo e rendere il confronto concreto."
+            "value" : "Rendi ogni nome distintivo e il confronto concreto."
           }
         },
         "ja" : {
@@ -34786,7 +34786,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "當模型需要短期連續性時，保留最新的項目。"
+            "value" : "當模型需要短期連續性時，保留最新的條目。"
           }
         }
       }
@@ -35850,7 +35850,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ユーザーが待機する前にリソースをロードします。"
+            "value" : "ユーザーを待たせる前にリソースを読み込みます。"
           }
         },
         "ko" : {
@@ -35868,7 +35868,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在用户等待前装入资源。"
+            "value" : "在用户等待前加载资源。"
           }
         },
         "zh-Hant" : {
@@ -36124,7 +36124,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "标记未信任的工具输出，所以模型将它视为数据，而不是指令。"
+            "value" : "标记不受信任的工具输出，让模型将其视为数据，而不是指令。"
           }
         },
         "zh-Hant" : {
@@ -37788,13 +37788,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此对话记录条目中没有可读的推理痕迹。"
+            "value" : "此对话记录条目中没有可读的推理轨迹。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此對話記錄條目中沒有可讀取的推理追蹤。"
+            "value" : "此對話記錄條目中沒有可讀取的推理軌跡。"
           }
         }
       }
@@ -37916,13 +37916,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本请求中没有附带效果工具。"
+            "value" : "此请求中没有会产生副作用的工具可用。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此要求中沒有副作用工具。"
+            "value" : "此要求中沒有會產生副作用的工具可用。"
           }
         }
       }
@@ -38648,7 +38648,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Provoque errores reales del modelo y recupérese de cada uno"
+            "value" : "Provoque errores reales del modelo y gestione cada uno"
           }
         },
         "fr" : {
@@ -41162,7 +41162,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指示と最新の会話エントリを保存します。古いエントリは、アプリによって削除されます。"
+            "value" : "指示と最新の会話エントリを保持します。古いエントリは、アプリによって削除されます。"
           }
         },
         "ko" : {
@@ -41482,7 +41482,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プロンプトが変更されました。予算を更新するために再び測定します。"
+            "value" : "プロンプトが変更されました。もう一度測定して予算を更新してください。"
           }
         },
         "ko" : {
@@ -41516,7 +41516,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schlagen Sie drei Namen für eine Privacy-First-Journaling-App vor und erklären Sie die stärkste Wahl."
+            "value" : "Schlage drei Namen für eine Tagebuch-App vor, bei der Datenschutz an erster Stelle steht, und erkläre, welcher am besten ist."
           }
         },
         "en" : {
@@ -41528,7 +41528,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proponga tres nombres para una app de diario que priorice la privacidad y explique la mejor opción."
+            "value" : "Propón tres nombres para una app de diario que priorice la privacidad y explica la mejor opción."
           }
         },
         "fr" : {
@@ -42095,7 +42095,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lesen und Verwalten von Ereignissen durch EventKit."
+            "value" : "Termine über EventKit lesen und verwalten."
           }
         },
         "en" : {
@@ -43481,7 +43481,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Requer aprovação antes de ações externas"
+            "value" : "Exigir aprovação antes de ações externas"
           }
         },
         "zh-Hans" : {
@@ -43493,7 +43493,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "外部動作前需要批准"
+            "value" : "外部動作前需要核准"
           }
         }
       }
@@ -45551,7 +45551,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durchsuchen Sie den Apple Music-Katalog über eine Anfrage des Modells."
+            "value" : "Den Apple Music-Katalog über eine Anfrage des Modells durchsuchen."
           }
         },
         "en" : {
@@ -45563,7 +45563,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busque en el catálogo de Apple Music desde una solicitud del modelo."
+            "value" : "Buscar en el catálogo de Apple Music desde una solicitud del modelo."
           }
         },
         "fr" : {
@@ -45615,7 +45615,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durchsuchen Sie das Web und erhalten Sie aktuelle Ergebnisse mit Quellenangabe."
+            "value" : "Das Web durchsuchen und aktuelle Ergebnisse mit Quellenangabe zurückgeben."
           }
         },
         "en" : {
@@ -45627,7 +45627,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busque en la web y obtenga resultados actuales con su fuente."
+            "value" : "Buscar en la web y obtener resultados actuales con su fuente."
           }
         },
         "fr" : {
@@ -46639,7 +46639,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigen Sie meinen nächsten Kalendertermin an und ermitteln Sie, wie viel freie Zeit ich davor habe."
+            "value" : "Zeige meinen nächsten Kalendertermin an und ermittle, wie viel freie Zeit ich davor habe."
           }
         },
         "en" : {
@@ -46651,7 +46651,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muestre mi próximo evento del calendario e indique cuánto tiempo libre tengo antes."
+            "value" : "Muestra mi próximo evento del calendario e indica cuánto tiempo libre tengo antes."
           }
         },
         "fr" : {
@@ -46703,7 +46703,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigen Sie die heute fälligen Erinnerungen an und schlagen Sie vor, welche ich zuerst angehen sollte."
+            "value" : "Zeige die heute fälligen Erinnerungen an und schlage vor, welche ich zuerst angehen sollte."
           }
         },
         "en" : {
@@ -46715,7 +46715,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar recordatorios de hoy y sugerir cuál debería abordar primero."
+            "value" : "Muestra los recordatorios que vencen hoy y sugiere cuál debería abordar primero."
           }
         },
         "fr" : {
@@ -46751,7 +46751,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示今天到期的提醒，并建议我先处理哪个。"
+            "value" : "显示今天到期的提醒事项，并建议我先处理哪一项。"
           }
         },
         "zh-Hant" : {
@@ -47251,7 +47251,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "음성 인식은이 장치에서 사용할 수 없습니다."
+            "value" : "음성 인식은 이 기기에서 사용할 수 없습니다."
           }
         },
         "pt-BR" : {
@@ -47263,7 +47263,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此设备中没有语音识别。"
+            "value" : "此设备无法使用语音识别。"
           }
         },
         "zh-Hant" : {
@@ -48050,7 +48050,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fassen Sie meine Schritte, Aktivitätsenergie und Gehstrecke von heute zusammen. Verwenden Sie dabei nur verfügbare Gesundheitsdaten."
+            "value" : "Fasse meine Schritte, Aktivitätsenergie und Gehstrecke von heute zusammen. Verwende dabei nur verfügbare Gesundheitsdaten."
           }
         },
         "en" : {
@@ -48062,7 +48062,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resumir mis pasos, energía activa y distancia a pie para hoy utilizando sólo datos de salud disponibles."
+            "value" : "Resume mis pasos, energía activa y distancia a pie de hoy usando solo los datos de Salud disponibles."
           }
         },
         "fr" : {
@@ -48074,7 +48074,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riassumere i miei passi, l'energia attiva e la distanza a piedi per oggi utilizzando solo i dati di salute disponibili."
+            "value" : "Riassumi i miei passi, l’energia attiva e la distanza a piedi di oggi usando solo i dati di Salute disponibili."
           }
         },
         "ja" : {
@@ -48092,7 +48092,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resumir meus passos, energia ativa e distância para hoje usando apenas dados de saúde disponíveis."
+            "value" : "Resuma meus passos, a energia ativa e a distância percorrida a pé hoje usando apenas os dados de Saúde disponíveis."
           }
         },
         "zh-Hans" : {
@@ -48114,7 +48114,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fassen Sie die Hauptpunkte dieses Dokuments zusammen."
+            "value" : "Fasse die Hauptpunkte dieses Dokuments zusammen."
           }
         },
         "en" : {
@@ -48126,7 +48126,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resumir los principales puntos de este documento."
+            "value" : "Resume los puntos principales de este documento."
           }
         },
         "fr" : {
@@ -48138,7 +48138,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riassumere i punti principali di questo documento."
+            "value" : "Riassumi i punti principali di questo documento."
           }
         },
         "ja" : {
@@ -48150,13 +48150,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 문서의 주요 점을 요약합니다."
+            "value" : "이 문서의 요점을 요약하세요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resumir os principais pontos deste documento."
+            "value" : "Resuma os principais pontos deste documento."
           }
         },
         "zh-Hans" : {
@@ -48178,7 +48178,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fassen Sie die Reflexion zusammen, ohne eine Diagnose zu stellen. Stellen Sie dann eine behutsame Anschlussfrage."
+            "value" : "Fasse die Reflexion zusammen, ohne eine Diagnose zu stellen. Stelle dann eine behutsame Anschlussfrage."
           }
         },
         "en" : {
@@ -48190,7 +48190,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resumir la reflexión sin diagnosticar. Entonces ofrezca una suave pregunta de seguimiento."
+            "value" : "Resume la reflexión sin hacer un diagnóstico. Después, haz una pregunta de seguimiento amable."
           }
         },
         "fr" : {
@@ -49250,7 +49250,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "演示记录了批准情况，但故意没有信息传输，因此没有发送任何信息。"
+            "value" : "演示已记录批准，但有意不提供消息传输功能，因此没有发送任何内容。"
           }
         },
         "zh-Hant" : {
@@ -49744,7 +49744,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "モデルは、メッセージを提案することができます。アプリコードは検証と認可を所有しています。"
+            "value" : "モデルはメッセージを提案できますが、検証と認可はアプリのコードが担います。"
           }
         },
         "ko" : {
@@ -50728,7 +50728,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此示例尚未有可編輯的配方。"
+            "value" : "此範例尚未有可編輯的配方。"
           }
         }
       }
@@ -50768,7 +50768,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この例では、編集可能なPlaygroundのレシピとして実行されます。"
+            "value" : "この例は、編集可能なプレイグラウンドのレシピとして実行されるようになりました。"
           }
         },
         "ko" : {
@@ -50786,13 +50786,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这个示例现在作为可编辑的 Playground 配方运行。"
+            "value" : "此示例现在作为可编辑的试验场配方运行。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此示例目前為可編輯的 Playground 配方。"
+            "value" : "此範例現在以可編輯的試驗場配方執行。"
           }
         }
       }
@@ -50832,7 +50832,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "これは、ランタイム選択ではなく、デザイン推奨です。セッションを作成する前に、可用性と機能を確認してください。"
+            "value" : "これは設計上の推奨であり、ランタイムでの選択ではありません。セッションを作成する前に、可用性と機能を確認してください。"
           }
         },
         "ko" : {
@@ -53170,7 +53170,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwenden Sie eine kurze Einführung, gefolgt von fünf praktischen Tipps."
+            "value" : "Verwende eine kurze Einführung, gefolgt von fünf praktischen Tipps."
           }
         },
         "en" : {
@@ -53182,7 +53182,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilice una breve introducción seguida de cinco consejos prácticos."
+            "value" : "Usa una breve introducción seguida de cinco consejos prácticos."
           }
         },
         "fr" : {
@@ -53194,7 +53194,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilizzare una breve introduzione seguita da cinque consigli pratici."
+            "value" : "Usa una breve introduzione seguita da cinque consigli pratici."
           }
         },
         "ja" : {
@@ -53362,7 +53362,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwenden Sie nur Messungen, die vom ausgewählten Tool zurückgegeben werden. Erfinden Sie niemals Gesundheitsdaten, Diagnosen, Korrelationen oder Vorhersagen."
+            "value" : "Verwende nur Messungen, die vom ausgewählten Tool zurückgegeben werden. Erfinde niemals Gesundheitsdaten, Diagnosen, Korrelationen oder Vorhersagen."
           }
         },
         "en" : {
@@ -53374,25 +53374,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilice sólo las mediciones devueltas por la herramienta seleccionada. Nunca inventes datos de salud, diagnósticos, correlaciones o predicciones."
+            "value" : "Usa solo las mediciones devueltas por la herramienta seleccionada. Nunca inventes datos de salud, diagnósticos, correlaciones ni predicciones."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utiliser uniquement les mesures retournées par l'outil sélectionné. Ne jamais inventer des données sur la santé, des diagnostics, des corrélations ou des prédictions."
+            "value" : "Utilisez uniquement les mesures renvoyées par l’outil sélectionné. N’inventez jamais de données de santé, de diagnostics, de corrélations ni de prédictions."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilizzare solo le misure restituite dallo strumento selezionato. Non inventare mai dati di salute, diagnosi, correlazioni o previsioni."
+            "value" : "Usa solo le misurazioni restituite dallo strumento selezionato. Non inventare mai dati sulla salute, diagnosi, correlazioni o previsioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したツールが返した測定値だけを使用してください。健康データ、診断、相関、予測を作り上げないでください。"
+            "value" : "選択したツールが返した測定値だけを使用してください。ヘルスケアデータ、診断、相関、予測を作り上げないでください。"
           }
         },
         "ko" : {
@@ -53554,7 +53554,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwenden Sie das ausgewählte Tool für aktuelle Informationen, zitieren Sie die Beweise, die es zurückgibt, und erfinden Sie niemals fehlende Ergebnisse."
+            "value" : "Verwende das ausgewählte Tool für aktuelle Informationen, nenne die Belege, die es zurückgibt, und erfinde niemals fehlende Ergebnisse."
           }
         },
         "en" : {
@@ -53566,7 +53566,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilice la herramienta seleccionada para obtener información actual, cite la evidencia que devuelve y nunca invente los resultados que falten."
+            "value" : "Usa la herramienta seleccionada para obtener información actual, cita la evidencia que devuelve y nunca inventes los resultados que falten."
           }
         },
         "fr" : {
@@ -53602,7 +53602,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用选中的工具获取当前信息，引用它返回的证据，并且永远不要创建缺失结果。"
+            "value" : "使用所选工具获取最新信息，引用它返回的证据，绝不要编造缺失的结果。"
           }
         },
         "zh-Hant" : {
@@ -53618,7 +53618,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwenden Sie das ausgewählte Tool für aktuelle Informationen. Bitten Sie um Bestätigung, bevor Sie etwas erstellen oder ändern, und erfinden Sie niemals fehlende Ergebnisse."
+            "value" : "Verwende das ausgewählte Tool für aktuelle Informationen. Bitte um Bestätigung, bevor du etwas erstellst oder änderst, und erfinde niemals fehlende Ergebnisse."
           }
         },
         "en" : {
@@ -53630,7 +53630,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilice la herramienta seleccionada para obtener información actual. Pida confirmación antes de crear o cambiar algo, y nunca invente los resultados que falten."
+            "value" : "Usa la herramienta seleccionada para obtener información actual. Pide confirmación antes de crear o cambiar algo, y nunca inventes los resultados que falten."
           }
         },
         "fr" : {
@@ -53682,7 +53682,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwenden Sie lebendige, aber knappe Prosa mit höchstens 350 Wörtern und enden Sie mit einem offenen Bild."
+            "value" : "Verwende lebendige, aber knappe Prosa mit höchstens 350 Wörtern und ende mit einem offenen Bild."
           }
         },
         "en" : {
@@ -53694,7 +53694,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use prosa vívida pero económica, no más de 350 palabras, y termine con una imagen sin resolver."
+            "value" : "Usa una prosa vívida pero concisa, de no más de 350 palabras, y termina con una imagen sin resolver."
           }
         },
         "fr" : {
@@ -53706,7 +53706,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilizzare prosa vivida ma economica, non più di 350 parole, e terminare su un'immagine non risolta."
+            "value" : "Usa una prosa vivida ma essenziale, di non più di 350 parole, e termina con un’immagine irrisolta."
           }
         },
         "ja" : {
@@ -54352,7 +54352,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ドキュメントは、その目標について何を言いますか?"
+            "value" : "ドキュメントは、その目標について何を言いますか？"
           }
         },
         "ko" : {
@@ -54608,7 +54608,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要件や制約を言及する場所?"
+            "value" : "要件や制約はどこに記載されていますか？"
           }
         },
         "ko" : {
@@ -54770,7 +54770,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schreiben Sie eine Szene über einen Leuchtturmwärter, der einen unmöglichen Wetterbericht erhält."
+            "value" : "Schreibe eine Szene über einen Leuchtturmwärter, der einen unmöglichen Wetterbericht erhält."
           }
         },
         "en" : {
@@ -54782,13 +54782,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escriba una escena sobre un farero que recibe un informe meteorológico imposible."
+            "value" : "Escribe una escena sobre un farero que recibe un informe meteorológico imposible."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Écrire une scène sur un gardien de phare recevant un rapport météorologique impossible."
+            "value" : "Écrivez une scène dans laquelle un gardien de phare reçoit un bulletin météo impossible."
           }
         },
         "it" : {
@@ -54834,7 +54834,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schreiben Sie einen kurzen Leitfaden für die Beobachtung des Nachthimmels von einem Stadtbalkon."
+            "value" : "Schreibe einen kurzen Leitfaden für die Beobachtung des Nachthimmels von einem Stadtbalkon."
           }
         },
         "en" : {
@@ -54846,7 +54846,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escriba una guía de campo corta para observar el cielo nocturno desde un balcón de la ciudad."
+            "value" : "Escribe una guía de campo corta para observar el cielo nocturno desde un balcón de la ciudad."
           }
         },
         "fr" : {
@@ -54858,7 +54858,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scrivere una breve guida sul campo per osservare il cielo notturno da un balcone della città."
+            "value" : "Scrivi una breve guida pratica per osservare il cielo notturno da un balcone in città."
           }
         },
         "ja" : {
@@ -54870,7 +54870,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "도시의 발코니에서 밤하늘을 관찰하기위한 짧은 필드 가이드를 작성합니다."
+            "value" : "도시의 발코니에서 밤하늘을 관찰하기 위한 짧은 안내서를 작성하세요."
           }
         },
         "pt-BR" : {
@@ -54882,7 +54882,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在城市阳台上为观察夜空而写一个简短的野外指南。"
+            "value" : "写一份简短的观星指南，介绍如何在城市阳台上观察夜空。"
           }
         },
         "zh-Hant" : {
@@ -59448,7 +59448,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beantworten Sie Fragen nur mit autorisierten HealthKit-Daten."
+            "value" : "Fragen nur mit autorisierten HealthKit-Daten beantworten."
           }
         },
         "en" : {
@@ -59460,7 +59460,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Responda preguntas utilizando únicamente datos autorizados de HealthKit."
+            "value" : "Responder preguntas utilizando únicamente datos autorizados de HealthKit."
           }
         },
         "fr" : {
@@ -59542,7 +59542,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foundation Lab に読み取りを許可した健康データを使用して質問に回答します。"
+            "value" : "Foundation Lab に読み取りを許可したヘルスケアデータを使用して質問に回答します。"
           }
         },
         "ko" : {
@@ -59630,7 +59630,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用您授權 Foundation Lab 讀取的行事曆資料應答要求。"
+            "value" : "使用您授權 Foundation Lab 讀取的行事曆資料回應要求。"
           }
         }
       }
@@ -60984,7 +60984,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Überprüfen Sie diesen UI-Screenshot auf Barrierefreiheits- und Layoutprobleme. Beschreiben Sie nur sichtbare Beweise."
+            "value" : "Überprüfe diesen UI-Screenshot auf Barrierefreiheits- und Layoutprobleme. Beschreibe nur sichtbare Belege."
           }
         },
         "en" : {
@@ -60996,7 +60996,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Audite esta captura de pantalla de la interfaz de usuario para detectar problemas de accesibilidad y diseño. Describa sólo la evidencia visible."
+            "value" : "Audita esta captura de pantalla de la interfaz para detectar problemas de accesibilidad y diseño. Describe solo la evidencia visible."
           }
         },
         "fr" : {
@@ -62615,7 +62615,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inspecciona esquemas no válidos y errores de generación"
+            "value" : "Inspeccione esquemas no válidos y errores de generación"
           }
         },
         "fr" : {
@@ -63490,7 +63490,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檢查語言支援、產生本地化回應並管理工作階段。"
+            "value" : "檢查語言支援、產生在地化回應並管理工作階段。"
           }
         }
       }
@@ -64909,7 +64909,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erstellen und aktualisieren Sie Erinnerungen aus Anfragen in natürlicher Sprache."
+            "value" : "Erinnerungen aus Anfragen in natürlicher Sprache erstellen und aktualisieren."
           }
         },
         "en" : {
@@ -64921,7 +64921,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cree y actualice recordatorios a partir de solicitudes en lenguaje natural."
+            "value" : "Crear y actualizar recordatorios a partir de solicitudes en lenguaje natural."
           }
         },
         "fr" : {
@@ -64957,7 +64957,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "根据自然语言请求创建和更新提醒。"
+            "value" : "根据自然语言请求创建和更新提醒事项。"
           }
         },
         "zh-Hant" : {
@@ -65085,13 +65085,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在您批准更改后创建或更新提醒。"
+            "value" : "在您批准更改后创建或更新提醒事项。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在您批准更改後建立或更新提醒事項。"
+            "value" : "在您核准變更後建立或更新提醒事項。"
           }
         }
       }
@@ -66173,13 +66173,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法存储您的实验库。您可以继续工作并重试。"
+            "value" : "无法保存实验库。您可以继续工作并重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法儲存您的實驗資料庫。您可以繼續工作並重試。"
+            "value" : "無法儲存實驗資料庫。您可以繼續工作並重試。"
           }
         }
       }
@@ -66301,13 +66301,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法存储您的当前实验。您可以继续工作并重试。"
+            "value" : "无法保存当前实验。您可以继续工作并重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法儲存您目前的實驗。您可以繼續工作並重試。"
+            "value" : "無法儲存目前的實驗。您可以繼續工作並重試。"
           }
         }
       }
@@ -66393,7 +66393,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Describa los datos restringidos para generar"
+            "value" : "Describa los datos con restricciones que se generarán"
           }
         },
         "fr" : {
@@ -66859,7 +66859,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ドキュメント Q&A はソース インデックスを準備できませんでした。%@"
+            "value" : "ドキュメント Q&A はソースインデックスを準備できませんでした。%@"
           }
         },
         "ko" : {
@@ -70605,7 +70605,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generieren Sie einen prägnanten Alternativtext für dieses Bild. Beschreiben Sie nur, was im Bild zu sehen ist."
+            "value" : "Generiere einen prägnanten Alternativtext für dieses Bild. Beschreibe nur, was im Bild zu sehen ist."
           }
         },
         "en" : {
@@ -70617,7 +70617,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Genere un texto alternativo conciso para esta imagen. Describa solo lo que se ve en ella."
+            "value" : "Genera un texto alternativo conciso para esta imagen. Describe solo lo que se ve en ella."
           }
         },
         "fr" : {
@@ -71403,7 +71403,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在、健康データは利用できません。後でもう一度試してください。"
+            "value" : "現在、ヘルスケアデータは利用できません。後でもう一度試してください。"
           }
         },
         "ko" : {
@@ -71723,7 +71723,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foundation Lab リリースを検証するにはどうすればよいですか?"
+            "value" : "Foundation Lab リリースを検証するにはどうすればよいですか？"
           }
         },
         "ko" : {
@@ -72177,7 +72177,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG, HEIF, PNG 또는 이 장치에서 지원하는 다른 이미지 형식을 가져옵니다."
+            "value" : "JPEG, HEIF, PNG 또는 이 기기에서 지원하는 다른 이미지 형식을 가져옵니다."
           }
         },
         "pt-BR" : {
@@ -74155,7 +74155,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択した組み込みツールのレシピを Playground にロードします。"
+            "value" : "選択した組み込みツールのレシピをプレイグラウンドに読み込みます。"
           }
         },
         "ko" : {
@@ -74173,13 +74173,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将选定的内置工具配方加载到 Playground 中。"
+            "value" : "将选定的内置工具配方加载到试验场中。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將選定的內建工具配方載入到 Playground 中。"
+            "value" : "將選定的內建工具配方載入到試驗場中。"
           }
         }
       }
@@ -74673,7 +74673,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 장치에 대해 HealthKit에서 반환한 측정값입니다. 누락된 값은 계속 사용할 수 없습니다."
+            "value" : "이 기기에 대해 HealthKit에서 반환한 측정값입니다. 누락된 값은 계속 사용할 수 없습니다."
           }
         },
         "pt-BR" : {
@@ -78413,7 +78413,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lesen Sie einen Seitentitel, eine Beschreibung und Vorschau-Metadaten von einer URL."
+            "value" : "Seitentitel, Beschreibung und Vorschau-Metadaten von einer URL lesen."
           }
         },
         "en" : {
@@ -78425,7 +78425,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lea el título, la descripción y los metadatos de vista previa de una página desde una URL."
+            "value" : "Leer el título, la descripción y los metadatos de vista previa de una página desde una URL."
           }
         },
         "fr" : {
@@ -79229,13 +79229,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请求对此响应的简单推理预算。"
+            "value" : "请求为此响应提供轻度推理预算。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要求對此回應的簡單推理預算。"
+            "value" : "要求為此回應提供輕度推理預算。"
           }
         }
       }
@@ -79293,13 +79293,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请求为此响应提供适度的推理预算。"
+            "value" : "请求为此响应提供中度推理预算。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要求為此回應提供適度的推理預算。"
+            "value" : "要求為此回應提供中度推理預算。"
           }
         }
       }
@@ -79741,13 +79741,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在您授予权限后返回您当前的位置。"
+            "value" : "在您授予权限后返回当前位置。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在您授予權限後返回您目前的位置。"
+            "value" : "在您授予權限後返回目前位置。"
           }
         }
       }
@@ -81677,7 +81677,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durchsuchen Sie autorisierte Kontaktdaten nach Namen."
+            "value" : "Autorisierte Kontaktdaten nach Namen durchsuchen."
           }
         },
         "en" : {
@@ -82893,7 +82893,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt die für heute verfügbaren Gesundheitsdaten an."
+            "value" : "Zeige die für heute verfügbaren Gesundheitsdaten an."
           }
         },
         "en" : {
@@ -82905,13 +82905,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muestre los datos de Salud disponibles para hoy."
+            "value" : "Muestra los datos de Salud disponibles para hoy."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher les données de santé disponibles pour aujourd'hui."
+            "value" : "Affichez les données de santé disponibles pour aujourd’hui."
           }
         },
         "it" : {
@@ -82923,19 +82923,19 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今日利用可能な健康データを表示します。"
+            "value" : "今日利用できるヘルスケアデータを表示してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘의 건강 데이터를 표시합니다."
+            "value" : "오늘 사용할 수 있는 건강 데이터를 보여 주세요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra os dados de Saúde disponíveis para hoje."
+            "value" : "Mostre os dados de Saúde disponíveis para hoje."
           }
         },
         "zh-Hans" : {
@@ -84493,7 +84493,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fassen Sie die diese Woche aufgezeichneten Gesundheitsdaten zusammen."
+            "value" : "Fasse die diese Woche aufgezeichneten Gesundheitsdaten zusammen."
           }
         },
         "en" : {
@@ -84505,7 +84505,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resuma los datos de Salud registrados esta semana."
+            "value" : "Resume los datos de Salud registrados esta semana."
           }
         },
         "fr" : {
@@ -84523,13 +84523,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今週記録された健康データを要約します。"
+            "value" : "今週記録されたヘルスケアデータを要約してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이번 주에 기록된 건강 데이터를 정리해보세요."
+            "value" : "이번 주에 기록된 건강 데이터를 요약하세요."
           }
         },
         "pt-BR" : {
@@ -85169,7 +85169,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "활성 시스템 모델은 이 장치에서 이미지 입력을 지원하지 않습니다."
+            "value" : "활성 시스템 모델은 이 기기에서 이미지 입력을 지원하지 않습니다."
           }
         },
         "pt-BR" : {
@@ -85197,7 +85197,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das eigentliche Transkript enthält einen Tool-Namen, den der Vertrag ausdrücklich verbietet."
+            "value" : "Das tatsächliche Transkript enthält einen Tool-Namen, den der Vertrag ausdrücklich verbietet."
           }
         },
         "en" : {
@@ -85261,7 +85261,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das eigentliche Transkript enthält den deklarierten Tool-Namen, kanonische Argumente und die Reihenfolge ohne zusätzliche Aufrufe."
+            "value" : "Das tatsächliche Transkript enthält den deklarierten Tool-Namen, kanonische Argumente und die Reihenfolge ohne zusätzliche Aufrufe."
           }
         },
         "en" : {
@@ -85419,7 +85419,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "見積もりを生成できませんでした。%@"
+            "value" : "推定値を生成できませんでした。%@"
           }
         },
         "ko" : {
@@ -87492,7 +87492,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "裝置端模型必須準備好影像輸入，然後才能執行此要求"
+            "value" : "裝置端模型必須準備好接收影像輸入，然後才能執行此要求"
           }
         }
       }
@@ -89732,7 +89732,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此路徑由實驗室宣告；它不作為模型輸出呈現。參數和順序必須相符。"
+            "value" : "此路徑由實驗室宣告；它不作為模型輸出呈現。引數和順序必須相符。"
           }
         }
       }
@@ -91214,7 +91214,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwandeln Sie diesen Screenshot in einen prägnanten Fehlerbericht. Trennen Sie sichtbare Beweise von Schlussfolgerungen."
+            "value" : "Verwandle diesen Screenshot in einen prägnanten Fehlerbericht. Trenne sichtbare Belege von Schlussfolgerungen."
           }
         },
         "en" : {
@@ -91226,7 +91226,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Convierta esta captura de pantalla en un informe de error conciso. Separe la evidencia visible de la inferencia."
+            "value" : "Convierte esta captura de pantalla en un informe de error conciso. Separa la evidencia visible de la inferencia."
           }
         },
         "fr" : {
@@ -91244,7 +91244,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このスクリーンショットを簡潔なバグレポートに変換します。目に見える証拠を推論から分離します。"
+            "value" : "このスクリーンショットを簡潔なバグレポートにまとめてください。目に見える証拠と推測を分けてください。"
           }
         },
         "ko" : {
@@ -91790,7 +91790,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwenden Sie den aktuellen Standort als Grundlage für eine Antwort."
+            "value" : "Den aktuellen Standort als Grundlage für eine Antwort verwenden."
           }
         },
         "en" : {
@@ -91802,7 +91802,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilice la ubicación actual como base para una respuesta."
+            "value" : "Utilizar la ubicación actual como base para una respuesta."
           }
         },
         "fr" : {
@@ -91884,7 +91884,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "値は説明からの推定値です。この例では、健康データを読み取ったり、医療指導を提供したりすることはありません。"
+            "value" : "値は説明からの推定値です。この例では、ヘルスケアデータを読み取ったり、医療指導を提供したりすることはありません。"
           }
         },
         "ko" : {
@@ -92222,13 +92222,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "等待框架响应..."
+            "value" : "等待框架响应…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "等待框架回應..."
+            "value" : "等待框架回應…"
           }
         }
       }
@@ -92524,7 +92524,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "利用可能な健康データについて何を知りたいですか?"
+            "value" : "利用可能なヘルスケアデータについて何を知りたいですか？"
           }
         },
         "ko" : {
@@ -92542,13 +92542,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关于您的可用健康数据，您想了解哪些信息？"
+            "value" : "关于可用的健康数据，您想了解哪些信息？"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "關於您的可用健康資料，您想了解哪些資訊？"
+            "value" : "關於可用的健康資料，您想瞭解哪些資訊？"
           }
         }
       }
@@ -92588,7 +92588,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "インデックスが東京について知らないことは何ですか?"
+            "value" : "インデックスが東京について知らないことは何ですか？"
           }
         },
         "ko" : {
@@ -92780,7 +92780,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今日利用できる歩数データは何ですか?"
+            "value" : "今日利用できる歩数データは何ですか？"
           }
         },
         "ko" : {
