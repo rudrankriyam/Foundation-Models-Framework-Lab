@@ -361,7 +361,9 @@ private extension PlaygroundView {
         var configuration = pendingVoiceConfiguration ?? configurationSnapshot()
         configuration.prompt = prompt
         configuration.modifiedAt = .now
-        experimentStore.updateActiveExperiment(configuration)
+        if experimentStore.activeExperiment.id == configuration.id {
+            experimentStore.updateActiveExperiment { $0.prompt = prompt }
+        }
         pendingVoiceConfiguration = nil
 
         recordRun(
