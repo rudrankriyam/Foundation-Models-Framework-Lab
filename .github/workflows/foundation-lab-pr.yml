@@ -8,7 +8,6 @@ on:
       - 'Foundation Lab/**'
       - 'Foundation Lab UITests/**'
       - 'Foundation Lab Watch/**'
-      - 'Foundation Lab TV/**'
       - 'Foundation Lab.icon/**'
       - 'FoundationLabCore/**'
       - 'FoundationLab.xcodeproj/**'
@@ -68,12 +67,3 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             build-for-testing
-
-      - name: Build Foundation Lab TV
-        run: |
-          xcodebuild \
-            -project FoundationLab.xcodeproj \
-            -scheme 'Foundation Lab TV' \
-            -destination 'generic/platform=tvOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO \
-            build
