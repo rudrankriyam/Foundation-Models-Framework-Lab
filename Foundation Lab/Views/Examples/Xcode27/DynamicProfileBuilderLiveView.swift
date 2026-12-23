@@ -157,7 +157,7 @@ struct DynamicProfileBuilderLiveView: View {
 
                 HStack(spacing: Spacing.small) {
                     Button("Reset", systemImage: "arrow.counterclockwise", action: model.reset)
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
                         .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
                         .disabled(model.isExecuting)
 
@@ -166,7 +166,7 @@ struct DynamicProfileBuilderLiveView: View {
                         systemImage: model.isStopping ? "hourglass" : (model.isRunning ? "stop.fill" : "play.fill"),
                         action: toggleRun
                     )
-                    .buttonStyle(.glassProminent)
+                    .prominentGlassButtonStyle()
                     .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
                     .disabled(model.isStopping || (!model.isRunning && !model.canRun))
                 }

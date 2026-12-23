@@ -28,12 +28,12 @@ struct RunsView: View {
         .navigationTitle("Runs")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.large)
-        #else
+        #elseif os(macOS)
         .navigationSubtitle("Exact configurations, output, and timing")
         #endif
         .searchable(text: $searchText, prompt: "Search runs")
         .toolbar {
-#if os(iOS)
+#if !os(macOS)
             ToolbarItem(placement: .primaryAction) {
                 SettingsToolbarButton(isPresented: $showsSettings)
             }
@@ -44,7 +44,7 @@ struct RunsView: View {
                 }
             }
         }
-#if os(iOS)
+#if !os(macOS)
         .sheet(isPresented: $showsSettings) {
             NavigationStack {
                 SettingsView()

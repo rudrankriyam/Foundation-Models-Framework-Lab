@@ -72,6 +72,7 @@ struct SessionManagementView: View {
     private var codeExample: String {
         """
 import FoundationLabCore
+import FoundationModelsKit
 
 let result = try await RunConversationUseCase().execute(
     RunConversationRequest(

@@ -127,9 +127,9 @@ private extension MessageBubbleView {
 
     func copyMessage() {
         guard !plainText.isEmpty else { return }
-#if os(iOS)
+#if !os(macOS)
         UIPasteboard.general.string = plainText
-#elseif os(macOS)
+#else
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(plainText, forType: .string)
 #endif

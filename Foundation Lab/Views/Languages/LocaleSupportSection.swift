@@ -34,6 +34,17 @@ struct LocaleSupportSection: View {
                 }
                 .font(.callout)
                 .accessibilityElement(children: .combine)
+
+                if let unavailableMessage = SystemLanguageModel.default.unavailableMessage {
+                    Label {
+                        Text(unavailableMessage)
+                    } icon: {
+                        Image(systemName: "exclamationmark.circle.fill")
+                            .foregroundStyle(.orange)
+                    }
+                    .font(.callout)
+                    .accessibilityElement(children: .combine)
+                }
             }
             .padding(Spacing.medium)
             .frame(maxWidth: .infinity, alignment: .leading)

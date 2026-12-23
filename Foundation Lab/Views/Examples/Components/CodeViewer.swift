@@ -37,7 +37,7 @@ struct CodeViewer: View {
             .padding(.horizontal, Spacing.small)
             .padding(.vertical, Spacing.xSmall)
         }
-        .buttonStyle(.glass)
+        .glassButtonStyle()
         .accessibilityLabel(isCopied ? "Copied" : "Copy code")
       }
 
@@ -66,9 +66,9 @@ struct CodeViewer: View {
   }
 
   private func copyToClipboard() {
-    #if os(iOS)
+    #if !os(macOS)
     UIPasteboard.general.string = code
-    #elseif os(macOS)
+    #else
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(code, forType: .string)
     #endif
