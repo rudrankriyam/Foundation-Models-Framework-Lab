@@ -95,7 +95,27 @@ struct SchemaCheck {
             ("phone", "03-1234-5678", "\u{3012}100-0001 03-1234-5678", true),
             ("phone", "555-123-4567", "555-123-4567 8 years", true),
             ("phone", "123-4567", "(555) 123-4567", false),
-            ("phone", "12 years of experience", contactTexts[1].text, false)
+            ("phone", "12 years of experience", contactTexts[1].text, false),
+            ("phone", "no phone", contactTexts[5].text, false),
+            ("phone", "no phone", "Kim has no phone.", false),
+            ("phone", "(212) 555-0187 ext. 42", "Call (212) 555-0187 ext. 42, or write.", true),
+            ("phone", "415-555-0136 x903", "Call 415-555-0136 x903.", true),
+            ("phone", "415-555-0136 extension 903", "Zip 94105 415-555-0136 extension 903", true),
+            ("phone", "(212) 555-0187", "Call (212) 555-0187 ext. 42.", true),
+            ("phone", "415-555-0136 x903", "Call 415-555-0136.", false),
+            ("phone", "415-555-0136 x90", "Call 415-555-0136 x903.", false),
+            ("phone", "555-0136 x903", "Call 415-555-0136 x903.", false),
+            ("phone", "(212) 555-0187", "Zip 94105 (212) 555-0187", true),
+            ("phone", "+44 20 7946 0958", "Zip 94105 +44 20 7946 0958", true),
+            ("phone", "(212) 555-0187 x42", "Zip 94105 (212) 555-0187 x42", true),
+            ("phone", "(20) 7946 0958", "Call +44 (20) 7946 0958.", false),
+            ("phone", "+44 20 7946 0958", "Call +44\u{A0}20\u{202F}7946\u{A0}0958.", true),
+            ("phone", "7946 0958", "Call +44\u{A0}20\u{202F}7946\u{A0}0958.", false),
+            ("phone", "+44 20 7946 0958", "Call +44\u{2009}20\u{2009}7946\u{2009}0958.", true),
+            ("phone", "(212) 555-0187", "Zip 94105-1234 (212) 555-0187", true),
+            ("phone", "(567) 8901", "Call +49 1234 (567) 8901.", false),
+            ("phone", "+49 1234", "Call +49 1234 (567) 8901.", false),
+            ("phone", "(30) 123456", "Call 0049 (30) 123456.", false)
         ]
         for (text, email, phone) in contactTexts {
             samples.append(("email", "someone@example.com", text, false))
