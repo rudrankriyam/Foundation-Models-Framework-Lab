@@ -4258,7 +4258,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Índice"
+            "value" : "Contenido"
           }
         },
         "fr" : {
@@ -6165,7 +6165,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "インポートファイル"
+            "value" : "ファイルをインポート"
           }
         },
         "ko" : {
@@ -6347,7 +6347,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Journalisation"
+            "value" : "Tenue d’un journal"
           }
         },
         "it" : {
@@ -6435,7 +6435,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linguagem"
+            "value" : "Idioma"
           }
         },
         "zh-Hans" : {
@@ -10171,7 +10171,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Idioma apoyado"
+            "value" : "Idioma compatible"
           }
         },
         "fr" : {
@@ -10201,7 +10201,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linguagem Apoiada"
+            "value" : "Idioma compatível"
           }
         },
         "zh-Hans" : {
@@ -12134,7 +12134,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "対応すべきこと"
+            "value" : "何に返答しますか？"
           }
         },
         "ko" : {
@@ -12152,13 +12152,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "我该怎么回答?"
+            "value" : "我该回复什么？"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "我該怎麼回答?"
+            "value" : "我該回覆什麼？"
           }
         }
       }
@@ -12518,13 +12518,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "誰が検索したいですか?"
+            "value" : "誰を検索しますか？"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "누가 검색 하시겠습니까?"
+            "value" : "누구를 검색하시겠습니까?"
           }
         },
         "pt-BR" : {
@@ -13544,7 +13544,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "探検する"
+            "value" : "探索"
           }
         },
         "ko" : {
@@ -14695,7 +14695,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contexte et durée d'exécution"
+            "value" : "Contexte et environnement d’exécution"
           }
         },
         "it" : {
@@ -18159,7 +18159,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Système par défaut"
+            "value" : "Valeur système par défaut"
           }
         },
         "it" : {
@@ -21761,7 +21761,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ #"
+            "value" : "%@ s"
           }
         },
         "ja" : {
@@ -21779,7 +21779,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ S"
+            "value" : "%@ s"
           }
         },
         "zh-Hans" : {
@@ -21849,7 +21849,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ * 妇女 %@"
+            "value" : "%@ · %@"
           }
         },
         "zh-Hant" : {
@@ -22209,7 +22209,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3.10 o più tardi"
+            "value" : "3.10 o versioni successive"
           }
         },
         "ja" : {
@@ -22227,13 +22227,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3,10 ou mais tarde."
+            "value" : "3.10 ou posterior"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3.10 或稍后时间"
+            "value" : "3.10 或更高版本"
           }
         },
         "zh-Hant" : {
@@ -22712,31 +22712,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Límite de acción actual"
+            "value" : "Límite de acción presente"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limite d'action actuelle"
+            "value" : "Limite d’action présente"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limiti d'azione"
+            "value" : "Limite d’azione presente"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アクション境界プレゼント"
+            "value" : "アクション境界あり"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "활동 경계 현재"
+            "value" : "작업 경계 있음"
           }
         },
         "pt-BR" : {
@@ -22748,7 +22748,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示动作边界"
+            "value" : "存在动作边界"
           }
         },
         "zh-Hant" : {
@@ -22828,7 +22828,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tatsächlich API Grenze"
+            "value" : "Tatsächliche API-Grenze"
           }
         },
         "en" : {
@@ -22840,25 +22840,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Actual API frontera"
+            "value" : "Límite real de la API"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre effectif API limite"
+            "value" : "Limite réelle de l’API"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attualità API confine"
+            "value" : "Confine effettivo dell’API"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アクション API ログイン"
+            "value" : "実際の API 境界"
           }
         },
         "ko" : {
@@ -22870,13 +22870,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Real. API limite"
+            "value" : "Limite real da API"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "实际数 API 边界"
+            "value" : "实际 API 边界"
           }
         },
         "zh-Hant" : {
@@ -23050,7 +23050,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アフター"
+            "value" : "変更後"
           }
         },
         "ko" : {
@@ -23102,7 +23102,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Après l'application politique"
+            "value" : "Après la règle de l’app"
           }
         },
         "it" : {
@@ -23120,7 +23120,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱 정책"
+            "value" : "앱 정책 적용 후"
           }
         },
         "pt-BR" : {
@@ -23212,7 +23212,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nachpolitik Mathematik"
+            "value" : "Berechnung nach der Richtlinie"
           }
         },
         "en" : {
@@ -23224,25 +23224,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "matemáticas después de la política"
+            "value" : "Cálculo tras aplicar la política"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mathématiques post-politiques"
+            "value" : "Calcul après la règle"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "matematica post-polizia"
+            "value" : "Calcolo dopo la policy"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "後政の数学"
+            "value" : "ポリシー適用後の計算"
           }
         },
         "ko" : {
@@ -23254,19 +23254,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Matemática pós-política"
+            "value" : "Cálculo após a política"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "政策后数学"
+            "value" : "应用策略后的计算"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "政策後數學"
+            "value" : "套用政策後的計算"
           }
         }
       }
@@ -23276,7 +23276,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agent Turn Card"
+            "value" : "Übersicht der Agentenrunde"
           }
         },
         "en" : {
@@ -23288,19 +23288,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agente Turn Map"
+            "value" : "Mapa del turno del agente"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agent Tourner la carte"
+            "value" : "Carte du tour de l’agent"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agente Girare la mappa"
+            "value" : "Mappa del turno dell’agente"
           }
         },
         "ja" : {
@@ -23318,19 +23318,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agente Vire o Mapa"
+            "value" : "Mapa do turno do agente"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "代理翻转地图"
+            "value" : "智能体轮次图"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "代理翻轉地圖"
+            "value" : "代理程式輪次圖"
           }
         }
       }
@@ -23946,7 +23946,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "その他 LanguageModel"
+            "value" : "任意の LanguageModel"
           }
         },
         "ko" : {
@@ -23992,7 +23992,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Política de aplicación para este giro"
+            "value" : "Política de la app para este turno"
           }
         },
         "fr" : {
@@ -24022,7 +24022,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Política de aplicação para esta curva"
+            "value" : "Política do app para este turno"
           }
         },
         "zh-Hans" : {
@@ -24034,7 +24034,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此轉動的應用政策"
+            "value" : "此輪次的 App 政策"
           }
         }
       }
@@ -24044,7 +24044,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App-Beobachtetes Timing"
+            "value" : "Von der App gemessene Zeiten"
           }
         },
         "en" : {
@@ -24056,49 +24056,49 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajustes observados"
+            "value" : "Tiempos observados por la app"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calendrier d'application observé"
+            "value" : "Durées mesurées par l’app"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Programma di applicazione osservata"
+            "value" : "Tempi osservati dall’app"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App-Observed タイミング"
+            "value" : "アプリが計測した時間"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App-Observed 타이밍"
+            "value" : "앱에서 측정한 시간"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hora da aplicação"
+            "value" : "Tempos observados pelo app"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App-Observated 时间"
+            "value" : "App 测得的时间"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App- Observated 時間"
+            "value" : "App 測得的時間"
           }
         }
       }
@@ -24144,7 +24144,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App-generated 메시지"
+            "value" : "앱이 생성한 프롬프트 컨텍스트"
           }
         },
         "pt-BR" : {
@@ -24156,13 +24156,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App 生成的快捷上下文"
+            "value" : "App 生成的提示词上下文"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App 產生的快速上下文"
+            "value" : "App 產生的提示詞上下文"
           }
         }
       }
@@ -24196,7 +24196,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Politica commerciale"
+            "value" : "Policy gestita dall’app"
           }
         },
         "ja" : {
@@ -24226,7 +24226,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "共有政策"
+            "value" : "App 自有政策"
           }
         }
       }
@@ -24382,13 +24382,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac de silicium Apple"
+            "value" : "Mac avec puce Apple"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple silicio Mac"
+            "value" : "Mac con Apple Silicon"
           }
         },
         "ja" : {
@@ -24406,19 +24406,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac de silicone de maçã"
+            "value" : "Mac com Apple Silicon"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "苹果硅麦克"
+            "value" : "搭载 Apple 芯片的 Mac"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "蘋果硅 Mac"
+            "value" : "配備 Apple 晶片的 Mac"
           }
         }
       }
@@ -24668,13 +24668,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "应用文件倒置"
+            "value" : "应用文档中说明的后备方案"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "套用文件倒置"
+            "value" : "套用文件中說明的備援方案"
           }
         }
       }
@@ -24812,7 +24812,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bitten"
+            "value" : "Fragen"
           }
         },
         "en" : {
@@ -24964,7 +24964,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Collegare un'immagine"
+            "value" : "Allega un’immagine"
           }
         },
         "ja" : {
@@ -25016,7 +25016,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adjunción"
+            "value" : "Archivo adjunto"
           }
         },
         "fr" : {
@@ -25052,7 +25052,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "附录"
+            "value" : "附件"
           }
         },
         "zh-Hant" : {
@@ -25098,7 +25098,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "認証"
+            "value" : "承認"
           }
         },
         "ko" : {
@@ -25354,7 +25354,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新着情報"
+            "value" : "変更前"
           }
         },
         "ko" : {
@@ -25400,7 +25400,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de llamar"
+            "value" : "Antes de la llamada"
           }
         },
         "fr" : {
@@ -25412,13 +25412,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prima di chiamare"
+            "value" : "Prima della chiamata"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コールの前に"
+            "value" : "呼び出し前"
           }
         },
         "ko" : {
@@ -25430,13 +25430,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de ligar"
+            "value" : "Antes da chamada"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打电话前"
+            "value" : "调用前"
           }
         },
         "zh-Hant" : {
@@ -25516,7 +25516,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Untergrenze bei Annäherung an die Obergrenze"
+            "value" : "Unter dem Limit, nahe der Obergrenze"
           }
         },
         "en" : {
@@ -25528,7 +25528,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Límite inferior, aproximándose al tapón"
+            "value" : "Por debajo del límite, cerca del máximo"
           }
         },
         "fr" : {
@@ -25540,13 +25540,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sotto il limite, si avvicina il tappo"
+            "value" : "Sotto il limite, vicino al massimo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "限界の下、帽子に近づく"
+            "value" : "制限未満、上限に接近"
           }
         },
         "ko" : {
@@ -25564,13 +25564,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下限,接近上限"
+            "value" : "低于限额，接近上限"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下限,接近上限"
+            "value" : "低於限制，接近上限"
           }
         }
       }
@@ -25720,19 +25720,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inspección fronteriza"
+            "value" : "Inspección de límites"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inspection des frontières"
+            "value" : "Vérification des limites"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ispezione boundana"
+            "value" : "Ispezione dei confini"
           }
         },
         "ja" : {
@@ -25744,7 +25744,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Boundary 검사"
+            "value" : "경계 검사"
           }
         },
         "pt-BR" : {
@@ -25762,7 +25762,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "边界视察"
+            "value" : "邊界檢查"
           }
         }
       }
@@ -25802,13 +25802,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "橋層"
+            "value" : "ブリッジ層"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "교량 층"
+            "value" : "브리지 계층"
           }
         },
         "pt-BR" : {
@@ -25820,13 +25820,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "桥层"
+            "value" : "桥接层"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "橋層"
+            "value" : "橋接層"
           }
         }
       }
@@ -25836,7 +25836,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auswirkungen auf den Haushalt"
+            "value" : "Auswirkungen auf das Budget"
           }
         },
         "en" : {
@@ -25860,7 +25860,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impatto di bilancio"
+            "value" : "Impatto sul budget"
           }
         },
         "ja" : {
@@ -25900,7 +25900,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haushaltsergebnis"
+            "value" : "Budgetergebnis"
           }
         },
         "en" : {
@@ -25924,7 +25924,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Risultato di bilancio"
+            "value" : "Risultato del budget"
           }
         },
         "ja" : {
@@ -26028,7 +26028,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zwischenspeichereingang"
+            "value" : "Eingabe aus dem Cache"
           }
         },
         "en" : {
@@ -26040,7 +26040,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entrada encendida"
+            "value" : "Entrada en caché"
           }
         },
         "fr" : {
@@ -26052,7 +26052,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingresso incavo"
+            "value" : "Input dalla cache"
           }
         },
         "ja" : {
@@ -26110,7 +26110,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appels et produits"
+            "value" : "Appels et sorties"
           }
         },
         "it" : {
@@ -26140,13 +26140,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要求和产出"
+            "value" : "调用和输出"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "呼叫和产出"
+            "value" : "呼叫和輸出"
           }
         }
       }
@@ -26250,7 +26250,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "稼働時間の利用状況を確認する"
+            "value" : "ランタイムの利用可否を確認"
           }
         },
         "ko" : {
@@ -26268,13 +26268,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "检查运行时间可用性"
+            "value" : "检查运行时可用性"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檢查執行時間可用性"
+            "value" : "檢查執行階段可用性"
           }
         }
       }
@@ -26284,7 +26284,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wählen Sie Video"
+            "value" : "Video auswählen"
           }
         },
         "en" : {
@@ -26872,25 +26872,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Común, filo, adversario"
+            "value" : "Comunes, límite, adversarios"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fréquent, bord, adversaire"
+            "value" : "Courants, limites, adverses"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comune, bordo, avversario"
+            "value" : "Comuni, limite, avversari"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "共通、端、adversarial"
+            "value" : "一般、エッジ、敵対的"
           }
         },
         "ko" : {
@@ -26902,19 +26902,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comum, borda, adversário"
+            "value" : "Comuns, extremos, adversariais"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "共同的、边缘的、对抗性的"
+            "value" : "常见、边缘、对抗性"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "共同的,邊緣的,對手的"
+            "value" : "常見、邊緣、對抗性"
           }
         }
       }
@@ -27308,7 +27308,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betontyp"
+            "value" : "Konkreter Typ"
           }
         },
         "en" : {
@@ -27320,25 +27320,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipo de hormigón"
+            "value" : "Tipo concreto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Type de béton"
+            "value" : "Type concret"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipo di calcestruzzo"
+            "value" : "Tipo concreto"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コンクリートのタイプ"
+            "value" : "具体的な型"
           }
         },
         "ko" : {
@@ -27356,13 +27356,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "混凝土类型"
+            "value" : "具体类型"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "混凝土類型"
+            "value" : "具體型別"
           }
         }
       }
@@ -27554,7 +27554,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "背景大小"
+            "value" : "上下文大小"
           }
         }
       }
@@ -27756,7 +27756,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laufender Haushalt"
+            "value" : "Aktuelles Budget"
           }
         },
         "en" : {
@@ -27780,7 +27780,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bilancio attuale"
+            "value" : "Budget attuale"
           }
         },
         "ja" : {
@@ -27820,7 +27820,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktuelle Vorrichtung"
+            "value" : "Aktuelles Gerät"
           }
         },
         "en" : {
@@ -27850,7 +27850,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在の装置"
+            "value" : "現在のデバイス"
           }
         },
         "ko" : {
@@ -29112,7 +29112,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proyecto de aplicación discutido"
+            "value" : "Borrador de implementación descartado"
           }
         },
         "fr" : {
@@ -29136,7 +29136,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Discarded 구현 초안"
+            "value" : "폐기된 구현 초안"
           }
         },
         "pt-BR" : {
@@ -29258,7 +29258,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ドロップツール"
+            "value" : "ツールを除外"
           }
         },
         "ko" : {
@@ -29282,7 +29282,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "放下工具"
+            "value" : "移除工具"
           }
         }
       }
@@ -29676,7 +29676,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ende bis Ende"
+            "value" : "Gesamtdauer"
           }
         },
         "en" : {
@@ -29688,25 +29688,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fin al final"
+            "value" : "De extremo a extremo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fin à fin"
+            "value" : "De bout en bout"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fine"
+            "value" : "Dall’inizio alla fine"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "終了まで"
+            "value" : "全体"
           }
         },
         "ko" : {
@@ -29718,19 +29718,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fim a fim"
+            "value" : "De ponta a ponta"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "结束到结束"
+            "value" : "端到端"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "結束到結束"
+            "value" : "端對端"
           }
         }
       }
@@ -29932,7 +29932,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fehlerformatierungs-Array: %@"
+            "value" : "Fehler beim Formatieren des Arrays: %@"
           }
         },
         "en" : {
@@ -29944,31 +29944,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "array de formato de error: %@"
+            "value" : "Error al formatear el array: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tableau de formatage d'erreur & #160;: %@"
+            "value" : "Erreur de formatage du tableau : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "array di formattazione degli errori: %@"
+            "value" : "Errore nella formattazione dell’array: %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "エラーフォーマット配列: %@"
+            "value" : "配列のフォーマットエラー: %@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오류 형식 배열 : %@"
+            "value" : "배열 형식 지정 오류: %@"
           }
         },
         "pt-BR" : {
@@ -29996,7 +29996,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inhalt der Fehlerformatierung: %@"
+            "value" : "Fehler beim Formatieren des Inhalts: %@"
           }
         },
         "en" : {
@@ -30008,7 +30008,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contenido de formato de error: %@"
+            "value" : "Error al formatear el contenido: %@"
           }
         },
         "fr" : {
@@ -30020,7 +30020,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contenuto di formattazione di errore: %@"
+            "value" : "Errore nella formattazione del contenuto: %@"
           }
         },
         "ja" : {
@@ -30032,7 +30032,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오류 포맷 내용: %@"
+            "value" : "콘텐츠 형식 지정 오류: %@"
           }
         },
         "pt-BR" : {
@@ -30072,7 +30072,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calidad de la función de valor"
+            "value" : "Evaluar la calidad de la función"
           }
         },
         "fr" : {
@@ -30188,7 +30188,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewertungsziel"
+            "value" : "Test-Target für Evaluierungen"
           }
         },
         "en" : {
@@ -30200,19 +30200,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Objetivo de la evaluación"
+            "value" : "Target de pruebas de evaluación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Objectif du test d'évaluation"
+            "value" : "Cible de test d’évaluation"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obiettivo del test di valutazione"
+            "value" : "Target di test per le valutazioni"
           }
         },
         "ja" : {
@@ -30224,7 +30224,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "평가 시험 표적"
+            "value" : "평가용 테스트 타깃"
           }
         },
         "pt-BR" : {
@@ -30242,7 +30242,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "考核目標"
+            "value" : "評估測試目標"
           }
         }
       }
@@ -30584,7 +30584,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El partido de salida"
+            "value" : "Coincidencia exacta"
           }
         },
         "fr" : {
@@ -30614,7 +30614,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Combinação exata."
+            "value" : "Correspondência exata"
           }
         },
         "zh-Hans" : {
@@ -30700,7 +30700,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hingerichtet"
+            "value" : "Ausgeführt"
           }
         },
         "en" : {
@@ -30712,7 +30712,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ejecución"
+            "value" : "Ejecutado"
           }
         },
         "fr" : {
@@ -30724,13 +30724,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esecuzione"
+            "value" : "Eseguito"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "実行する"
+            "value" : "実行済み"
           }
         },
         "ko" : {
@@ -30968,7 +30968,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escala de gastos y rúbricas"
+            "value" : "Escala y rúbrica explícitas"
           }
         },
         "fr" : {
@@ -31004,13 +31004,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "明确规模和标题"
+            "value" : "明确的量表和评分标准"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "明度大小"
+            "value" : "明確的量表與評分標準"
           }
         }
       }
@@ -31364,13 +31364,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prima errato"
+            "value" : "Primo errato"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最初は間違っています"
+            "value" : "最初の不正解"
           }
         },
         "ko" : {
@@ -31428,7 +31428,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiornamento del primo flusso"
+            "value" : "Primo aggiornamento del flusso"
           }
         },
         "ja" : {
@@ -31452,13 +31452,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第一流更新"
+            "value" : "首次流式更新"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第一流更新"
+            "value" : "首次串流更新"
           }
         }
       }
@@ -31468,7 +31468,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passt mit %lld tokenfrei"
+            "value" : "Passt, %lld Token frei"
           }
         },
         "en" : {
@@ -31480,7 +31480,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajustes con %lld tokens free"
+            "value" : "Cabe, quedan %lld tokens libres"
           }
         },
         "fr" : {
@@ -31492,37 +31492,37 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adatto con %lld gettoni gratis"
+            "value" : "Ci sta, con %lld token liberi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "適合と %lld トークン無料"
+            "value" : "収まります（残り %lld トークン）"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "옵션과 %lld 토큰 무료"
+            "value" : "들어감, %lld 토큰 남음"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encaixa com %lld Tokens grátis."
+            "value" : "Cabe, com %lld tokens livres"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "与 %lld 免签"
+            "value" : "可容纳，剩余 %lld 个令牌"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "符合 %lld 免費的符號"
+            "value" : "可容納，剩餘 %lld 個權杖"
           }
         }
       }
@@ -32812,7 +32812,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bodenwahrheit"
+            "value" : "Referenzwert"
           }
         },
         "en" : {
@@ -32824,25 +32824,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verdad de origen"
+            "value" : "Valor de referencia"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La vérité fondamentale"
+            "value" : "Valeur de référence"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La verità della terra"
+            "value" : "Valore di riferimento"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "地上の真実"
+            "value" : "正解データ"
           }
         },
         "ko" : {
@@ -32854,19 +32854,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verdade de fundo."
+            "value" : "Valor de referência"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "事实"
+            "value" : "标准答案"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "基本真相"
+            "value" : "標準答案"
           }
         }
       }
@@ -33238,7 +33238,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Socorro!"
+            "value" : "Ajuda"
           }
         },
         "zh-Hans" : {
@@ -33260,7 +33260,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geschichte"
+            "value" : "Verlauf"
           }
         },
         "en" : {
@@ -33272,7 +33272,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historia"
+            "value" : "Historial"
           }
         },
         "fr" : {
@@ -33284,7 +33284,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Storia"
+            "value" : "Cronologia"
           }
         },
         "ja" : {
@@ -33302,7 +33302,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "História"
+            "value" : "Histórico"
           }
         },
         "zh-Hans" : {
@@ -33324,7 +33324,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geschichte und Diagnostik"
+            "value" : "Verlauf und Diagnose"
           }
         },
         "en" : {
@@ -33336,7 +33336,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historia y diagnóstico"
+            "value" : "Historial y diagnóstico"
           }
         },
         "fr" : {
@@ -33348,13 +33348,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Storia e diagnostica"
+            "value" : "Cronologia e diagnostica"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "歴史と診断"
+            "value" : "履歴と診断"
           }
         },
         "ko" : {
@@ -33366,7 +33366,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "História e diagnósticos"
+            "value" : "Histórico e diagnóstico"
           }
         },
         "zh-Hans" : {
@@ -33506,7 +33506,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "人類收視率"
+            "value" : "人工評分"
           }
         }
       }
@@ -33900,7 +33900,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ableitung 2 GiB Grenze"
+            "value" : "Abgeleitete Grenze von 2 GiB"
           }
         },
         "en" : {
@@ -33912,25 +33912,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inferido 2 GiB frontera"
+            "value" : "Límite inferido de 2 GiB"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inféré 2 GiB limite"
+            "value" : "Limite déduite de 2 GiB"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inferiore 2 GiB confine"
+            "value" : "Limite dedotto di 2 GiB"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "推論2 GiB ログイン"
+            "value" : "推定される 2 GiB の上限"
           }
         },
         "ko" : {
@@ -33942,7 +33942,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inferido 2 GiB limite"
+            "value" : "Limite inferido de 2 GiB"
           }
         },
         "zh-Hans" : {
@@ -33954,7 +33954,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "引力2 GiB 邊界"
+            "value" : "推斷的 2 GiB 邊界"
           }
         }
       }
@@ -33964,7 +33964,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eingang"
+            "value" : "Eingabe"
           }
         },
         "en" : {
@@ -33988,7 +33988,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entrata"
+            "value" : "Input"
           }
         },
         "ja" : {
@@ -34220,7 +34220,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instrumente"
+            "value" : "Instruments"
           }
         },
         "en" : {
@@ -34232,7 +34232,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instrumentos"
+            "value" : "Instruments"
           }
         },
         "fr" : {
@@ -34244,7 +34244,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Strumenti"
+            "value" : "Instruments"
           }
         },
         "ja" : {
@@ -34262,13 +34262,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instrumentos"
+            "value" : "Instruments"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文书"
+            "value" : "Instruments"
           }
         },
         "zh-Hant" : {
@@ -34518,19 +34518,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fique com tudo."
+            "value" : "Manter tudo"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "留着一切"
+            "value" : "全部保留"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "收下一切"
+            "value" : "全部保留"
           }
         }
       }
@@ -34540,7 +34540,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halten Sie die letzten Turns"
+            "value" : "Letzte Runden behalten"
           }
         },
         "en" : {
@@ -34552,25 +34552,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantén giros recientes"
+            "value" : "Conservar los turnos recientes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garder les virages récents"
+            "value" : "Conserver les derniers tours"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tenere le curve recenti"
+            "value" : "Mantieni i turni recenti"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最近の回転を保って下さい"
+            "value" : "最近のターンを保持"
           }
         },
         "ko" : {
@@ -34582,19 +34582,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantenha as curvas recentes."
+            "value" : "Manter os turnos recentes"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保持最近的转弯"
+            "value" : "保留最近的轮次"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保持最近的轉折"
+            "value" : "保留最近的輪次"
           }
         }
       }
@@ -34796,7 +34796,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Im Gedächtnis behalten für diese Sitzung."
+            "value" : "Wird für diese Sitzung im Arbeitsspeicher behalten."
           }
         },
         "en" : {
@@ -34814,7 +34814,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En mémoire de cette session."
+            "value" : "Conservé en mémoire pour cette session."
           }
         },
         "it" : {
@@ -34826,13 +34826,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このセッションのメモリにスキップします。"
+            "value" : "このセッションの間、メモリに保持されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 세션에 대한 메모리에서 Kept."
+            "value" : "이 세션 동안 메모리에 보관됩니다."
           }
         },
         "pt-BR" : {
@@ -34844,13 +34844,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "记住这段话"
+            "value" : "在此会话期间保存在内存中。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記住這段會議"
+            "value" : "在此工作階段期間保留在記憶體中。"
           }
         }
       }
@@ -35082,13 +35082,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LanguageModel コンプライアンス"
+            "value" : "LanguageModel への準拠"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LanguageModel 관련 상품"
+            "value" : "LanguageModel 준수"
           }
         },
         "pt-BR" : {
@@ -35326,7 +35326,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plus grande correction"
+            "value" : "Plus grande taille correcte"
           }
         },
         "it" : {
@@ -35344,7 +35344,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가장 큰 수정"
+            "value" : "가장 큰 정답 크기"
           }
         },
         "pt-BR" : {
@@ -35356,7 +35356,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最大对数"
+            "value" : "最大的正确尺寸"
           }
         },
         "zh-Hant" : {
@@ -35500,7 +35500,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limit erreicht. Resets %@"
+            "value" : "Limit erreicht. Zurücksetzung: %@"
           }
         },
         "en" : {
@@ -35512,7 +35512,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Límite alcanzado. Resets %@"
+            "value" : "Límite alcanzado. Se restablece: %@"
           }
         },
         "fr" : {
@@ -35628,7 +35628,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listen Sie die wichtigsten Takeaways in Kugeln auf."
+            "value" : "Listen Sie die wichtigsten Punkte stichpunktartig auf."
           }
         },
         "en" : {
@@ -35640,49 +35640,49 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Liste las tomas de llaves en balas."
+            "value" : "Enumere los puntos clave en una lista."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Énumérez les clés en balles."
+            "value" : "Énumérez les points clés sous forme de liste à puces."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elenca i takeaway chiave nei proiettili."
+            "value" : "Elenca i punti chiave in un elenco puntato."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "弾丸のキーのテイクアウトをリストします。"
+            "value" : "重要なポイントを箇条書きにしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "총알에 키 테이크아웃을 나열합니다."
+            "value" : "핵심 내용을 글머리 기호로 나열해 주세요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Liste as chaves em balas."
+            "value" : "Liste os pontos principais em tópicos."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "列出子弹中的关键外卖"
+            "value" : "用项目符号列出要点。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "列出子彈中的鑰匙外賣"
+            "value" : "用項目符號列出重點。"
           }
         }
       }
@@ -35722,13 +35722,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ライブ"
+            "value" : "場所"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라이브 채팅"
+            "value" : "위치"
           }
         },
         "pt-BR" : {
@@ -35740,13 +35740,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "住在这里"
+            "value" : "位于"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "住在里面"
+            "value" : "位於"
           }
         }
       }
@@ -36140,7 +36140,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bedeutung der Ähnlichkeit"
+            "value" : "Ähnlichkeit der Bedeutung"
           }
         },
         "en" : {
@@ -36152,25 +36152,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Significado de similitud"
+            "value" : "Similitud de significado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Signification de la similitude"
+            "value" : "Similarité de sens"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Denominazione"
+            "value" : "Somiglianza di significato"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "類似性の意味"
+            "value" : "意味の類似度"
           }
         },
         "ko" : {
@@ -36182,7 +36182,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Significando semelhança."
+            "value" : "Semelhança de significado"
           }
         },
         "zh-Hans" : {
@@ -36194,7 +36194,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "意思是相似性"
+            "value" : "語意相似度"
           }
         }
       }
@@ -36204,7 +36204,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maßnahme"
+            "value" : "Messen"
           }
         },
         "en" : {
@@ -36216,13 +36216,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medida"
+            "value" : "Medir"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mesure"
+            "value" : "Mesurer"
           }
         },
         "it" : {
@@ -36234,7 +36234,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測定値"
+            "value" : "測定"
           }
         },
         "ko" : {
@@ -36246,13 +36246,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medida"
+            "value" : "Medir"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "措施"
+            "value" : "测量"
           }
         },
         "zh-Hant" : {
@@ -36268,7 +36268,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maßnahme Haushalt"
+            "value" : "Budget messen"
           }
         },
         "en" : {
@@ -36280,19 +36280,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Presupuesto de medición"
+            "value" : "Medir presupuesto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mesure Budget"
+            "value" : "Mesurer le budget"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bilancio di misura"
+            "value" : "Misura budget"
           }
         },
         "ja" : {
@@ -36304,19 +36304,19 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "측정 예산"
+            "value" : "예산 측정"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medida de Orçamento"
+            "value" : "Medir orçamento"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "预算"
+            "value" : "测量预算"
           }
         },
         "zh-Hant" : {
@@ -36728,7 +36728,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capacidades modelo"
+            "value" : "Capacidades del modelo"
           }
         },
         "fr" : {
@@ -36780,7 +36780,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Musterrichter"
+            "value" : "Modell als Bewerter"
           }
         },
         "en" : {
@@ -36792,13 +36792,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Juez modelo"
+            "value" : "Modelo evaluador"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Juge modèle"
+            "value" : "Modèle évaluateur"
           }
         },
         "it" : {
@@ -36822,19 +36822,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Juiz modelo."
+            "value" : "Modelo avaliador"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模拟法官"
+            "value" : "模型评审"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "模范法官"
+            "value" : "模型評審"
           }
         }
       }
@@ -37182,13 +37182,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Numéro"
+            "value" : "Non"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No."
+            "value" : "No"
           }
         },
         "ja" : {
@@ -37648,7 +37648,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "제안 된 행동"
+            "value" : "제안된 작업 없음"
           }
         },
         "pt-BR" : {
@@ -38300,7 +38300,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此型号未报告."
+            "value" : "此模型未报告。"
           }
         },
         "zh-Hant" : {
@@ -39800,7 +39800,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verificación de objetivos"
+            "value" : "Comprobaciones objetivas"
           }
         },
         "fr" : {
@@ -39812,13 +39812,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controlli obiettivi"
+            "value" : "Controlli oggettivi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目的チェック"
+            "value" : "客観的なチェック"
           }
         },
         "ko" : {
@@ -39836,13 +39836,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目标检查"
+            "value" : "客观检查"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "目的檢查"
+            "value" : "客觀檢查"
           }
         }
       }
@@ -40044,7 +40044,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein Schuss"
+            "value" : "Einzelne Antwort"
           }
         },
         "en" : {
@@ -40056,19 +40056,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un disparo."
+            "value" : "Una sola respuesta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un coup"
+            "value" : "En une fois"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un colpo"
+            "value" : "Risposta singola"
           }
         },
         "ja" : {
@@ -40080,25 +40080,25 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "한 샷"
+            "value" : "단일 응답"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um tiro."
+            "value" : "Resposta única"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一枪"
+            "value" : "单次响应"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一拍"
+            "value" : "單次回應"
           }
         }
       }
@@ -40172,7 +40172,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bestellung"
+            "value" : "Reihenfolge"
           }
         },
         "en" : {
@@ -40196,13 +40196,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ordinanza"
+            "value" : "Ordine"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "注文する"
+            "value" : "順序"
           }
         },
         "ko" : {
@@ -40300,7 +40300,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Produkt"
+            "value" : "Ausgabe"
           }
         },
         "en" : {
@@ -40312,19 +40312,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Producto"
+            "value" : "Salida"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Produit"
+            "value" : "Sortie"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Produzione"
+            "value" : "Output"
           }
         },
         "ja" : {
@@ -40348,7 +40348,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "产出"
+            "value" : "输出"
           }
         },
         "zh-Hant" : {
@@ -40364,7 +40364,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Over by %lld Token"
+            "value" : "%lld Token zu viel"
           }
         },
         "en" : {
@@ -40376,19 +40376,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambio %lld tokens"
+            "value" : "Excede por %lld tokens"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "D'après %lld jetons"
+            "value" : "Dépassement de %lld jetons"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passo. %lld gettoni"
+            "value" : "%lld token in eccesso"
           }
         },
         "ja" : {
@@ -40406,7 +40406,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por aqui. %lld fichas"
+            "value" : "Excede em %lld tokens"
           }
         },
         "zh-Hans" : {
@@ -40620,7 +40620,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paste abgerufener Text"
+            "value" : "Abgerufenen Text einfügen"
           }
         },
         "en" : {
@@ -40632,7 +40632,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paste recuperado texto"
+            "value" : "Pegar el texto recuperado"
           }
         },
         "fr" : {
@@ -40656,7 +40656,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paste retrieved 텍스트"
+            "value" : "검색된 텍스트 붙여넣기"
           }
         },
         "pt-BR" : {
@@ -40876,7 +40876,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Politik"
+            "value" : "Richtlinie"
           }
         },
         "en" : {
@@ -40906,7 +40906,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プライバシーポリシー"
+            "value" : "ポリシー"
           }
         },
         "ko" : {
@@ -41180,13 +41180,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "预温"
+            "value" : "预热"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "早溫"
+            "value" : "預熱"
           }
         }
       }
@@ -41226,7 +41226,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第一次条件"
+            "value" : "主な要件"
           }
         },
         "ko" : {
@@ -41360,7 +41360,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "프로필, 생성, 성적"
+            "value" : "프로필, 생성, 대화 기록"
           }
         },
         "pt-BR" : {
@@ -41372,13 +41372,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "简介、生成、记录"
+            "value" : "配置文件、生成、对话记录"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "設定檔、 代碼、 抄本"
+            "value" : "設定檔、生成、對話記錄"
           }
         }
       }
@@ -41628,13 +41628,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "议定书"
+            "value" : "协议"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "议定书"
+            "value" : "協定"
           }
         }
       }
@@ -41656,7 +41656,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proveedor Puente"
+            "value" : "Puente del proveedor"
           }
         },
         "fr" : {
@@ -41668,7 +41668,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fornitore ponte"
+            "value" : "Ponte del provider"
           }
         },
         "ja" : {
@@ -41692,7 +41692,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提供桥梁"
+            "value" : "提供商桥接"
           }
         },
         "zh-Hant" : {
@@ -42399,13 +42399,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "理由级别"
+            "value" : "推理级别"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "理由水平"
+            "value" : "推理層級"
           }
         }
       }
@@ -42445,7 +42445,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "出力を上げる"
+            "value" : "推論出力"
           }
         },
         "ko" : {
@@ -42469,7 +42469,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "原因"
+            "value" : "推理輸出"
           }
         }
       }
@@ -42619,19 +42619,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recipiente"
+            "value" : "Destinatario"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bénéficiaire"
+            "value" : "Destinataire"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recipiente"
+            "value" : "Destinatario"
           }
         },
         "ja" : {
@@ -42719,13 +42719,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已录制运行时间跟踪"
+            "value" : "记录的运行时跟踪"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已錄制的运行時間追蹤"
+            "value" : "記錄的執行階段追蹤"
           }
         }
       }
@@ -42735,7 +42735,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "klar"
+            "value" : "Schwärzen"
           }
         },
         "en" : {
@@ -42747,25 +42747,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Despejado"
+            "value" : "Ocultar datos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effacer"
+            "value" : "Masquer"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Redazione"
+            "value" : "Oscura"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "レッドアクト"
+            "value" : "マスキング"
           }
         },
         "ko" : {
@@ -42777,19 +42777,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limpo."
+            "value" : "Ocultar"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "编辑"
+            "value" : "隐去敏感信息"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "編輯"
+            "value" : "遮蔽敏感資訊"
           }
         }
       }
@@ -42899,7 +42899,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "참고, 라이브 런"
+            "value" : "참고용이며 실제 실행이 아님"
           }
         },
         "pt-BR" : {
@@ -42911,13 +42911,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "参考,不是直播"
+            "value" : "仅供参考，并非实际运行"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "參考,不是直播"
+            "value" : "僅供參考，並非實際執行"
           }
         }
       }
@@ -43213,7 +43213,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "再生産"
+            "value" : "再現する"
           }
         },
         "ko" : {
@@ -43231,13 +43231,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重来"
+            "value" : "重现"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重複一遍"
+            "value" : "重現"
           }
         }
       }
@@ -43247,7 +43247,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antrag auf Zuordnung"
+            "value" : "Zuordnung der Anfrage"
           }
         },
         "en" : {
@@ -43259,19 +43259,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solicitud de mapping"
+            "value" : "Asignación de la solicitud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demande de cartographie"
+            "value" : "Correspondance de la requête"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Richiesta Mapping"
+            "value" : "Mappatura della richiesta"
           }
         },
         "ja" : {
@@ -43289,7 +43289,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solicitar mapeamento"
+            "value" : "Mapeamento da solicitação"
           }
         },
         "zh-Hans" : {
@@ -43643,7 +43643,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Requiere OS 27 horas de ejecución"
+            "value" : "Requiere el entorno de ejecución de OS 27"
           }
         },
         "fr" : {
@@ -43667,7 +43667,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "필요 OS 27 실행 시간"
+            "value" : "OS 27 런타임 필요"
           }
         },
         "pt-BR" : {
@@ -43679,13 +43679,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要操作系统 27 运行时间"
+            "value" : "需要 OS 27 运行时"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要 OS 27 執行時間"
+            "value" : "需要 OS 27 執行階段"
           }
         }
       }
@@ -43789,13 +43789,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "応答予約"
+            "value" : "応答用の予備"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "응답 예약"
+            "value" : "응답용 예비"
           }
         },
         "pt-BR" : {
@@ -43807,13 +43807,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "应急储备金"
+            "value" : "回复预留"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "備抵"
+            "value" : "回覆預留"
           }
         }
       }
@@ -43899,7 +43899,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restaurar los defectos de este ejemplo"
+            "value" : "Restaurar los valores predeterminados de este ejemplo"
           }
         },
         "fr" : {
@@ -43981,7 +43981,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "結果発表"
+            "value" : "結果"
           }
         },
         "ko" : {
@@ -44319,13 +44319,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "运行、权限、确认"
+            "value" : "路由、权限、确认"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "執行、許可、確認"
+            "value" : "路由、權限、確認"
           }
         }
       }
@@ -44347,19 +44347,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regla basada"
+            "value" : "Basado en reglas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Règle"
+            "value" : "Fondé sur des règles"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regola"
+            "value" : "Basato su regole"
           }
         },
         "ja" : {
@@ -44389,7 +44389,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "依法治制"
+            "value" : "基於規則"
           }
         }
       }
@@ -44591,7 +44591,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inspects App Policy ausführen"
+            "value" : "„Ausführen“ prüft die App-Richtlinie"
           }
         },
         "en" : {
@@ -44603,49 +44603,49 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ejecutar la política de aplicación de inspecciones"
+            "value" : "«Ejecutar» inspecciona la política de la app"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exécuter inspects app policy"
+            "value" : "« Exécuter » vérifie la règle de l’app"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eseguire ispezioni politica app"
+            "value" : "“Esegui” controlla la policy dell’app"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "検査アプリポリシーを実行"
+            "value" : "「実行」はアプリのポリシーを検査します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱 정책 검사"
+            "value" : "실행하면 앱 정책을 검사합니다"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Execute a política dos aplicativos."
+            "value" : "“Executar” inspeciona a política do app"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "运行检查应用政策"
+            "value" : "“运行”会检查 App 策略"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "執行檢查應用程式政策"
+            "value" : "「執行」會檢查 App 政策"
           }
         }
       }
@@ -44941,7 +44941,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "実行時間 見えない"
+            "value" : "ランタイム未検査"
           }
         },
         "ko" : {
@@ -44959,13 +44959,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未检查运行时间"
+            "value" : "未检查运行时"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未檢查的執行時間"
+            "value" : "未檢查執行階段"
           }
         }
       }
@@ -45023,7 +45023,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "运行时间状态"
+            "value" : "运行时状态"
           }
         },
         "zh-Hant" : {
@@ -45087,13 +45087,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "运行时间跟踪"
+            "value" : "运行时跟踪"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "執行時間追蹤"
+            "value" : "執行階段追蹤"
           }
         }
       }
@@ -45185,19 +45185,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exemple de vidéo manquante"
+            "value" : "Vidéo d’exemple manquante"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esempio di video mancante"
+            "value" : "Video di esempio mancante"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サンプル ビデオ ミス"
+            "value" : "サンプルビデオがありません"
           }
         },
         "ko" : {
@@ -45231,7 +45231,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Musterprotokoll nach der Politik"
+            "value" : "Beispieltranskript nach der Richtlinie"
           }
         },
         "en" : {
@@ -45267,7 +45267,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "정책 후 샘플 성적표"
+            "value" : "정책 적용 후 샘플 대화 기록"
           }
         },
         "pt-BR" : {
@@ -45407,13 +45407,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "图表"
+            "value" : "模式"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "圖示"
+            "value" : "結構"
           }
         }
       }
@@ -45615,7 +45615,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samen %llu"
+            "value" : "Seed %llu"
           }
         },
         "en" : {
@@ -45633,7 +45633,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Semences %llu"
+            "value" : "Graine %llu"
           }
         },
         "it" : {
@@ -45901,13 +45901,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択注文"
+            "value" : "選択順序"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택 주문"
+            "value" : "선택 순서"
           }
         },
         "pt-BR" : {
@@ -46053,7 +46053,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "語言失敗"
+            "value" : "語意錯誤"
           }
         }
       }
@@ -46431,7 +46431,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "会议请求"
+            "value" : "会话请求"
           }
         },
         "zh-Hant" : {
@@ -46727,13 +46727,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eventi"
+            "value" : "Mostra"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ショー"
+            "value" : "表示内容"
           }
         },
         "ko" : {
@@ -46831,7 +46831,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unterzeichnet"
+            "value" : "Signiert"
           }
         },
         "en" : {
@@ -47656,7 +47656,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "舞台"
+            "value" : "階段"
           }
         }
       }
@@ -47842,13 +47842,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "流线"
+            "value" : "流式传输"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "流動"
+            "value" : "串流"
           }
         }
       }
@@ -47882,7 +47882,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sintesi esecutiva"
+            "value" : "Riassumi"
           }
         },
         "ja" : {
@@ -47922,7 +47922,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zusammenfassung früherer Umdrehungen"
+            "value" : "Frühere Runden zusammenfassen"
           }
         },
         "en" : {
@@ -47934,7 +47934,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Summarize giros anteriores"
+            "value" : "Resumir los turnos anteriores"
           }
         },
         "fr" : {
@@ -47946,37 +47946,37 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Summarize giri precedenti"
+            "value" : "Riassumi i turni precedenti"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以前の回転を要約"
+            "value" : "以前のターンを要約"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이전 회전을 요약"
+            "value" : "이전 턴 요약"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resuma as voltas anteriores."
+            "value" : "Resumir os turnos anteriores"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "总结早先的转弯"
+            "value" : "总结较早的轮次"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "概述先前的轉折"
+            "value" : "摘要較早的輪次"
           }
         }
       }
@@ -48324,7 +48324,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Langues soutenues"
+            "value" : "Langues prises en charge"
           }
         },
         "it" : {
@@ -48690,7 +48690,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminal am macOS 27"
+            "value" : "Terminal unter macOS 27"
           }
         },
         "en" : {
@@ -48720,7 +48720,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ターミナル macOS 27 日"
+            "value" : "macOS 27 のターミナル"
           }
         },
         "ko" : {
@@ -48732,13 +48732,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminal ligado. macOS 27"
+            "value" : "Terminal no macOS 27"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "终端在 macOS 27个"
+            "value" : "macOS 27 上的终端"
           }
         },
         "zh-Hant" : {
@@ -51042,13 +51042,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "时间和象征性使用"
+            "value" : "耗时和令牌用量"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用時間和符號"
+            "value" : "耗時與權杖用量"
           }
         }
       }
@@ -51298,13 +51298,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "托肯、耐久、控制流动"
+            "value" : "令牌、延迟、控制流"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "托肯斯、耐久、控制流"
+            "value" : "權杖、延遲、控制流程"
           }
         }
       }
@@ -51402,7 +51402,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traiettorie di utensili"
+            "value" : "Traiettorie degli strumenti"
           }
         },
         "ja" : {
@@ -51762,7 +51762,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Werkzeuge, die dem Modell ausgesetzt sind"
+            "value" : "Für das Modell verfügbare Tools"
           }
         },
         "en" : {
@@ -51810,13 +51810,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "接触模型的工具"
+            "value" : "向模型提供的工具"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "暴露于模型的工具"
+            "value" : "提供給模型的工具"
           }
         }
       }
@@ -52018,7 +52018,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transkript-Haushaltslabor"
+            "value" : "Transkript-Budget-Labor"
           }
         },
         "en" : {
@@ -52030,7 +52030,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transcripción Budget Lab"
+            "value" : "Laboratorio de presupuesto de transcripción"
           }
         },
         "fr" : {
@@ -52042,7 +52042,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laboratorio di bilancio"
+            "value" : "Laboratorio sul budget della trascrizione"
           }
         },
         "ja" : {
@@ -52066,13 +52066,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩写预算实验室"
+            "value" : "对话记录预算实验室"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "翻譯預算實驗室"
+            "value" : "對話記錄預算實驗室"
           }
         }
       }
@@ -52136,7 +52136,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "翻譯探索器"
+            "value" : "對話記錄瀏覽器"
           }
         }
       }
@@ -52146,7 +52146,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transkriptpolitik"
+            "value" : "Transkriptrichtlinie"
           }
         },
         "en" : {
@@ -52200,7 +52200,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "翻譯政策"
+            "value" : "對話記錄政策"
           }
         }
       }
@@ -52402,7 +52402,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trimm"
+            "value" : "Kürzen"
           }
         },
         "en" : {
@@ -52450,7 +52450,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "调理"
+            "value" : "裁剪"
           }
         },
         "zh-Hant" : {
@@ -52606,7 +52606,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incapaz de formato"
+            "value" : "No se puede formatear"
           }
         },
         "fr" : {
@@ -52658,7 +52658,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Format-Array nicht möglich"
+            "value" : "Array kann nicht formatiert werden"
           }
         },
         "en" : {
@@ -52862,7 +52862,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin fiar"
+            "value" : "No fiable"
           }
         },
         "fr" : {
@@ -52938,7 +52938,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uscita di utensili non attendibile"
+            "value" : "Output di strumenti non attendibile"
           }
         },
         "ja" : {
@@ -53008,7 +53008,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用条件"
+            "value" : "用途"
           }
         },
         "ko" : {
@@ -53776,7 +53776,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "検証済み"
+            "value" : "検証方法"
           }
         },
         "ko" : {
@@ -53794,7 +53794,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "验证为"
+            "value" : "验证方式"
           }
         },
         "zh-Hant" : {
@@ -53874,7 +53874,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Videoeingang"
+            "value" : "Videoeingabe"
           }
         },
         "en" : {
@@ -53898,7 +53898,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingresso video"
+            "value" : "Input video"
           }
         },
         "ja" : {
@@ -53986,13 +53986,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "愿景"
+            "value" : "视觉"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "愿景"
+            "value" : "視覺"
           }
         }
       }
@@ -54032,7 +54032,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ユーザーの待ち合わせ"
+            "value" : "ユーザーの操作待ち"
           }
         },
         "ko" : {
@@ -54114,13 +54114,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在等待标识器"
+            "value" : "正在等待分词器"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "等待指示器"
+            "value" : "正在等待分詞器"
           }
         }
       }
@@ -54160,13 +54160,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カートン"
+            "value" : "体重"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "무게:"
+            "value" : "체중"
           }
         },
         "pt-BR" : {
@@ -54178,13 +54178,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重量"
+            "value" : "体重"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重量"
+            "value" : "體重"
           }
         }
       }
@@ -54590,19 +54590,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quien impone lo"
+            "value" : "Quién aplica cada regla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qui fait respecter ce"
+            "value" : "Qui fait respecter quoi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chi fa rispettare ciò che"
+            "value" : "Chi fa rispettare cosa"
           }
         },
         "ja" : {
@@ -54620,7 +54620,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quem faz o quê?"
+            "value" : "Quem aplica o quê"
           }
         },
         "zh-Hans" : {
@@ -56184,7 +56184,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS Szenario"
+            "value" : "macOS-Skripte"
           }
         },
         "en" : {
@@ -56196,19 +56196,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS Escenario"
+            "value" : "Scripts en macOS"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS Scénario"
+            "value" : "Scripts macOS"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS Scenario"
+            "value" : "Script macOS"
           }
         },
         "ja" : {
@@ -56226,7 +56226,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS Roteiro"
+            "value" : "Scripts no macOS"
           }
         },
         "zh-Hans" : {
@@ -56238,7 +56238,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 文稿"
+            "value" : "macOS 指令碼"
           }
         }
       }
@@ -56248,7 +56248,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medium"
+            "value" : "mittel"
           }
         },
         "en" : {
@@ -56278,7 +56278,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "メディア"
+            "value" : "中"
           }
         },
         "ko" : {
@@ -56296,7 +56296,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "介质"
+            "value" : "中"
           }
         },
         "zh-Hant" : {
@@ -56504,7 +56504,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beschaffenheit"
+            "value" : "Aktualität"
           }
         },
         "en" : {
@@ -56516,19 +56516,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "recreo"
+            "value" : "actualidad"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "recence"
+            "value" : "récence"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "retto"
+            "value" : "attualità"
           }
         },
         "ja" : {
@@ -56552,13 +56552,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正当性"
+            "value" : "时效性"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "合理性"
+            "value" : "時效性"
           }
         }
       }
@@ -56744,7 +56744,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "信托"
+            "value" : "信任"
           }
         },
         "zh-Hant" : {
@@ -56854,7 +56854,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "あった %lld"
+            "value" : "変更前 %lld"
           }
         },
         "ko" : {
@@ -56888,7 +56888,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bildeingang"
+            "value" : "Bildeingabe"
           }
         },
         "en" : {
@@ -56900,7 +56900,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imagen de entrada"
+            "value" : "Entrada de imagen"
           }
         },
         "fr" : {
@@ -57592,7 +57592,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld-Gruppen · %2$lld-Elemente"
+            "value" : "%1$lld Gruppen · %2$lld Objekte"
           }
         },
         "en" : {
@@ -57604,19 +57604,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grupos %1$lld · Artículos %2$lld"
+            "value" : "%1$lld grupos · %2$lld elementos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Groupes %1$lld · Articles %2$lld"
+            "value" : "%1$lld groupes · %2$lld éléments"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gruppi %1$lld · Articoli %2$lld"
+            "value" : "%1$lld gruppi · %2$lld elementi"
           }
         },
         "ja" : {
@@ -57720,7 +57720,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Artikel"
+            "value" : "%lld Objekte"
           }
         },
         "en" : {
@@ -57732,19 +57732,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld artículos"
+            "value" : "%lld elementos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Articles %lld"
+            "value" : "%lld éléments"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Articoli %lld"
+            "value" : "%lld elementi"
           }
         },
         "ja" : {
@@ -57848,7 +57848,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld von %2$lld-Tokens, %3$@ verwendet"
+            "value" : "%1$lld von %2$lld Token, %3$@ verwendet"
           }
         },
         "en" : {
@@ -57860,19 +57860,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld de tokens %2$lld, %3$@ usado"
+            "value" : "%1$lld de %2$lld tokens, %3$@ usado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld de jetons %2$lld, %3$@ utilisé"
+            "value" : "%1$lld jetons sur %2$lld, %3$@ utilisés"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld di gettoni %2$lld, %3$@ utilizzati\nRisultati"
+            "value" : "%1$lld di %2$lld token, %3$@ utilizzati"
           }
         },
         "ja" : {
@@ -57890,19 +57890,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld de tokens %2$lld, %3$@ usado"
+            "value" : "%1$lld de %2$lld tokens, %3$@ usado"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$lld 代币中的 %1$lld，使用 %3$@"
+            "value" : "%2$lld 个令牌中的 %1$lld 个，已使用 %3$@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$lld 代幣中的 %1$lld，使用 %3$@"
+            "value" : "%2$lld 個權杖中的 %1$lld 個，已使用 %3$@"
           }
         }
       }
@@ -57936,7 +57936,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld"
+            "value" : "%lld risultati"
           }
         },
         "ja" : {
@@ -58064,7 +58064,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gettoni %1$lld · %2$@ · %3$@"
+            "value" : "%1$lld token · %2$@ · %3$@"
           }
         },
         "ja" : {
@@ -58088,13 +58088,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld 代币 · %2$@ · %3$@"
+            "value" : "%1$lld 个令牌 · %2$@ · %3$@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld 代幣 · %2$@ · %3$@"
+            "value" : "%1$lld 個權杖 · %2$@ · %3$@"
           }
         }
       }
@@ -58180,7 +58180,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 ficha"
+            "value" : "1 token"
           }
         },
         "fr" : {
@@ -58192,7 +58192,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 gettone"
+            "value" : "1 token"
           }
         },
         "ja" : {
@@ -58210,19 +58210,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 ficha"
+            "value" : "1 token"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 个代币"
+            "value" : "1 个令牌"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 個代幣"
+            "value" : "1 個權杖"
           }
         }
       }
@@ -60106,7 +60106,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demander le calendrier"
+            "value" : "Interroger le calendrier"
           }
         },
         "it" : {
@@ -60490,7 +60490,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demandez l'index"
+            "value" : "Interroger l’index"
           }
         },
         "it" : {
@@ -60554,7 +60554,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demandez votre indice Spotlight"
+            "value" : "Interrogez votre index Spotlight"
           }
         },
         "it" : {
@@ -61160,13 +61160,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可用型号类型"
+            "value" : "可用的模型类型"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可用型號類型"
+            "value" : "可用的模型類型"
           }
         }
       }
@@ -63740,13 +63740,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "清晰索引"
+            "value" : "清除索引"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "清晰索引"
+            "value" : "清除索引"
           }
         }
       }
@@ -63820,7 +63820,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vergleichen Sie echte Anrufe und Ausgaben"
+            "value" : "Vergleichen Sie echte Aufrufe und Ausgaben"
           }
         },
         "en" : {
@@ -64572,13 +64572,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法接听"
+            "value" : "无法回答"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法接聽"
+            "value" : "無法回答"
           }
         }
       }
@@ -65189,7 +65189,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elimina tutte le corse"
+            "value" : "Elimina tutte le esecuzioni"
           }
         },
         "ja" : {
@@ -65509,7 +65509,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminare tutta la cronologia delle corse?"
+            "value" : "Eliminare tutta la cronologia delle esecuzioni?"
           }
         },
         "ja" : {
@@ -66649,13 +66649,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descartar cambios y crear nuevos"
+            "value" : "Descartar cambios y crear uno nuevo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Annuler les modifications et en créer de nouvelles"
+            "value" : "Ignorer les modifications et créer une expérience"
           }
         },
         "it" : {
@@ -66679,7 +66679,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descartar alterações e criar novas"
+            "value" : "Descartar alterações e criar novo"
           }
         },
         "zh-Hans" : {
@@ -67865,7 +67865,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingrese texto a la estructura"
+            "value" : "Ingrese el texto para estructurar"
           }
         },
         "fr" : {
@@ -67883,13 +67883,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "構造にテキストを入力してください"
+            "value" : "構造化するテキストを入力してください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구조에 텍스트 입력"
+            "value" : "구조화할 텍스트를 입력하세요"
           }
         },
         "pt-BR" : {
@@ -68109,7 +68109,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teilnahmedetails"
+            "value" : "Details zum Eintrag"
           }
         },
         "en" : {
@@ -68133,7 +68133,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dettagli ingresso"
+            "value" : "Dettagli voce"
           }
         },
         "ja" : {
@@ -68145,13 +68145,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "응모 세부정보"
+            "value" : "항목 세부 정보"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detalhes da inscrição"
+            "value" : "Detalhes da entrada"
           }
         },
         "zh-Hans" : {
@@ -68907,7 +68907,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "死刑執行の証拠"
+            "value" : "実行の記録"
           }
         },
         "ko" : {
@@ -69069,7 +69069,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zusätzliche Anrufe"
+            "value" : "Zusätzliche Aufrufe"
           }
         },
         "en" : {
@@ -69099,13 +69099,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "追加通話"
+            "value" : "余分な呼び出し"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "추가 통화"
+            "value" : "추가 호출"
           }
         },
         "pt-BR" : {
@@ -69117,13 +69117,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "额外通话"
+            "value" : "额外的调用"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "額外通話"
+            "value" : "額外的呼叫"
           }
         }
       }
@@ -69517,7 +69517,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verbotener Anruf beobachtet"
+            "value" : "Verbotener Aufruf beobachtet"
           }
         },
         "en" : {
@@ -69553,7 +69553,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "금지 통화 관찰"
+            "value" : "금지된 호출 관찰됨"
           }
         },
         "pt-BR" : {
@@ -69581,7 +69581,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verbotene Anrufe"
+            "value" : "Verbotene Aufrufe"
           }
         },
         "en" : {
@@ -69611,13 +69611,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "禁止された通話"
+            "value" : "禁止された呼び出し"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "금지된 전화"
+            "value" : "금지된 호출"
           }
         },
         "pt-BR" : {
@@ -69629,13 +69629,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "禁止通话"
+            "value" : "禁止的调用"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "禁止通話"
+            "value" : "禁止的呼叫"
           }
         }
       }
@@ -70361,19 +70361,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ID del marco"
+            "value" : "ID del framework"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ID du cadre"
+            "value" : "ID du framework"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ID quadro"
+            "value" : "ID del framework"
           }
         },
         "ja" : {
@@ -70391,7 +70391,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ID da estrutura"
+            "value" : "ID do framework"
           }
         },
         "zh-Hans" : {
@@ -70413,7 +70413,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kostenvoranschlag erstellen"
+            "value" : "Schätzung erstellen"
           }
         },
         "en" : {
@@ -70437,19 +70437,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Genera preventivo"
+            "value" : "Genera stima"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "見積もりの生成"
+            "value" : "推定値を生成"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "견적 생성"
+            "value" : "추정치 생성"
           }
         },
         "pt-BR" : {
@@ -70635,13 +70635,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "生成された見積もり"
+            "value" : "生成された推定値"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "생성된 견적"
+            "value" : "생성된 추정치"
           }
         },
         "pt-BR" : {
@@ -71165,13 +71165,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "接地气的答案"
+            "value" : "有依据的回答"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "接地氣的答案"
+            "value" : "有依據的回答"
           }
         }
       }
@@ -72461,7 +72461,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Index Vier Beispielnotizen"
+            "value" : "Vier Beispielnotizen indizieren"
           }
         },
         "en" : {
@@ -72473,37 +72473,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Índice cuatro notas de muestra"
+            "value" : "Indexar cuatro notas de muestra"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Index de quatre exemples de notes"
+            "value" : "Indexer quatre exemples de notes"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indice di quattro note di esempio"
+            "value" : "Indicizza quattro note di esempio"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "インデックス 4 サンプルノート"
+            "value" : "サンプルノート 4 件をインデックスに追加"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "색인 4개 샘플 노트"
+            "value" : "샘플 노트 4개 색인화"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Índice Quatro Amostras de Notas"
+            "value" : "Indexar quatro notas de exemplo"
           }
         },
         "zh-Hans" : {
@@ -72543,7 +72543,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indexer les actions"
+            "value" : "Actions de l’index"
           }
         },
         "it" : {
@@ -72793,7 +72793,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fichas de entrada"
+            "value" : "Tokens de entrada"
           }
         },
         "fr" : {
@@ -72805,13 +72805,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gettoni di input"
+            "value" : "Token di input"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "トークンを入力します"
+            "value" : "入力トークン"
           }
         },
         "ko" : {
@@ -73201,7 +73201,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "성적표 검사"
+            "value" : "대화 기록 검사"
           }
         },
         "pt-BR" : {
@@ -73213,13 +73213,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "检查成绩单"
+            "value" : "检查对话记录"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檢查成績單"
+            "value" : "檢查對話記錄"
           }
         }
       }
@@ -73503,7 +73503,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Séances linguistiques"
+            "value" : "Sessions de langue"
           }
         },
         "it" : {
@@ -73533,13 +73533,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "语言课程"
+            "value" : "语言会话"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "語言課程"
+            "value" : "語言工作階段"
           }
         }
       }
@@ -73661,13 +73661,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "听力..."
+            "value" : "正在聆听…"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "聽力..."
+            "value" : "正在聆聽…"
           }
         }
       }
@@ -74219,13 +74219,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ローカル処刑"
+            "value" : "ローカルでの実行"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "현지 처형"
+            "value" : "로컬 실행"
           }
         },
         "pt-BR" : {
@@ -74277,7 +74277,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dati utensile locale"
+            "value" : "Dati dello strumento locale"
           }
         },
         "ja" : {
@@ -74301,13 +74301,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本地刀具数据"
+            "value" : "本地工具数据"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本地刀具數據"
+            "value" : "本機工具資料"
           }
         }
       }
@@ -74445,7 +74445,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maximale Anzahl an Artikeln: %lld"
+            "value" : "Höchstzahl an Elementen: %lld"
           }
         },
         "en" : {
@@ -74457,19 +74457,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Número máximo de artículos: %lld"
+            "value" : "Máximo de elementos: %lld"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre maximum d'articles : %lld"
+            "value" : "Nombre maximum d’éléments : %lld"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Numero massimo di articoli: %lld"
+            "value" : "Numero massimo di elementi: %lld"
           }
         },
         "ja" : {
@@ -74481,7 +74481,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "최대 품목 수: %lld"
+            "value" : "최대 항목 수: %lld"
           }
         },
         "pt-BR" : {
@@ -74493,13 +74493,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最大物品数：%lld"
+            "value" : "最多项目数：%lld"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最大物品數：%lld"
+            "value" : "最多項目數：%lld"
           }
         }
       }
@@ -74701,7 +74701,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mindestanzahl an Artikeln: %lld"
+            "value" : "Mindestanzahl an Elementen: %lld"
           }
         },
         "en" : {
@@ -74713,7 +74713,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Artículos mínimos: %lld"
+            "value" : "Mínimo de elementos: %lld"
           }
         },
         "fr" : {
@@ -74725,7 +74725,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Articoli minimi: %lld"
+            "value" : "Numero minimo di elementi: %lld"
           }
         },
         "ja" : {
@@ -74737,7 +74737,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "최소 품목: %lld"
+            "value" : "최소 항목 수: %lld"
           }
         },
         "pt-BR" : {
@@ -74765,7 +74765,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verpasste Anrufe"
+            "value" : "Fehlende Aufrufe"
           }
         },
         "en" : {
@@ -74777,7 +74777,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Llamadas perdidas"
+            "value" : "Llamadas que faltan"
           }
         },
         "fr" : {
@@ -74789,37 +74789,37 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chiamate perse"
+            "value" : "Chiamate mancanti"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不在着信"
+            "value" : "不足している呼び出し"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "부재중 전화"
+            "value" : "누락된 호출"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chamadas perdidas"
+            "value" : "Chamadas ausentes"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未接来电"
+            "value" : "缺少的调用"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未接來電"
+            "value" : "缺少的呼叫"
           }
         }
       }
@@ -75277,7 +75277,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine beobachtete Flugbahn"
+            "value" : "Kein beobachteter Verlauf"
           }
         },
         "en" : {
@@ -75441,7 +75441,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "아직 성적표가 없습니다"
+            "value" : "아직 대화 기록이 없습니다"
           }
         },
         "pt-BR" : {
@@ -75453,13 +75453,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "还没有成绩单"
+            "value" : "暂无对话记录"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "還沒有成績單"
+            "value" : "尚無對話記錄"
           }
         }
       }
@@ -76203,13 +76203,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "観察された転写パス"
+            "value" : "観察されたトランスクリプトのパス"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "관찰된 성적 증명서 경로"
+            "value" : "관찰된 대화 기록 경로"
           }
         },
         "pt-BR" : {
@@ -76237,7 +76237,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beobachtete Anrufe"
+            "value" : "Beobachtete Aufrufe"
           }
         },
         "en" : {
@@ -76267,13 +76267,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "観察された通話"
+            "value" : "観察された呼び出し"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "관찰된 통화"
+            "value" : "관찰된 호출"
           }
         },
         "pt-BR" : {
@@ -76377,7 +76377,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mensaje de un solo disparo"
+            "value" : "Prompt único"
           }
         },
         "fr" : {
@@ -76389,7 +76389,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Richiesta di un colpo"
+            "value" : "Prompt singolo"
           }
         },
         "ja" : {
@@ -76413,13 +76413,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一键提示"
+            "value" : "单次提示"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一鍵提示"
+            "value" : "單次提示"
           }
         }
       }
@@ -76761,7 +76761,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fichas de salida"
+            "value" : "Tokens de salida"
           }
         },
         "fr" : {
@@ -76773,7 +76773,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gettoni di uscita"
+            "value" : "Token di output"
           }
         },
         "ja" : {
@@ -76797,13 +76797,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "输出代币"
+            "value" : "输出令牌"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "輸出代幣"
+            "value" : "輸出權杖"
           }
         }
       }
@@ -77041,7 +77041,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "파삭한 식사"
+            "value" : "분석된 식사"
           }
         },
         "pt-BR" : {
@@ -78477,7 +78477,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Messwert %@"
+            "value" : "%@ wird gelesen"
           }
         },
         "en" : {
@@ -78617,7 +78617,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fichas de razonamiento"
+            "value" : "Tokens de razonamiento"
           }
         },
         "fr" : {
@@ -78629,7 +78629,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gettoni ragionamento"
+            "value" : "Token di ragionamento"
           }
         },
         "ja" : {
@@ -78653,13 +78653,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "推理代币"
+            "value" : "推理令牌"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "推理代幣"
+            "value" : "推理權杖"
           }
         }
       }
@@ -78669,7 +78669,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Woche aufgenommen"
+            "value" : "Diese Woche erfasst"
           }
         },
         "en" : {
@@ -78681,7 +78681,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grabado esta semana"
+            "value" : "Registrado esta semana"
           }
         },
         "fr" : {
@@ -78699,31 +78699,31 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今週収録"
+            "value" : "今週の記録"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이번주 녹화"
+            "value" : "이번 주 기록"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gravado esta semana"
+            "value" : "Registrado esta semana"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本周录制"
+            "value" : "本周记录"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本週錄製"
+            "value" : "本週記錄"
           }
         }
       }
@@ -79275,7 +79275,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リセットラボ"
+            "value" : "ラボをリセット"
           }
         },
         "ko" : {
@@ -79501,7 +79501,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrufbahn"
+            "value" : "Abrufverlauf"
           }
         },
         "en" : {
@@ -79531,7 +79531,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "回収軌跡"
+            "value" : "検索の軌跡"
           }
         },
         "ko" : {
@@ -79949,7 +79949,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beweis ausführen"
+            "value" : "Nachweise zur Ausführung"
           }
         },
         "en" : {
@@ -79961,37 +79961,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ejecutar evidencia"
+            "value" : "Evidencia de la ejecución"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exécuter des preuves"
+            "value" : "Preuves de l’exécution"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esegui prove"
+            "value" : "Prove dell’esecuzione"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "証拠を実行する"
+            "value" : "実行の記録"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "증거 실행"
+            "value" : "실행 증거"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Executar evidências"
+            "value" : "Evidências da execução"
           }
         },
         "zh-Hans" : {
@@ -80089,7 +80089,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ejecutar afuera Foundation Lab"
+            "value" : "Ejecutar fuera de Foundation Lab"
           }
         },
         "fr" : {
@@ -80101,13 +80101,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corri all'esterno Foundation Lab"
+            "value" : "Esegui fuori da Foundation Lab"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foundation Labの外を走る"
+            "value" : "Foundation Lab の外で実行"
           }
         },
         "ko" : {
@@ -80125,13 +80125,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "跑到Foundation Lab外面"
+            "value" : "在 Foundation Lab 之外运行"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "跑到Foundation Lab外面"
+            "value" : "在 Foundation Lab 之外執行"
           }
         }
       }
@@ -80205,7 +80205,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flugbahn ausführen"
+            "value" : "Verlauf ausführen"
           }
         },
         "en" : {
@@ -80217,37 +80217,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trayectoria de ejecución"
+            "value" : "Ejecutar trayectoria"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trajectoire de course"
+            "value" : "Exécuter la trajectoire"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traiettoria di corsa"
+            "value" : "Esegui traiettoria"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "走行軌跡"
+            "value" : "軌跡を実行"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "달리기 궤적"
+            "value" : "궤적 실행"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trajetória de execução"
+            "value" : "Executar trajetória"
           }
         },
         "zh-Hans" : {
@@ -81549,7 +81549,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suchen Sie nach Spotlight und antworten Sie"
+            "value" : "Spotlight durchsuchen und antworten"
           }
         },
         "en" : {
@@ -81561,19 +81561,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busque Spotlight y responda"
+            "value" : "Buscar en Spotlight y responder"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherchez Spotlight et répondez"
+            "value" : "Rechercher dans Spotlight et répondre"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cerca Spotlight e rispondi"
+            "value" : "Cerca in Spotlight e rispondi"
           }
         },
         "ja" : {
@@ -81997,7 +81997,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suche nach Spotlight…"
+            "value" : "Spotlight wird durchsucht…"
           }
         },
         "en" : {
@@ -82009,19 +82009,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buscando Spotlight…"
+            "value" : "Buscando en Spotlight…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherche de Spotlight…"
+            "value" : "Recherche dans Spotlight…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ricerca Spotlight…"
+            "value" : "Ricerca in Spotlight…"
           }
         },
         "ja" : {
@@ -82893,7 +82893,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unterschrift"
+            "value" : "Signatur"
           }
         },
         "en" : {
@@ -83277,7 +83277,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quelltext"
+            "value" : "Ausgangstext"
           }
         },
         "en" : {
@@ -83481,7 +83481,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spotlight TRAPO No disponible"
+            "value" : "Spotlight RAG no disponible"
           }
         },
         "fr" : {
@@ -83917,7 +83917,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Startaufforderung"
+            "value" : "Ausgangsprompt"
           }
         },
         "en" : {
@@ -83941,13 +83941,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Richiesta di avvio"
+            "value" : "Prompt iniziale"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プロンプトの開始"
+            "value" : "最初のプロンプト"
           }
         },
         "ko" : {
@@ -83959,19 +83959,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solicitação de inicialização"
+            "value" : "Prompt inicial"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "启动提示"
+            "value" : "起始提示词"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啟動提示"
+            "value" : "起始提示詞"
           }
         }
       }
@@ -84109,7 +84109,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hör auf zu sprechen"
+            "value" : "Vorlesen stoppen"
           }
         },
         "en" : {
@@ -84121,25 +84121,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deja de hablar"
+            "value" : "Detener la voz"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arrêtez de parler"
+            "value" : "Arrêter la lecture"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Smettila di parlare"
+            "value" : "Interrompi la lettura"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "話すのをやめてください"
+            "value" : "読み上げを停止"
           }
         },
         "ko" : {
@@ -84151,19 +84151,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pare de falar"
+            "value" : "Parar a leitura"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "别说话了"
+            "value" : "停止朗读"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "別說話了"
+            "value" : "停止朗讀"
           }
         }
       }
@@ -84733,13 +84733,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "系统型号不可用"
+            "value" : "系统模型不可用"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "系統型號不可用"
+            "value" : "系統模型無法使用"
           }
         }
       }
@@ -87102,13 +87102,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "该型号不可用。 %@"
+            "value" : "该模型不可用。 %@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此型號不可用。 %@"
+            "value" : "此模型無法使用。 %@"
           }
         }
       }
@@ -90150,7 +90150,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attrezzo %lld"
+            "value" : "Strumento %lld"
           }
         },
         "ja" : {
@@ -90318,7 +90318,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Werkzeugdrehung läuft"
+            "value" : "Tool-Runde läuft"
           }
         },
         "en" : {
@@ -90330,7 +90330,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giro de herramienta en funcionamiento"
+            "value" : "Turno de herramienta en curso"
           }
         },
         "fr" : {
@@ -90342,7 +90342,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turno utensile in esecuzione"
+            "value" : "Turno con strumenti in corso"
           }
         },
         "ja" : {
@@ -90354,25 +90354,25 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "공구 회전 실행"
+            "value" : "도구 턴 실행 중"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Execução do giro da ferramenta"
+            "value" : "Turno de ferramenta em execução"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "刀具转动运行"
+            "value" : "工具轮次运行中"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "刀具轉動運行"
+            "value" : "工具輪次執行中"
           }
         }
       }
@@ -90522,7 +90522,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fichas totales"
+            "value" : "Tokens totales"
           }
         },
         "fr" : {
@@ -90534,7 +90534,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gettoni totali"
+            "value" : "Token totali"
           }
         },
         "ja" : {
@@ -90558,13 +90558,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "代币总数"
+            "value" : "令牌总数"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "代幣總數"
+            "value" : "權杖總數"
           }
         }
       }
@@ -90574,7 +90574,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transkriptanruf"
+            "value" : "Aufruf im Transkript"
           }
         },
         "en" : {
@@ -90586,49 +90586,49 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Llamada de transcripción"
+            "value" : "Llamada en la transcripción"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transcription d'appel"
+            "value" : "Appel dans la transcription"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chiamata trascrizione"
+            "value" : "Chiamata nella trascrizione"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通話のトランスクリプト"
+            "value" : "トランスクリプト内の呼び出し"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "성적 통화"
+            "value" : "대화 기록의 호출"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transcrição da chamada"
+            "value" : "Chamada na transcrição"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通话记录"
+            "value" : "对话记录中的调用"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通話記錄"
+            "value" : "對話記錄中的呼叫"
           }
         }
       }
@@ -90638,7 +90638,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anrufe protokollieren"
+            "value" : "Aufrufe im Transkript"
           }
         },
         "en" : {
@@ -90650,49 +90650,49 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Llamadas de transcripción"
+            "value" : "Llamadas en la transcripción"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transcription des appels"
+            "value" : "Appels dans la transcription"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trascrizione chiamate"
+            "value" : "Chiamate nella trascrizione"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通話のトランスクリプト"
+            "value" : "トランスクリプト内の呼び出し"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "성적 통화"
+            "value" : "대화 기록의 호출"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transcrição de chamadas"
+            "value" : "Chamadas na transcrição"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通话记录"
+            "value" : "对话记录中的调用"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通話記錄"
+            "value" : "對話記錄中的呼叫"
           }
         }
       }
@@ -90802,7 +90802,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "성적 증명서 항목"
+            "value" : "대화 기록 항목"
           }
         },
         "pt-BR" : {
@@ -90814,13 +90814,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "成绩单条目"
+            "value" : "对话记录条目"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "成績單條目"
+            "value" : "對話記錄條目"
           }
         }
       }
@@ -90866,7 +90866,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "성적표 출력"
+            "value" : "대화 기록 출력"
           }
         },
         "pt-BR" : {
@@ -90878,13 +90878,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "成绩单输出"
+            "value" : "对话记录输出"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "成績單輸出"
+            "value" : "對話記錄輸出"
           }
         }
       }
