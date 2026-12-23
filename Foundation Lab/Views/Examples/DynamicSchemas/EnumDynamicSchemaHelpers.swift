@@ -31,7 +31,7 @@ extension EnumDynamicSchemaView {
 
         let schema = try GenerationSchema(
             root: resultSchema,
-            dependencies: [sentimentSchema]
+            dependencies: []
         )
 
         // The model will only choose from the provided options

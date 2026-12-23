@@ -29,7 +29,7 @@ extension UnionTypesSchemaView {
                 ISO timestamp)
                 • User Message (from, to, content, priority: low/normal/high/urgent, \
                 timestamp)
-                • Error (code matching [A-Z]{3}-\\d{3,4}, message, stackTrace, timestamp)
+                • Error (code matching \\w{3}-\\d{3,4}, message, stackTrace, timestamp)
                 """
         default: return ""
         }
@@ -45,11 +45,11 @@ extension UnionTypesSchemaView {
                     type: String.self,
                     description: "Person's full name"
                 ),
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "email",
                     type: String.self,
-                    guides: [.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)],
-                    description: "Email address"
+                    description: "Email address",
+                    isOptional: true
                 ),
                 DynamicSchemaHelpers.typedProperty(
                     "role",
@@ -75,10 +75,9 @@ extension UnionTypesSchemaView {
                     description: "Industry sector",
                     isOptional: true
                 ),
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "contactEmail",
                     type: String.self,
-                    guides: [.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)],
                     description: "Contact email",
                     isOptional: true
                 )
@@ -112,7 +111,7 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "lastFourDigits",
                     type: String.self,
-                    guides: [.pattern(/^\d{4}$/)],
+                    guides: [.pattern(SchemaPatterns.lastFourDigits)],
                     description: "Last four digits of card"
                 ),
                 DynamicSchemaHelpers.guidedProperty(
@@ -151,14 +150,14 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "accountNumber",
                     type: String.self,
-                    guides: [.pattern(/^\d{4}$/)],
+                    guides: [.pattern(SchemaPatterns.lastFourDigits)],
                     description: "Bank account last 4 digits",
                     isOptional: true
                 ),
                 DynamicSchemaHelpers.guidedProperty(
                     "routingNumber",
                     type: String.self,
-                    guides: [.pattern(/^\d{9}$/)],
+                    guides: [.pattern(SchemaPatterns.routingNumber)],
                     description: "Bank routing number",
                     isOptional: true
                 ),
@@ -251,7 +250,7 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "timestamp",
                     type: String.self,
-                    guides: [.pattern(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/)],
+                    guides: [.pattern(SchemaPatterns.timestamp)],
                     description: "ISO 8601 timestamp",
                     isOptional: true
                 )
@@ -316,7 +315,7 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "code",
                     type: String.self,
-                    guides: [.pattern(/^[A-Z]{3}-\d{3,4}$/)],
+                    guides: [.pattern(SchemaPatterns.errorCode)],
                     description: "Error code",
                     isOptional: true
                 ),
