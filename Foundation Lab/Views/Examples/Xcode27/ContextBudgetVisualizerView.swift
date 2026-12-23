@@ -258,7 +258,12 @@ private extension ContextBudgetVisualizerView {
             """
         case .keepRecent:
             """
-            let recentEntries = Array(session.transcript.suffix(5))
+            var start = max(session.transcript.count - 3, 0)
+            // Keep the call that belongs to a tool output.
+            while start > 0, case .toolOutput = session.transcript[start] {
+                start -= 1
+            }
+            let recentEntries = Array(session.transcript[start...])
             let recentIDs = Set(recentEntries.map(\\.id))
             let instructions = session.transcript.filter { entry in
                 guard case .instructions = entry else { return false }
@@ -275,7 +280,11 @@ private extension ContextBudgetVisualizerView {
                     ))
                 ])
             )
-            let recentEntries = Array(session.transcript.suffix(2))
+            // Keep the latest turn whole: its prompt, tool calls, outputs, and response.
+            let turnStart = session.transcript.lastIndex { entry in
+                if case .prompt = entry { true } else { false }
+            } ?? session.transcript.startIndex
+            let recentEntries = Array(session.transcript[turnStart...])
             let recentIDs = Set(recentEntries.map(\\.id))
             let instructions = session.transcript.filter { entry in
                 guard case .instructions = entry else { return false }
