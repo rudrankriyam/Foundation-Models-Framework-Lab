@@ -63,6 +63,7 @@ final class HealthDataManager {
 
         let fetchDate = Date()
         let metrics = await healthKitService.fetchAllTodayMetrics()
+        if let lastUpdated, lastUpdated > fetchDate { return }
 
         todaySteps = metrics.steps
         todayActiveEnergy = metrics.activeEnergy

@@ -201,24 +201,10 @@ private extension HealthDataTool {
             }
         }
 
-        let value: Double? = await MainActor.run {
-            switch type {
-            case .steps:
-                return healthManager.todaySteps
-            case .heartRate:
-                return healthManager.currentHeartRate
-            case .sleep:
-                return healthManager.lastNightSleep
-            case .activeEnergy:
-                return healthManager.todayActiveEnergy
-            case .distance:
-                return healthManager.todayDistance
-            default:
-                return nil
-            }
+        let (value, lastUpdated) = await MainActor.run {
+            (healthManager.currentMetrics[type], healthManager.lastUpdated)
         }
-
-        let updatedAt = timestamp(await healthManager.lastUpdated)
+        let updatedAt = timestamp(lastUpdated)
 
         guard let value else {
             return GeneratedContent(properties: [
