@@ -67,9 +67,14 @@ struct ErrorRecoveryLabLiveView: View {
             if model.isModelAvailable {
                 Button(
                     model.isRunning ? "Stop" : "Run",
-                    systemImage: model.isRunning ? "stop.fill" : "play.fill",
-                    action: model.isRunning ? model.cancel : model.run
-                )
+                    systemImage: model.isRunning ? "stop.fill" : "play.fill"
+                ) {
+                    if model.isRunning {
+                        model.cancel()
+                    } else {
+                        model.run()
+                    }
+                }
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
                 .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
