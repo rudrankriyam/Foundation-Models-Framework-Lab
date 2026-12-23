@@ -130,7 +130,7 @@ let arraySchema = DynamicGenerationSchema(
 ```swift
 let schema = try GenerationSchema(
     root: rootSchema,
-    dependencies: [schema1, schema2, ...]
+    dependencies: [] // Only schemas used through init(referenceTo:)
 )
 ```
 
@@ -146,7 +146,7 @@ let schema = try GenerationSchema(
 
 ## Best Practices
 
-1. **Always register dependencies** - Include all referenced schemas
+1. **Register referenced schemas only** - A schema that is inline and also in `dependencies` throws `duplicateType`
 2. **Use descriptive names** - Help the model understand intent
 3. **Provide descriptions** - Natural language hints improve accuracy
 4. **Test edge cases** - Validate with minimal and maximal data

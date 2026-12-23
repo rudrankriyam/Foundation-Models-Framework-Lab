@@ -32,6 +32,8 @@ struct LanguageDetectionView: View {
                 }
 
                 CodeDisclosure(code: codeExample)
+
+                LocaleSupportSection()
             }
             .padding(.horizontal, Spacing.medium)
             .padding(.vertical, Spacing.large)

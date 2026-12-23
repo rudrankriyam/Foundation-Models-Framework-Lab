@@ -83,6 +83,14 @@ struct ContextBudgetSimulation {
             )]
         ),
         SourceEntry(
+            id: "latest",
+            title: String(localized: "Latest decision and constraints"),
+            kind: String(localized: "Prompt"),
+            transcriptEntries: [.prompt(
+                Transcript.Prompt(segments: [.text(Transcript.TextSegment(content: latestConstraints))])
+            )]
+        ),
+        SourceEntry(
             id: "tools",
             title: String(localized: "Completed research output"),
             kind: String(localized: "Tool call + output"),
@@ -108,11 +116,14 @@ struct ContextBudgetSimulation {
             ]
         ),
         SourceEntry(
-            id: "latest",
-            title: String(localized: "Latest decision and constraints"),
-            kind: String(localized: "Prompt"),
-            transcriptEntries: [.prompt(
-                Transcript.Prompt(segments: [.text(Transcript.TextSegment(content: latestConstraints))])
+            id: "answer",
+            title: String(localized: "Answer based on the research"),
+            kind: String(localized: "Response"),
+            transcriptEntries: [.response(
+                Transcript.Response(
+                    assetIDs: [],
+                    segments: [.text(Transcript.TextSegment(content: researchAnswer))]
+                )
             )]
         )
     ]
@@ -125,6 +136,9 @@ struct ContextBudgetSimulation {
             Transcript.Prompt(segments: [.text(Transcript.TextSegment(content: compactedSummary))])
         )]
     )
+
+    /// The turn before the latest prompt. Both compaction samples remove it.
+    private static let earlierTurnIDs = ["old-plan", "draft"]
 
     static var entriesToMeasure: [SourceEntry] {
         sampleEntries + [summaryEntry]
@@ -152,7 +166,7 @@ extension ContextBudgetSimulation {
             sourceEntries
         case .keepRecent:
             sourceEntries.map { entry in
-                guard entry.id == "instructions" || entry.id == "tools" || entry.id == "latest" else {
+                guard !Self.earlierTurnIDs.contains(entry.id) else {
                     return Entry(
                         id: entry.id,
                         title: entry.title,
@@ -174,9 +188,8 @@ extension ContextBudgetSimulation {
                     originalTokens: combinedEarlierTokens,
                     resultingTokens: historyTokenCounts?[Self.summaryEntry.id],
                     disposition: .summarized
-                ),
-                sourceEntries[4]
-            ]
+                )
+            ] + sourceEntries.dropFirst().filter { !Self.earlierTurnIDs.contains($0.id) }
         }
     }
 
@@ -249,7 +262,7 @@ extension ContextBudgetSimulation {
 
 private extension ContextBudgetSimulation {
     var combinedEarlierTokens: Int? {
-        sum([historyTokenCounts?["old-plan"], historyTokenCounts?["draft"], historyTokenCounts?["tools"]])
+        sum(Self.earlierTurnIDs.map { historyTokenCounts?[$0] })
     }
 
     func sum(_ values: [Int?]) -> Int? {
@@ -281,6 +294,11 @@ private let researchOutput = String(
 private let latestConstraints = String(
     repeating: "Keep the interface native, truthful, accessible, and focused on the exact behavior a developer controls. ",
     count: 26
+)
+
+private let researchAnswer = String(
+    repeating: "The app counts tokens, keeps whole turns, and reserves space for the response before it sends the next prompt. ",
+    count: 12
 )
 
 private let compactedSummary = """

@@ -81,9 +81,10 @@ struct UnionTypesSchemaView: View {
 
     private func runExample() async {
         let schema = createSchema(for: selectedExample)
+        let source = currentInput
 
         await executor.execute(
-            withPrompt: "Extract the data from: \(currentInput)",
+            withPrompt: "Extract the data from: \(source)",
             schema: schema
         ) { result in
             """
@@ -93,7 +94,7 @@ struct UnionTypesSchemaView: View {
 
             Extracted Data
 
-            \(result)
+            \(ExtractedEmails.flagUnknown(in: result, source: source))
             """
         }
     }

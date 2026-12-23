@@ -23,6 +23,11 @@ final class HealthDataManager {
     private(set) var todayDistance: Double?
     private(set) var currentHeartRate: Double?
     private(set) var lastNightSleep: Double?
+    private(set) var lastUpdated: Date?
+
+    var hasValuesForToday: Bool {
+        lastUpdated.map(Calendar.current.isDateInToday) ?? false
+    }
 
     var currentMetrics: [MetricType: Double] {
         var metrics: [MetricType: Double] = [:]
@@ -56,13 +61,16 @@ final class HealthDataManager {
             throw HealthDataManagerError.notAuthorized
         }
 
+        let fetchDate = Date()
         let metrics = await healthKitService.fetchAllTodayMetrics()
+        if let lastUpdated, lastUpdated > fetchDate { return }
 
         todaySteps = metrics.steps
         todayActiveEnergy = metrics.activeEnergy
         todayDistance = metrics.distance
         currentHeartRate = metrics.heartRate
         lastNightSleep = metrics.sleep
+        lastUpdated = fetchDate
     }
 
     // MARK: - Fetch Weekly Data

@@ -7,6 +7,7 @@
 
 import AVFoundation
 import Foundation
+import FoundationLabCore
 import OSLog
 
 #if os(iOS)
@@ -78,6 +79,7 @@ final class SpeechSynthesizer: NSObject, SpeechSynthesisService {
     private var pendingContinuation: CheckedContinuation<Void, Error>?
     private var isSynthesisInFlight = false
     private var cancellationRequested = false
+    private var audioSessionLease = UUID()
     var speakingStateHandler: ((Bool) -> Void)?
     var errorHandler: ((SpeechSynthesizerError) -> Void)?
 
@@ -155,7 +157,10 @@ final class SpeechSynthesizer: NSObject, SpeechSynthesisService {
     private func configurePlaybackSession() async -> Bool {
         #if os(iOS)
         do {
-            try await Self.activatePlaybackSession()
+            audioSessionLease = UUID()
+            try await AudioSessionLeaseCoordinator.voice.activate(audioSessionLease) {
+                try await Self.activatePlaybackSession()
+            }
             logger.debug("Configured audio session for speech synthesis playback")
             return true
         } catch {
@@ -172,7 +177,9 @@ final class SpeechSynthesizer: NSObject, SpeechSynthesisService {
         guard ifActivated else { return }
 
         do {
-            try await Self.deactivatePlaybackSession()
+            try await AudioSessionLeaseCoordinator.voice.deactivate(audioSessionLease) {
+                try await Self.deactivatePlaybackSession()
+            }?.value
             logger.debug("Deactivated speech playback session")
         } catch {
             logger.error("Failed to deactivate speech playback session: \(error.localizedDescription, privacy: .public)")

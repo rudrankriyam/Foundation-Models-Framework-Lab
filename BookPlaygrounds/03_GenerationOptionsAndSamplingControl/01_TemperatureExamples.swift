@@ -14,22 +14,22 @@ import Playgrounds
     // System default - Let Foundation Models choose optimal temperature
     let defaultOptions = GenerationOptions(temperature: nil)
 
-    let session = LanguageModelSession()
+    // Each call uses a new session, so earlier answers do not influence the next one.
     let prompt = "Describe the color blue in three words."
 
     debugPrint("Temperature 0.1 (Very Predictable)")
-    let preciseResponse = try await session.respond(to: prompt, options: preciseOptions)
+    let preciseResponse = try await LanguageModelSession().respond(to: prompt, options: preciseOptions)
     debugPrint("Response: \(preciseResponse.content)")
 
     debugPrint("Temperature 0.7 (Balanced)")
-    let balancedResponse = try await session.respond(to: prompt, options: balancedOptions)
+    let balancedResponse = try await LanguageModelSession().respond(to: prompt, options: balancedOptions)
     debugPrint("Response: \(balancedResponse.content)")
 
     debugPrint("Temperature 1.0 (Maximum Creativity)")
-    let creativeResponse = try await session.respond(to: prompt, options: creativeOptions)
+    let creativeResponse = try await LanguageModelSession().respond(to: prompt, options: creativeOptions)
     debugPrint("Response: \(creativeResponse.content)")
 
     debugPrint("System Default Temperature")
-    let defaultResponse = try await session.respond(to: prompt, options: defaultOptions)
+    let defaultResponse = try await LanguageModelSession().respond(to: prompt, options: defaultOptions)
     debugPrint("Response: \(defaultResponse.content)")
 }

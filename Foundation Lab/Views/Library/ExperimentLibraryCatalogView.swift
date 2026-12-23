@@ -171,6 +171,8 @@ private extension ExampleType {
             String(localized: "Import an image, ask the on-device model, and inspect live usage evidence")
         case .usagePerformanceTrace:
             String(localized: "Run a real streamed response and inspect its reported usage")
+        case .errorRecoveryLab:
+            String(localized: "Trigger real model errors and recover from each one")
         case .toolCallingModeLab:
             String(localized: "Run allowed, required, and disallowed modes with a local read-only tool")
         case .riskyToolConfirmation:

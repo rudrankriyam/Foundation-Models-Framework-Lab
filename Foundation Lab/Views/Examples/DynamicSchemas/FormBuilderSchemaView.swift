@@ -69,18 +69,18 @@ struct FormBuilderSchemaView: View {
         switch generationMode {
         case 0:
             do {
-                let formSchema = createFormSchemaFromDescription(formDescription)
-                let extractionSchema = try GenerationSchema(root: formSchema, dependencies: [])
+                let formSchema = try createFormSchemaFromDescription(formDescription)
+                let schemaDescription = try describeSchema(formSchema)
 
                 await executor.executeDynamicSchema(
                     prompt: "Extract form data from: \(formData)",
-                    schema: extractionSchema
+                    schema: formSchema
                 ) { content in
-                    let extractedData = formatGeneratedContent(content)
+                    let extractedData = ExtractedEmails.flagUnknown(in: formatGeneratedContent(content), source: formData)
                     return """
                     Generated Form Schema
 
-                    \(describeSchema(formSchema))
+                    \(schemaDescription)
 
                     Extracted Data
 
@@ -94,11 +94,11 @@ struct FormBuilderSchemaView: View {
 
         case 1:
             await executor.execute {
-                let formSchema = createFormSchemaFromDescription(formDescription)
+                let formSchema = try createFormSchemaFromDescription(formDescription)
                 return """
                 Generated Form Schema
 
-                \(describeSchema(formSchema))
+                \(try describeSchema(formSchema))
 
                 Use this schema to extract structured data from unstructured text.
                 """
@@ -113,7 +113,7 @@ struct FormBuilderSchemaView: View {
                     prompt: "Extract job application data from: \(formData)",
                     schema: extractionSchema
                 ) { content in
-                    let extractedData = formatGeneratedContent(content)
+                    let extractedData = ExtractedEmails.flagUnknown(in: formatGeneratedContent(content), source: formData)
                     return """
                     Job Application Schema Template
 
@@ -132,7 +132,7 @@ struct FormBuilderSchemaView: View {
         }
     }
 
-    private func createFormSchemaFromDescription(_ description: String) -> DynamicGenerationSchema {
+    private func createFormSchemaFromDescription(_ description: String) throws -> GenerationSchema {
         let lowercased = description.lowercased()
         var properties: [DynamicGenerationSchema.Property] = []
 
@@ -142,11 +142,12 @@ struct FormBuilderSchemaView: View {
         addSkillsFields(to: &properties, for: lowercased)
         addCommonFields(to: &properties)
 
-        return DynamicGenerationSchema(
+        let formSchema = DynamicGenerationSchema(
             name: "FormData",
             description: "Form data extracted from user input",
             properties: properties
         )
+        return try GenerationSchema(root: formSchema, dependencies: [])
     }
 
     private var exampleCode: String {
@@ -160,10 +161,8 @@ struct FormBuilderSchemaView: View {
                 properties.append(.init(
                     name: "email",
                     description: "Email address",
-                    schema: .init(
-                        type: String.self,
-                        guides: [.pattern(/^[\\w.-]+@[\\w.-]+\\.\\w+$/)]
-                    )
+                    schema: .init(type: String.self),
+                    isOptional: true
                 ))
             }
 
@@ -185,11 +184,20 @@ struct FormBuilderSchemaView: View {
         }
 
         // Extract data using generated schema
-        let schema = generateFormSchema(from: userDescription)
+        let schema = try GenerationSchema(
+            root: generateFormSchema(from: userDescription),
+            dependencies: []
+        )
         let response = try await session.respond(
             to: Prompt("Extract: " + formData),
-            schema: GenerationSchema(root: schema)
+            schema: schema
         )
+
+        // The model can write an address that is not in the text, so check it
+        let email = try response.content.value(String?.self, forProperty: "email")
+        if let email, !formData.contains(email) {
+            print("Not in the text: \\(email)")
+        }
         """
     }
 }

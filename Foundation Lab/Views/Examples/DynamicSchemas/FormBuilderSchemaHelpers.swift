@@ -22,11 +22,11 @@ extension FormBuilderSchemaView {
 
         if lowercased.contains("email") || lowercased.contains("contact") {
             properties.append(
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "email",
                     type: String.self,
-                    guides: [.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z] {2,}$/)],
-                    description: "Email address"
+                    description: "Email address",
+                    isOptional: true
                 )
             )
         }
@@ -36,7 +36,7 @@ extension FormBuilderSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "phone",
                     type: String.self,
-                    guides: [.pattern(/\(\d {3}\) \d {3}-\d {4}/)],
+                    guides: [.pattern(SchemaPatterns.usPhoneNumber)],
                     description: "Phone number (US format)",
                     isOptional: true
                 )
@@ -137,16 +137,16 @@ extension FormBuilderSchemaView {
                     type: String.self,
                     description: "Applicant's full name"
                 ),
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "email",
                     type: String.self,
-                    guides: [.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z] {2,}$/)],
-                    description: "Email address"
+                    description: "Email address",
+                    isOptional: true
                 ),
                 DynamicSchemaHelpers.guidedProperty(
                     "phone",
                     type: String.self,
-                    guides: [.pattern(/\(\d {3}\) \d {3}-\d {4}/)],
+                    guides: [.pattern(SchemaPatterns.usPhoneNumber)],
                     description: "Phone number",
                     isOptional: true
                 )
@@ -218,25 +218,10 @@ extension FormBuilderSchemaView {
         )
     }
 
-    func describeSchema(_ schema: DynamicGenerationSchema) -> String {
-        var description = "Schema Definition:\n"
-        description += "Fields:\n"
-
-        // Note: In a real implementation, we would need access to schema internals
-        // For now, we just show the basic info
-        description += "  [Schema details would be displayed here]\n"
-
-        return description
-    }
-
-    func getPattern(from schema: DynamicGenerationSchema) -> String? {
-        // This is a simplified version - in real implementation would need to inspect schema internals
-        return nil
-    }
-
-    func getRange(from schema: DynamicGenerationSchema) -> (Any?, Any?)? {
-        // This is a simplified version - in real implementation would need to inspect schema internals
-        return nil
+    func describeSchema(_ schema: GenerationSchema) throws -> String {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        return String(data: try encoder.encode(schema), encoding: .utf8) ?? String(localized: "Unable to format")
     }
 
     func formatGeneratedContent(_ content: GeneratedContent) -> String {

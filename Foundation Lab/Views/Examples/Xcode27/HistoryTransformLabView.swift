@@ -125,6 +125,8 @@ private struct TranscriptEntrySample: Identifiable {
 
     static let original = [
         TranscriptEntrySample(id: "instructions", role: "System", text: "You are a travel planning assistant.", tokens: 120),
+        TranscriptEntrySample(id: "first-request", role: "User", text: "Which season suits a city break?", tokens: 70),
+        TranscriptEntrySample(id: "first-response", role: "Assistant", text: "Spring is mild and less crowded.", tokens: 150),
         TranscriptEntrySample(id: "request", role: "User", text: "Plan a weekend trip under $600.", tokens: 80),
         TranscriptEntrySample(
             id: "search-output",
@@ -175,9 +177,11 @@ private enum HistoryTransformExample: String, CaseIterable, Identifiable {
     var entries: [TranscriptEntrySample] {
         switch self {
         case .trim:
-            return Array(TranscriptEntrySample.original.suffix(3))
+            let turnStarts = TranscriptEntrySample.original.indices.filter { TranscriptEntrySample.original[$0].role == "User" }
+            guard let start = turnStarts.suffix(2).first else { return TranscriptEntrySample.original }
+            return TranscriptEntrySample.original[..<start].filter { $0.role == "System" } + TranscriptEntrySample.original[start...]
         case .summarize:
-            return [
+            return TranscriptEntrySample.original.filter { $0.role == "System" } + [
                 TranscriptEntrySample(
                     id: "summary",
                     role: "Memory",
@@ -243,7 +247,17 @@ private enum HistoryTransformExample: String, CaseIterable, Identifiable {
                     Search1WebSearchTool()
                 }
                 .historyTransform { entries in
-                    Array(entries.suffix(3))
+                    // Runs before every model call, including the one after a tool call.
+                    // Cut at a prompt so each kept turn stays whole.
+                    let turnStarts = entries.indices.filter { index in
+                        if case .prompt = entries[index] { true } else { false }
+                    }
+                    guard let start = turnStarts.suffix(2).first else { return entries }
+                    // The instructions entry also carries the tools, so always keep it.
+                    let instructions = entries[..<start].filter { entry in
+                        if case .instructions = entry { true } else { false }
+                    }
+                    return instructions + entries[start...]
                 }
             }
             """
@@ -265,7 +279,17 @@ private enum HistoryTransformExample: String, CaseIterable, Identifiable {
                 Search1WebSearchTool()
             }
             .historyTransform { entries in
-                [summary] + entries.suffix(1)
+                // Runs before every model call, including the one after a tool call,
+                // so keep everything from the latest prompt onward.
+                let turnStart = entries.lastIndex { entry in
+                    if case .prompt = entry { true } else { false }
+                }
+                guard let turnStart else { return entries }
+                // The instructions entry also carries the tools, so always keep it.
+                let instructions = entries[..<turnStart].filter { entry in
+                    if case .instructions = entry { true } else { false }
+                }
+                return instructions + [summary] + entries[turnStart...]
             }
             """
         case .spotlight:

@@ -39,7 +39,7 @@ Foundation Lab has three primary destinations:
 
 | Destination | Purpose |
 | --- | --- |
-| Library | Browse 18 editable recipes, 14 guided labs, three workshops, and saved experiments. |
+| Library | Browse 18 editable recipes, five guided labs, three workshops, and saved experiments. |
 | Playground | Edit prompts and instructions, configure the model and tools, stream responses, use voice input, save experiments, and export Swift. |
 | Runs | Inspect persisted run status, configuration, transcript events, tool calls, timing, and token usage. |
 
@@ -135,6 +135,7 @@ When built with Xcode 27, Foundation Lab also demonstrates:
 - Dynamic profiles and reasoning controls
 - Transcript inspection and history transforms
 - Context-budget visualization
+- Recovery from the OS 27 error types
 - Custom model executors, including a video-capable provider bridge
 
 The image-input probe under [`Tools/ImageInputProbe`](Tools/ImageInputProbe)
