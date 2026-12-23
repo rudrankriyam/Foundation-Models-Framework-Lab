@@ -37,7 +37,8 @@ struct HealthDataTool: Tool {
         }
 
         let healthManager = await MainActor.run { HealthDataManager.shared }
-        let refreshFlag = arguments.refreshFromHealthKit ?? false
+        let hasValuesForToday = await healthManager.hasValuesForToday
+        let refreshFlag = arguments.refreshFromHealthKit == true || !hasValuesForToday
 
         switch dataType.lowercased() {
         case "today":
@@ -99,7 +100,8 @@ private extension HealthDataTool {
                 healthManager.todayActiveEnergy,
                 healthManager.todayDistance,
                 healthManager.currentHeartRate,
-                healthManager.lastNightSleep
+                healthManager.lastNightSleep,
+                healthManager.lastUpdated
             )
         }
         let metricsJSON = """
@@ -135,7 +137,7 @@ private extension HealthDataTool {
             "status": status,
             "dataType": "today",
             "metrics": metricsJSON,
-            "timestamp": ISO8601DateFormatter().string(from: Date()),
+            "timestamp": timestamp(metricValues.5),
             "message": message
         ])
     }
@@ -199,29 +201,17 @@ private extension HealthDataTool {
             }
         }
 
-        let value: Double? = await MainActor.run {
-            switch type {
-            case .steps:
-                return healthManager.todaySteps
-            case .heartRate:
-                return healthManager.currentHeartRate
-            case .sleep:
-                return healthManager.lastNightSleep
-            case .activeEnergy:
-                return healthManager.todayActiveEnergy
-            case .distance:
-                return healthManager.todayDistance
-            default:
-                return nil
-            }
+        let (value, lastUpdated) = await MainActor.run {
+            (healthManager.currentMetrics[type], healthManager.lastUpdated)
         }
+        let updatedAt = timestamp(lastUpdated)
 
         guard let value else {
             return GeneratedContent(properties: [
                 "status": "unavailable",
                 "metric": type.rawValue,
                 "unit": type.defaultUnit,
-                "timestamp": ISO8601DateFormatter().string(from: Date()),
+                "timestamp": updatedAt,
                 "message": "No readable \(type.rawValue) measurement was returned"
             ])
         }
@@ -232,7 +222,7 @@ private extension HealthDataTool {
             "value": value,
             "unit": type.defaultUnit,
             "icon": type.icon,
-            "timestamp": ISO8601DateFormatter().string(from: Date()),
+            "timestamp": updatedAt,
             "message": "\(type.rawValue): \(formatValue(value, for: type))"
         ])
     }
@@ -250,6 +240,10 @@ private extension HealthDataTool {
         default:
             return value.formatted(.number.precision(.fractionLength(1)))
         }
+    }
+
+    nonisolated private func timestamp(_ date: Date?) -> String {
+        ISO8601DateFormatter().string(from: date ?? Date())
     }
 
     nonisolated private func jsonNumber(_ value: Double?) -> String {
