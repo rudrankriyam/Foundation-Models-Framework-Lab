@@ -80,7 +80,15 @@ struct SchemaCheck {
             // A part of an address or a number is not the whole one.
             ("email", "park@example.com", contactTexts[1].text, false),
             ("phone", "7946 0958", contactTexts[0].text, false),
-            ("phone", "03-1234-567", contactTexts[4].text, false)
+            ("phone", "03-1234-567", contactTexts[4].text, false),
+            ("email", "", contactTexts[5].text, true),
+            ("email", " ada.park@example.com ", contactTexts[1].text, true),
+            ("email", "ada@example.com", "Write to 'ada@example.com'.", true),
+            ("email", "ada@example.com", "\u{201C}ada@example.com\u{201D}", true),
+            ("email", "ada@example.com", "\u{30E1}\u{30FC}\u{30EB}\u{FF1A}ada@example.com\u{3002}", true),
+            ("email", "ada@example.com", "\u{300C}ada\u{FF20}example.com\u{300D}\u{3067}\u{3059}", true),
+            ("phone", "03-1234-5678", "\u{96FB}\u{8A71}\u{FF1A}\u{FF08}03\u{FF09}1234-5678\u{3002}", true),
+            ("phone", "555-123-4567", "Call me (555-123-4567).", true)
         ]
         for (text, email, phone) in contactTexts {
             samples.append(("email", "someone@example.com", text, false))
