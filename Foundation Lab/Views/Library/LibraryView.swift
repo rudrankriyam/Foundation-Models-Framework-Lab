@@ -34,7 +34,7 @@ struct LibraryView: View {
             text: $searchText,
             prompt: "Search Library"
         )
-#if os(iOS)
+#if !os(macOS)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 SettingsToolbarButton(isPresented: $showsSettings)
