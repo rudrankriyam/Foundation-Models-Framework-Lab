@@ -36,11 +36,14 @@ nonisolated enum ExtractedContactDetails {
         let address = /[\p{Latin}\d_][\p{Latin}\d._%+'-]*@[\p{Latin}\d.-]+\.\p{Latin}{2,}/
         let addresses = Set(source.matches(of: address).map { $0.output.lowercased() })
         let numbers = phoneNumbers(in: source)
+        let numbersWithExtension = phoneNumbersWithExtension(in: source)
 
         return values(for: "email", in: object).filter { !addresses.contains(halfwidth($0).lowercased()) }
             + values(for: "phone", in: object).filter {
                 let number = halfwidth($0)
-                return number.contains(where: \.isLetter) || !numbers.contains(digits(in: number))
+                return number.contains(where: \.isLetter)
+                    ? !numbersWithExtension.contains(normalized(number))
+                    : !numbers.contains(digits(in: number))
             }
     }
 
@@ -48,6 +51,18 @@ nonisolated enum ExtractedContactDetails {
     private static func phoneNumbers(in source: String) -> Set<String> {
         Set((source.matches(of: /[+(]*\d[\d ().\/-]*\d/) + source.matches(of: /\d+(?:[.-]\d+){2,}/))
             .map { digits(in: String($0.output)) })
+    }
+
+    /// These are compared as written, so an extension that the model made up does not pass.
+    private static func phoneNumbersWithExtension(in source: String) -> Set<String> {
+        let pattern = /[+(]*\d[\d ().\/-]*\d,?\s*(?:extension|ext\.?|x)\s*\d+\b/.ignoresCase()
+        let afterAnotherNumber = /\d+(?:[.-]\d+){2,},?\s*(?:extension|ext\.?|x)\s*\d+\b/.ignoresCase()
+        return Set((source.matches(of: pattern) + source.matches(of: afterAnotherNumber))
+            .map { normalized(String($0.output)) })
+    }
+
+    private static func normalized(_ number: String) -> String {
+        number.lowercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
     /// Japanese, Chinese, and Korean text can use full-width letters, digits, and punctuation, and
