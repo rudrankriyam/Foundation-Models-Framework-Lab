@@ -52548,13 +52548,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérification de l'assurance-chômage"
+            "value" : "Audit de l’interface"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controllo dell'assicurazione disoccupazione"
+            "value" : "Verifica dell’interfaccia"
           }
         },
         "ja" : {
@@ -52572,7 +52572,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Audição da UI"
+            "value" : "Auditoria da interface"
           }
         },
         "zh-Hans" : {
@@ -61206,13 +61206,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本日発売"
+            "value" : "今日利用可能"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘부터 이용 가능"
+            "value" : "오늘 사용 가능"
           }
         },
         "pt-BR" : {
@@ -61224,13 +61224,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今日上市"
+            "value" : "今天可用"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今日上市"
+            "value" : "今天可用"
           }
         }
       }
@@ -61270,13 +61270,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本日発売"
+            "value" : "今日利用可能"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘부터 이용 가능"
+            "value" : "오늘 사용 가능"
           }
         },
         "pt-BR" : {
@@ -61288,13 +61288,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今天上市"
+            "value" : "今天可用"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今天上市"
+            "value" : "今天可用"
           }
         }
       }
@@ -63052,7 +63052,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rufen Sie · %@ an"
+            "value" : "Aufruf · %@"
           }
         },
         "en" : {
@@ -63064,7 +63064,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Llamar · %@"
+            "value" : "Llamada · %@"
           }
         },
         "fr" : {
@@ -63076,37 +63076,37 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chiama · %@"
+            "value" : "Chiamata · %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "電話 · %@"
+            "value" : "呼び出し · %@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "전화 · %@"
+            "value" : "호출 · %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ligar · %@"
+            "value" : "Chamada · %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "致电·%@"
+            "value" : "调用 · %@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "致電·%@"
+            "value" : "呼叫 · %@"
           }
         }
       }
@@ -63500,7 +63500,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wählen Sie Bild"
+            "value" : "Bild auswählen"
           }
         },
         "en" : {
@@ -66701,7 +66701,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dokumentieren Sie Fragen und Antworten"
+            "value" : "Fragen und Antworten zu Dokumenten"
           }
         },
         "en" : {
@@ -66719,7 +66719,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Document de questions et réponses"
+            "value" : "Questions-réponses sur un document"
           }
         },
         "it" : {
@@ -67277,7 +67277,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betreten Sie eine Küche"
+            "value" : "Geben Sie eine Küchenrichtung ein"
           }
         },
         "en" : {
@@ -67289,19 +67289,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingrese una cocina"
+            "value" : "Ingrese un tipo de cocina"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entrez une cuisine"
+            "value" : "Indiquez un type de cuisine"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci una cucina"
+            "value" : "Inserisci un tipo di cucina"
           }
         },
         "ja" : {
@@ -73293,7 +73293,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bearbeiten Sie weiter"
+            "value" : "Weiter bearbeiten"
           }
         },
         "en" : {
@@ -73305,7 +73305,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sigue editando"
+            "value" : "Seguir editando"
           }
         },
         "fr" : {
@@ -73329,13 +73329,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "계속 편집하세요"
+            "value" : "계속 편집"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continue editando"
+            "value" : "Continuar editando"
           }
         },
         "zh-Hans" : {
@@ -73369,13 +73369,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sigue trabajando"
+            "value" : "Seguir trabajando"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continuez à travailler"
+            "value" : "Continuer"
           }
         },
         "it" : {
@@ -73387,19 +73387,19 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "働き続けてください"
+            "value" : "作業を続ける"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "계속 일하세요"
+            "value" : "계속 작업"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continue trabalhando"
+            "value" : "Continuar trabalhando"
           }
         },
         "zh-Hans" : {
