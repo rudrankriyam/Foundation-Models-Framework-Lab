@@ -9,7 +9,8 @@ import SwiftUI
 struct LocaleSupportSection: View {
     @State private var identifier = Locale.current.identifier
 
-    private let identifiers = [Locale.current.identifier]
+    // Kept with the selection, so a new current locale cannot remove the selected row.
+    @State private var identifiers = [Locale.current.identifier]
         + ["en_GB", "fr_CA", "pt_BR", "da_DK", "hi_IN", "ar_SA", "sw_KE"].filter { $0 != Locale.current.identifier }
 
     var body: some View {
@@ -55,8 +56,13 @@ struct LocaleSupportSection: View {
         """
         import FoundationModels
 
-        // Uses the person's current locale unless you pass another one.
-        if SystemLanguageModel.default.supportsLocale() {
+        let model = SystemLanguageModel.default
+
+        // The model can support a locale and still be unavailable, for example while it downloads.
+        if !model.isAvailable {
+            print("The model is not available right now.")
+        } else if model.supportsLocale() {
+            // Uses the person's current locale unless you pass another one.
             let session = LanguageModelSession()
             let response = try await session.respond(to: "Suggest a weekend trip.")
             print(response.content)

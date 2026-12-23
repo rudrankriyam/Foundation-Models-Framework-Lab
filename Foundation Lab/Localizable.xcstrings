@@ -16272,71 +16272,6 @@
         }
       }
     },
-    "Phase" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phase"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phase"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fase"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phase"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fase"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フェーズ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "단계"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fase"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "阶段"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "階段"
-          }
-        }
-      }
-    },
     "Navigate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -23660,7 +23595,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Tools für Text und Barcodes fehlen im Simulator-SDK, daher läuft dies ohne sie. Probiere sie auf einem Gerät aus."
+            "value" : "Die Tools für Text und Barcodes fehlen im Simulator-SDK, daher läuft dies ohne sie. Probieren Sie sie auf einem Gerät aus."
           }
         },
         "en" : {
@@ -23672,13 +23607,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las herramientas de texto y códigos de barras no están en el SDK del simulador, así que esto se ejecuta sin ellas. Pruébalas en un dispositivo."
+            "value" : "Las herramientas de texto y códigos de barras no están en el SDK del simulador, así que esto se ejecuta sin ellas. Pruébelas en un dispositivo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les outils de texte et de codes-barres ne sont pas dans le SDK du simulateur ; l'exécution se fait donc sans eux. Essaie-les sur un appareil."
+            "value" : "Les outils de texte et de codes-barres ne sont pas dans le SDK du simulateur ; l’exécution se fait donc sans eux. Essayez-les sur un appareil."
           }
         },
         "it" : {
@@ -23788,7 +23723,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lies den Text und alle Barcodes oder QR-Codes in diesem Bild."
+            "value" : "Lesen Sie den Text und alle Barcodes oder QR-Codes in diesem Bild."
           }
         },
         "en" : {
@@ -23800,13 +23735,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lee el texto y los códigos de barras o códigos QR de esta imagen."
+            "value" : "Lea el texto y los códigos de barras o códigos QR de esta imagen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lis le texte et les codes-barres ou codes QR de cette image."
+            "value" : "Lisez le texte et les codes-barres ou codes QR de cette image."
           }
         },
         "it" : {
@@ -46954,70 +46889,6 @@
         }
       }
     },
-    "Size" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Größe"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Size"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tamaño"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taille"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dimensione"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サイズ:"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "크기"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tamanho"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "大小"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "大小"
-          }
-        }
-      }
-    },
     "Sleep" : {
       "localizations" : {
         "de" : {
@@ -50989,66 +50860,66 @@
         }
       }
     },
-    "This request can trigger exceededContextWindowSize. Choose an app policy that reduces history before calling respond." : {
+    "This request can throw contextSizeExceeded. Choose an app policy that reduces history before calling respond." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Anfrage kann auslösen exceededContextWindowSizeWählen Sie eine App-Richtlinie, die den Verlauf reduziert, bevor Sie antworten."
+            "value" : "Diese Anfrage kann contextSizeExceeded auslösen. Wählen Sie eine App-Richtlinie, die den Verlauf kürzt, bevor Sie respond aufrufen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This request can trigger exceededContextWindowSize. Choose an app policy that reduces history before calling respond."
+            "value" : "This request can throw contextSizeExceeded. Choose an app policy that reduces history before calling respond."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta solicitud puede desencadenar exceededContextWindowSize. Elige una política de aplicación que reduzca la historia antes de llamar a responder."
+            "value" : "Esta solicitud puede generar contextSizeExceeded. Elija una política de la app que reduzca el historial antes de llamar a respond."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette requête peut déclencher exceededContextWindowSize. Choisissez une politique d'application qui réduit l'historique avant d'appeler répondre."
+            "value" : "Cette requête peut déclencher contextSizeExceeded. Choisissez une politique d’app qui réduit l’historique avant d’appeler respond."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questa richiesta può essere attivata exceededContextWindowSize. Scegli una politica app che riduce la storia prima di chiamare rispondere."
+            "value" : "Questa richiesta può generare contextSizeExceeded. Scegli una policy dell’app che riduca la cronologia prima di chiamare respond."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リクエストをトリガーできます exceededContextWindowSize. 応答を呼び出す前に履歴を減らすアプリポリシーを選択します。"
+            "value" : "このリクエストは contextSizeExceeded をスローする可能性があります。respond を呼び出す前に、履歴を減らすアプリポリシーを選択してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 요청은 트리거 할 수 있습니다. exceededContextWindowSize. 응답을 호출하기 전에 역사를 줄이는 앱 정책을 선택하십시오."
+            "value" : "이 요청은 contextSizeExceeded 오류를 발생시킬 수 있습니다. respond를 호출하기 전에 기록을 줄이는 앱 정책을 선택하세요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este pedido pode desencadear exceededContextWindowSizeEscolha uma política de aplicativo que reduz o histórico antes de ligar."
+            "value" : "Esta solicitação pode gerar contextSizeExceeded. Escolha uma política do app que reduza o histórico antes de chamar respond."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此请求可触发 exceededContextWindowSize。在调用响应前选择减少历史的应用政策。"
+            "value" : "此请求可能会抛出 contextSizeExceeded。请在调用 respond 之前选择可减少历史记录的 App 策略。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此要求可以啟動 exceededContextWindowSize。在呼叫回覆前, 選擇減少歷史的應用程式 。"
+            "value" : "此要求可能會擲出 contextSizeExceeded。請在呼叫 respond 之前選擇可減少歷史記錄的 App 策略。"
           }
         }
       }
@@ -79492,70 +79363,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "結果已複製到剪貼簿"
-          }
-        }
-      }
-    },
-    "Results" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ergebnisse"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Results"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resultados"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Résultats"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Risultati"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "結果"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "결과"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resultados"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "结果"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "結果"
           }
         }
       }
