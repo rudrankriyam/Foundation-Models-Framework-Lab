@@ -13,8 +13,11 @@ struct HealthDashboardView: View {
     @State private var isLoading = true
     @State private var loadErrorMessage: String?
     @State private var healthDataManager = HealthDataManager.shared
+    @Environment(\.scenePhase) private var scenePhase
 
-    @State private var todayMetrics: [MetricType: Double] = [:]
+    private var todayMetrics: [MetricType: Double] {
+        healthDataManager.currentMetrics
+    }
 
     var body: some View {
         ScrollView {
@@ -67,6 +70,16 @@ struct HealthDashboardView: View {
         }
         .refreshable {
             await loadHealthData()
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)
+        ) { _ in
+            reloadIfDayChanged()
+        }
+        .onChange(of: scenePhase) { _, newValue in
+            if newValue == .active {
+                reloadIfDayChanged()
+            }
         }
     }
 
@@ -125,6 +138,13 @@ private extension HealthDashboardView {
 
 @MainActor
 private extension HealthDashboardView {
+    func reloadIfDayChanged() {
+        guard !isLoading, healthDataManager.lastUpdated != nil, !healthDataManager.hasValuesForToday else { return }
+        Task {
+            await loadHealthData()
+        }
+    }
+
     func loadHealthData() async {
         isLoading = true
         loadErrorMessage = nil
@@ -150,8 +170,6 @@ private extension HealthDashboardView {
             isLoading = false
             return
         }
-
-        todayMetrics = healthDataManager.currentMetrics
 
         isLoading = false
     }
