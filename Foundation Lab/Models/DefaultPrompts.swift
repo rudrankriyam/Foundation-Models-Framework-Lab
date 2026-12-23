@@ -258,33 +258,6 @@ let summary = response.content
 """
   }
 
-  static func creativeWritingCode(prompt: String, instructions: String? = nil) -> String {
-    var code = "import FoundationModels\n\n"
-    code += "// Uses StoryOutline struct from DataModels.swift\n"
-    let escapedPrompt = codeEscaped(prompt)
-
-    if let instructions = instructions, !instructions.isEmpty {
-      let escapedInstructions = codeEscaped(instructions)
-      code += "// Create session with creative writing instructions\n"
-      code += "let session = LanguageModelSession(\n"
-      code += "    instructions: Instructions(\"\(escapedInstructions)\")\n"
-      code += ")\n\n"
-    } else {
-      code += "let session = LanguageModelSession()\n\n"
-    }
-
-    code += "let response = try await session.respond(\n"
-    code += "    to: \"\(escapedPrompt)\",\n"
-    code += "    generating: StoryOutline.self\n"
-    code += ")\n\n"
-    code += "let story = response.content\n"
-    code += "print(\"Title: \\(story.title)\")\n"
-    code += "print(\"Genre: \\(story.genre)\")\n"
-    code += "print(\"Themes: \\(story.themes.joined(separator: \", \"))\")"
-
-    return code
-  }
-
   static let modelAvailabilityCode = """
 import FoundationModelsKit
 
