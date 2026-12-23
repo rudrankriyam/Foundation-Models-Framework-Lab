@@ -12,14 +12,16 @@ interface reference below is refreshed from the Xcode 27.3 beta SDK.
 Compared with Xcode 27.2 beta (build `27B5019j`), the last interface recorded
 here:
 
-- Foundation Models comes to tvOS. Declarations previously marked
-  `@available(tvOS, unavailable)` now carry `tvOS 27.0`, matching their watchOS
-  floor. `SystemLanguageModel`, its availability, use cases, guardrails, and
-  executor, plus `LanguageModelSession.init(model:dynamicInstructions:history:)`
-  and `GenerationError.Refusal.explanationStream`, are available from
-  `tvOS 27.3`. `PrivateCloudComputeLanguageModel`, `SystemLanguageModel.Adapter`,
-  image attachments, and the deprecated `source`-based and `sampling:` initializers
-  stay unavailable on tvOS.
+- Foundation Models comes to tvOS, without a built-in model. Most declarations
+  now carry a tvOS version equal to their watchOS version, `tvOS 27.0` for most of
+  them. That includes image attachments made from a `CGImage`, `CIImage`,
+  `CVPixelBuffer`, or image URL. These stay unavailable on tvOS:
+  `SystemLanguageModel` with its adapters and the session initializers that
+  default to it, `PrivateCloudComputeLanguageModel`, `Attachment(UIImage)`, and the
+  deprecated `GenerationError` and `sampling:` API. The deprecated `source` members
+  of `StructuredSegment` are not in the tvOS interface. A tvOS app has to supply
+  its own `LanguageModel`. The 27.3 beta listed `SystemLanguageModel` as available
+  from `tvOS 27.3`; the released SDK (build `27C47`) marks it unavailable.
 - `LanguageModelSession.SessionState` and `LanguageModelSession.SessionBinding`
   are new property wrappers. `@SessionState` owns mutable state for a session's
   lifetime; its projected value is a `SessionBinding` that child dynamic
@@ -235,8 +237,7 @@ extension SystemLanguageModel: LanguageModel {
     public var capabilities: LanguageModelCapabilities { get }
 }
 
-@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
-@available(tvOS, unavailable)
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, tvOS 27.0, *)
 public protocol LanguageModel: Sendable {
     associatedtype Executor: LanguageModelExecutor where Self == Self.Executor.Model
 
@@ -284,8 +285,7 @@ public struct EmptyDynamicInstructions: DynamicInstructions, Sendable
 ### Image attachments and generated image references
 
 ```swift
-@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
-@available(tvOS, unavailable)
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, tvOS 27.0, *)
 public struct Attachment<Content> where Content: AttachmentContent {
     public func label(_ label: String) -> Attachment<Content>
 }
@@ -450,7 +450,7 @@ Xcode 27 ships additional Foundation Models bridge frameworks:
 
 ### Platform availability
 
-Many Foundation Models prompting, schema, transcript, tool, feedback, and dynamic generation types include `watchOS 27.0` availability. As of Xcode 27.3, they also include `tvOS 27.0`, and `SystemLanguageModel` is available from `tvOS 27.3`. Private Cloud Compute, adapters, and image attachments remain unavailable on tvOS.
+Many Foundation Models prompting, schema, transcript, tool, feedback, and dynamic generation types include `watchOS 27.0` availability. As of Xcode 27.3, they also include `tvOS 27.0`, including image attachments, but `SystemLanguageModel`, its adapters, Private Cloud Compute, and `Attachment(UIImage)` are unavailable on tvOS.
 
 ## Raw Swift Interface Reference
 
@@ -4583,7 +4583,8 @@ extension LanguageModelSession {
     }
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension LanguageModelSession {
 
@@ -4925,7 +4926,7 @@ extension LanguageModelSession {
     /// - Parameters:
     ///   - dynamicInstructions: The instructions to use for this session.
     ///   - history: Transcript entries without the initial instructions, since that's defined by the profile.
-    @available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+    @available(iOS 27.0, macOS 27.0, watchOS 27.0, tvOS 27.0, *) // The default model is not available on watchOS or tvOS.
     public convenience init(model: some LanguageModel = SystemLanguageModel.default, dynamicInstructions: sending some DynamicInstructions, history: some Collection<Transcript.Entry> = [])
 
     /// The values of the session's managed properties.
@@ -6564,19 +6565,19 @@ extension LanguageModelSession.ResponseStream {
     }
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
 @available(watchOS, unavailable)
 @available(tvOS, unavailable)
 extension LanguageModelSession.GenerationError.Refusal {
 
     /// An explanation for why the model refused to respond.
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
     @available(watchOS, unavailable)
     @available(tvOS, unavailable)
     nonisolated(nonsending) public var explanation: LanguageModelSession.Response<String> { get async throws }
 
     /// A stream containing an explanation about why the model refused to respond.
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
     @available(watchOS, unavailable)
     @available(tvOS, unavailable)
     public var explanationStream: LanguageModelSession.ResponseStream<String> { get }
@@ -7347,14 +7348,16 @@ extension SessionPropertyValues : nonisolated Observable {
 ///     }
 /// }
 /// ```
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 final public class SystemLanguageModel : Sendable {
 
     @objc deinit
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
@@ -7365,12 +7368,14 @@ extension SystemLanguageModel {
     final public var isAvailable: Bool { get }
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
     /// A type that represents the use case for prompting.
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
+    @available(tvOS, unavailable)
     public struct UseCase : Sendable, Equatable {
 
         /// A use case for general prompting.
@@ -7398,12 +7403,14 @@ extension SystemLanguageModel {
     }
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel : nonisolated Observable {
 }
 
-@available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+@available(iOS 27.0, macOS 27.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel : LanguageModel {
 
@@ -7419,7 +7426,8 @@ extension SystemLanguageModel : LanguageModel {
     final public var executorConfiguration: SystemLanguageModel.Executor.Configuration { get }
 }
 
-@available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+@available(iOS 27.0, macOS 27.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
@@ -7453,23 +7461,27 @@ extension SystemLanguageModel {
     }
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
     /// A set of controls that flag sensitive content from model input and output.
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
+    @available(tvOS, unavailable)
     public struct Guardrails : Sendable {
     }
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
     /// The availability status for a specific system language model.
     /// - SeeAlso: ``SystemLanguageModel/availability``
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
+    @available(tvOS, unavailable)
     @frozen public enum Availability : Equatable, Sendable {
 
         /// The system is ready to make requests.
@@ -7490,7 +7502,8 @@ extension SystemLanguageModel {
     }
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
@@ -7499,17 +7512,20 @@ extension SystemLanguageModel {
     /// The base model is a generic model that is useful for a
     /// wide variety of applications, but is not specialized to
     /// any particular use case.
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
+    @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     public static var `default`: SystemLanguageModel { get }
 
     /// Creates a system language model instance for a specific use case.
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
+    @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     public convenience init(useCase: SystemLanguageModel.UseCase = .general, guardrails: SystemLanguageModel.Guardrails = Guardrails.default)
 
     /// Creates the base version of the model with an adapter.
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
+    @available(tvOS, unavailable)
     @available(iOS, obsoleted: 27.0)
     @available(macOS, obsoleted: 27.0)
     @available(visionOS, obsoleted: 27.0)
@@ -7530,7 +7546,8 @@ extension SystemLanguageModel {
     final public func supportsLocale(_ locale: Locale = Locale.current) -> Bool
 }
 
-@available(iOS 26.4, macOS 26.4, tvOS 27.3, *)
+@available(iOS 26.4, macOS 26.4, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
@@ -7538,7 +7555,8 @@ extension SystemLanguageModel {
     ///
     /// - Parameter prompt: The prompt to calculate the token count for.
     /// - Returns: The token count for the prompt.
-    @available(iOS 26.4, macOS 26.4, tvOS 27.3, *)
+    @available(iOS 26.4, macOS 26.4, *)
+    @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     nonisolated(nonsending) final public func tokenCount(for prompt: some PromptRepresentable) async throws -> Int
 
@@ -7546,7 +7564,8 @@ extension SystemLanguageModel {
     ///
     /// - Parameter instructions: The instructions to calculate the token count for.
     /// - Returns: The token count for the instructions.
-    @available(iOS 26.4, macOS 26.4, tvOS 27.3, *)
+    @available(iOS 26.4, macOS 26.4, *)
+    @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     nonisolated(nonsending) final public func tokenCount(for instructions: Instructions) async throws -> Int
 
@@ -7554,7 +7573,8 @@ extension SystemLanguageModel {
     ///
     /// - Parameter tools: An array of tools to calculate the token count for.
     /// - Returns: The token count for the tools.
-    @available(iOS 26.4, macOS 26.4, tvOS 27.3, *)
+    @available(iOS 26.4, macOS 26.4, *)
+    @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     nonisolated(nonsending) final public func tokenCount(for tools: [any Tool]) async throws -> Int
 
@@ -7562,7 +7582,8 @@ extension SystemLanguageModel {
     ///
     /// - Parameter schema: The schema to calculate the token count for.
     /// - Returns: The token count for the schema.
-    @available(iOS 26.4, macOS 26.4, tvOS 27.3, *)
+    @available(iOS 26.4, macOS 26.4, *)
+    @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     nonisolated(nonsending) final public func tokenCount(for schema: GenerationSchema) async throws -> Int
 
@@ -7570,12 +7591,14 @@ extension SystemLanguageModel {
     ///
     /// - Parameter transcriptEntries: A collection of transcript entries to calculate the token count for.
     /// - Returns: The token count for the transcript.
-    @available(iOS 26.4, macOS 26.4, tvOS 27.3, *)
+    @available(iOS 26.4, macOS 26.4, *)
+    @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     nonisolated(nonsending) final public func tokenCount(for transcriptEntries: some Collection<Transcript.Entry>) async throws -> Int
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
@@ -7586,12 +7609,14 @@ extension SystemLanguageModel {
     ///
     /// - Returns: The context size, in tokens.
     /// - Throws: An error if the context size cannot be determined. Typically this is due to the model not being available or Apple Intelligence is disabled.
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
+    @available(tvOS, unavailable)
     @backDeployed(before: iOS 26.4, macOS 26.4, visionOS 26.4)
     final public var contextSize: Int { get }
 }
 
-@available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+@available(iOS 27.0, macOS 27.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
@@ -7599,7 +7624,8 @@ extension SystemLanguageModel {
     final public var variant: SystemLanguageModel.Variant { get }
 }
 
-@available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+@available(iOS 27.0, macOS 27.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
@@ -7666,7 +7692,8 @@ extension SystemLanguageModel {
     }
 }
 
-@available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+@available(iOS 27.0, macOS 27.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel {
 
@@ -7703,7 +7730,8 @@ extension SystemLanguageModel {
     }
 }
 
-@available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+@available(iOS 27.0, macOS 27.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel.Executor {
 
@@ -7749,7 +7777,8 @@ extension SystemLanguageModel.Executor {
     }
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel.Guardrails {
 
@@ -7775,12 +7804,14 @@ extension SystemLanguageModel.Guardrails {
     public static let permissiveContentTransformations: SystemLanguageModel.Guardrails
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel.Availability {
 
     /// The reason the system language model is unavailable.
-    @available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+    @available(iOS 26.0, macOS 26.0, *)
+    @available(tvOS, unavailable)
     public enum UnavailableReason : Equatable, Sendable {
 
         /// The device does not support Apple Intelligence.
@@ -7834,7 +7865,8 @@ extension SystemLanguageModel.Availability {
     }
 }
 
-@available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+@available(iOS 27.0, macOS 27.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel.Variant {
 
@@ -7940,7 +7972,8 @@ extension SystemLanguageModel.Adapter {
     }
 }
 
-@available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+@available(iOS 27.0, macOS 27.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel.Error : CustomDebugStringConvertible {
 
@@ -7970,7 +8003,8 @@ extension SystemLanguageModel.Error : CustomDebugStringConvertible {
     public var debugDescription: String { get }
 }
 
-@available(iOS 27.0, macOS 27.0, tvOS 27.3, *)
+@available(iOS 27.0, macOS 27.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel.Error {
 
@@ -7986,7 +8020,8 @@ extension SystemLanguageModel.Error {
     }
 }
 
-@available(iOS 26.0, macOS 26.0, tvOS 27.3, *)
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
 @available(watchOS, unavailable)
 extension SystemLanguageModel.Availability.UnavailableReason : Hashable {
 }

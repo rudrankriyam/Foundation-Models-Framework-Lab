@@ -170,7 +170,7 @@ private extension RunSchemaExampleUseCase {
             ]
         )
         return NamedSchema(
-            schema: try GenerationSchema(root: productSchema, dependencies: [specsSchema]),
+            schema: try GenerationSchema(root: productSchema, dependencies: []),
             name: "Product"
         )
     }
@@ -250,7 +250,7 @@ private extension RunSchemaExampleUseCase {
                 minimumElements: minimumElements,
                 maximumElements: maximumElements
             )
-            return try GenerationSchema(root: arraySchema, dependencies: [todoItemSchema])
+            return try GenerationSchema(root: arraySchema, dependencies: [])
         case 1:
             let ingredientSchema = DynamicGenerationSchema(
                 name: "Ingredient",
@@ -265,7 +265,7 @@ private extension RunSchemaExampleUseCase {
                 minimumElements: minimumElements,
                 maximumElements: maximumElements
             )
-            return try GenerationSchema(root: arraySchema, dependencies: [ingredientSchema])
+            return try GenerationSchema(root: arraySchema, dependencies: [])
         default:
             let stringSchema = DynamicGenerationSchema(type: String.self)
             let arraySchema = DynamicGenerationSchema(
@@ -369,7 +369,7 @@ private extension RunSchemaExampleUseCase {
         """
 
         return SchemaExecutionPlan(
-            schema: try GenerationSchema(root: resultSchema, dependencies: [enumSchema]),
+            schema: try GenerationSchema(root: resultSchema, dependencies: []),
             prompt: prompt,
             formatter: { content in
                 formattedEnumOutput(
