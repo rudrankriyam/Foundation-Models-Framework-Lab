@@ -85,7 +85,7 @@ struct RunDetailView: View {
     }
 
     private func loadConfiguration() {
-        store.load(run.configuration)
+        store.open(run)
         navigationCoordinator.openPlayground()
     }
 }

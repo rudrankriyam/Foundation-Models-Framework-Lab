@@ -241,8 +241,12 @@ private extension ExperimentPersistenceRepository {
     }
 
     nonisolated static var defaultStorageDirectory: URL {
+#if FOUNDATION_LAB_PACKAGE_TESTS
+        fatalError("Tests must pass a storage directory, never open the user's library.")
+#else
         URL.applicationSupportDirectory
             .appending(path: "Foundation Lab", directoryHint: .isDirectory)
+#endif
     }
 
     nonisolated static var emptyDocument: ExperimentPersistenceDocument {
