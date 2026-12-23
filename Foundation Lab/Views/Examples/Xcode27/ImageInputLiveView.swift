@@ -45,7 +45,7 @@ struct ImageInputLiveView: View {
                     systemImage: model.isStoppingRun ? "hourglass" : (model.isRunning ? "stop.fill" : "sparkles"),
                     action: toggleRun
                 )
-                .buttonStyle(.glassProminent)
+                .prominentGlassButtonStyle()
                 .controlSize(.large)
                 .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
                 .disabled(model.isStoppingRun || (!model.isRunning && !model.canRun))
@@ -93,7 +93,9 @@ struct ImageInputLiveView: View {
         .scrollDismissesKeyboard(.interactively)
         #endif
         .navigationTitle("Image Input")
+        #if !os(visionOS)
         .navigationSubtitle("Run a real multimodal request")
+        #endif
         #if os(iOS)
         .navigationBarTitleDisplayMode(.large)
         #endif

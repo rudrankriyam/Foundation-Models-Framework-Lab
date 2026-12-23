@@ -43,7 +43,7 @@ struct SpotlightRAGIndexSection: View {
                         systemImage: "square.stack.3d.up.badge.a",
                         action: indexSamples
                     )
-                    .buttonStyle(.glassProminent)
+                    .prominentGlassButtonStyle()
                     .controlSize(.large)
                     .frame(maxWidth: .infinity)
                     .disabled(model.isIndexing || model.isRunning)

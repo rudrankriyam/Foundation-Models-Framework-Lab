@@ -45,6 +45,8 @@ struct ReferenceExampleView<Content: View>: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.large)
         #endif
+        #if !os(visionOS)
         .navigationSubtitle(description)
+        #endif
     }
 }

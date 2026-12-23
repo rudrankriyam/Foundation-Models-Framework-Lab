@@ -75,7 +75,7 @@ struct ErrorRecoveryLabLiveView: View {
                         model.run()
                     }
                 }
-                .buttonStyle(.glassProminent)
+                .prominentGlassButtonStyle()
                 .controlSize(.large)
                 .frame(maxWidth: .infinity, minHeight: FoundationLabLayout.minimumTouchTarget)
             } else {
