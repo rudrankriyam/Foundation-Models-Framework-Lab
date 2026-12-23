@@ -177,6 +177,9 @@ private enum EvaluationLayer: String, CaseIterable, Identifiable {
             """
         case .judge:
             """
+            import Evaluations
+            import FoundationModels
+
             let evaluator = ModelJudgeEvaluator<ModelSample<String>>(
                 "TagQuality",
                 scale: .numeric([
