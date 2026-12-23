@@ -203,10 +203,12 @@ extension ChatViewModel {
         do {
             try await recognizer.startRecognition()
             try Task.checkCancellation()
+            guard speechRecognizer === recognizer else { return }
             voiceState = .listening(partialText: "")
         } catch is CancellationError {
             return
         } catch {
+            guard speechRecognizer === recognizer else { return }
             handleVoiceError(error.localizedDescription)
         }
     }
