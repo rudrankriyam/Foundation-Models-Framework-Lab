@@ -24,7 +24,7 @@ struct RecipeDestinationView: View {
                     ProgressView()
                 }
                 .task {
-                    experimentStore.load(configuration.asNewExperiment())
+                    experimentStore.open(configuration.asNewExperiment())
                     navigationCoordinator.openPlayground()
                 }
             } else {

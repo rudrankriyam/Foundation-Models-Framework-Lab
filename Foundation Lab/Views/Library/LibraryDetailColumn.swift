@@ -46,7 +46,7 @@ struct LibraryDetailColumn: View {
                     configuration: experiment,
                     openAccessibilityHint: "Opens this saved experiment in Playground"
                 ) {
-                    experimentStore.load(experiment)
+                    experimentStore.open(experiment)
                     navigationCoordinator.openPlayground()
                 }
             } else {
@@ -67,7 +67,7 @@ struct LibraryDetailColumn: View {
                 configuration: configuration,
                 openAccessibilityHint: "Opens this recipe in Playground"
             ) {
-                experimentStore.load(configuration.asNewExperiment())
+                experimentStore.open(configuration.asNewExperiment())
                 navigationCoordinator.openPlayground()
             }
         case .guidedLab(let example):

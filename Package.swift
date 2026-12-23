@@ -36,7 +36,8 @@ let package = Package(
                 .product(name: "FoundationModelsKit", package: "FoundationModelsKit"),
                 .product(name: "FoundationModelsTools", package: "FoundationModelsKit")
             ],
-            path: "FoundationLabCore/Tests/FoundationLabCoreTests"
+            path: "FoundationLabCore/Tests/FoundationLabCoreTests",
+            swiftSettings: [.define("FOUNDATION_LAB_PACKAGE_TESTS")]
         )
     ]
 )
