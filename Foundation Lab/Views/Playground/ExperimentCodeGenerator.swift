@@ -5,7 +5,7 @@ enum ExperimentCodeGenerator {
     static func code(for configuration: FoundationLabExperimentConfiguration) -> String {
         let tools = configuration.selectedTools.flatMap(toolConstructors).joined(separator: ", ")
         let model = modelDeclaration(for: configuration)
-        let instructions = String(reflecting: configuration.instructions)
+        let instructions = instructions(for: configuration)
         let prompt = String(reflecting: configuration.prompt)
         let context = contextOptions(for: configuration)
         let options = generationOptions(for: configuration)
@@ -47,6 +47,14 @@ enum ExperimentCodeGenerator {
             print("Private Cloud Compute requires an OS 27 runtime.")
         }
         """
+    }
+
+    private static func instructions(for configuration: FoundationLabExperimentConfiguration) -> String {
+        let instructions = String(reflecting: configuration.instructions)
+        guard configuration.selectedTools.contains(where: \.needsCurrentDate) else { return instructions }
+
+        let tools = configuration.selectedTools.filter(\.needsCurrentDate).map { ".\($0.rawValue)" }.joined(separator: ", ")
+        return "FoundationLabBuiltInTool.sessionInstructions(\(instructions), for: [\(tools)])"
     }
 
     private static func modelDeclaration(for configuration: FoundationLabExperimentConfiguration) -> String {
