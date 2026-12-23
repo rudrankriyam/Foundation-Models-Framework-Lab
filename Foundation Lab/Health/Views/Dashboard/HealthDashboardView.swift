@@ -73,7 +73,9 @@ struct HealthDashboardView: View {
             await loadHealthData()
         }
         .onReceive(
-            NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)
+            NotificationCenter.default.publisher(for: .NSCalendarDayChanged)
+                .merge(with: NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange))
+                .receive(on: DispatchQueue.main)
         ) { _ in
             reloadIfDayChanged()
         }
@@ -140,7 +142,9 @@ private extension HealthDashboardView {
 @MainActor
 private extension HealthDashboardView {
     func reloadIfDayChanged() {
-        guard !isLoading, healthDataManager.lastUpdated != nil, !healthDataManager.hasValuesForToday else { return }
+        guard scenePhase == .active, !isLoading,
+              healthDataManager.lastUpdated != nil, !healthDataManager.hasValuesForToday else { return }
+        isLoading = true
         Task {
             await loadHealthData()
         }
@@ -173,6 +177,7 @@ private extension HealthDashboardView {
         }
 
         isLoading = false
+        reloadIfDayChanged()
     }
 }
 
