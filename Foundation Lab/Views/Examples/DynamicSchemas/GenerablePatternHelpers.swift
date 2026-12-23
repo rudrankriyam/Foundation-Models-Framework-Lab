@@ -40,7 +40,7 @@ extension GenerablePatternView {
             @Guide(description: "A creative recipe name")
             let name: String
 
-            @Guide(.count(3...5), description: "Main ingredients")
+            @Guide(description: "Main ingredients", .count(3...5))
             let ingredients: [Ingredient]
 
             @Guide(description: "Difficulty level")
@@ -51,6 +51,11 @@ extension GenerablePatternView {
                 let name: String
                 let quantity: String
                 let unit: MeasurementUnit
+            }
+
+            @Generable
+            enum MeasurementUnit {
+                case cups, tablespoons, grams, pieces
             }
 
             @Generable

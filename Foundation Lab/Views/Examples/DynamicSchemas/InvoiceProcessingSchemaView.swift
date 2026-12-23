@@ -64,6 +64,7 @@ struct InvoiceProcessingSchemaView: View {
     private var optionsSection: some View {
         GroupBox("Options") {
             Toggle("Validate calculations", isOn: $calculateTotals)
+                .disabled(extractionMode != 0)
                 .padding(.top, Spacing.small)
         }
     }
@@ -190,8 +191,8 @@ struct InvoiceProcessingSchemaView: View {
                     var result = jsonString
 
                     // Add validation results if enabled
-                    if calculateTotals, let dict = json as? [String: Any] {
-                        result += "\n\n=== Validation Results ==="
+                    if calculateTotals, extractionMode == 0, let dict = json as? [String: Any] {
+                        result += "\n\n=== Validation Results ===\n"
                         result += InvoiceSchemas.validateInvoiceTotals(dict)
                     }
 
