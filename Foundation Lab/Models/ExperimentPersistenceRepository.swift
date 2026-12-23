@@ -153,12 +153,11 @@ actor ExperimentPersistenceRepository {
 
     @MainActor
     private static func excludeCorruptFilesFromBackup(besides storageURL: URL, fileManager: FileManager) {
-        let files = try? fileManager.contentsOfDirectory(
-            at: storageURL.deletingLastPathComponent(),
-            includingPropertiesForKeys: nil
-        )
-        for file in files ?? [] where file.lastPathComponent.hasPrefix(corruptFilePrefix) {
-            try? setExcludedFromBackup(true, at: file)
+        for directory in [storageURL, runsURL(besides: storageURL)].map({ $0.deletingLastPathComponent() }) {
+            let files = try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+            for file in files ?? [] where file.lastPathComponent.hasPrefix(corruptFilePrefix) {
+                try? setExcludedFromBackup(true, at: file)
+            }
         }
     }
 

@@ -45,14 +45,23 @@ struct ExperimentRunStorageTests {
         #expect(makeRepository().runs.count == 3)
     }
 
-    @Test func launchRestoresMissingExclusions() throws {
-        let corruptURL = directory.appending(path: "experiment-library-corrupt-1.json")
-        try Data("damaged".utf8).write(to: corruptURL)
+    @Test func launchExcludesDamagedCopies() throws {
+        let corruptURLs = [directory, runsDirectory].map { $0.appending(path: "experiment-library-corrupt-1.json") }
+        for url in corruptURLs {
+            try Data("damaged".utf8).write(to: url)
+        }
+
+        _ = makeRepository()
+
+        #expect(try !isExcluded(runsDirectory))
+        #expect(try corruptURLs.allSatisfy(isExcluded))
+    }
+
+    @Test func launchRestoresTheMissingRunExclusion() throws {
         try JSONEncoder().encode([makeRun(tools: [.calendar])]).write(to: runsURL)
 
         _ = makeRepository()
 
-        #expect(try isExcluded(corruptURL))
         #expect(try isExcluded(runsDirectory))
     }
 

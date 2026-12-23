@@ -25,6 +25,7 @@ struct PlaygroundView: View {
     @State private var pendingVoiceConfiguration: FoundationLabExperimentConfiguration?
     @State private var isRecordingRun = false
     @State private var pendingVoiceMatchingPromptCount = 0
+    @State private var pendingVoiceLoadRevision: Int?
     @FocusState private var isPromptFocused: Bool
 
     var body: some View {
@@ -345,8 +346,7 @@ private extension PlaygroundView {
     }
 
     private func requestNewExperiment() {
-        if experimentStore.hasUnsentPrompt
-            || (experimentStore.hasUnsavedActiveExperiment && hasMeaningfulActiveExperiment) {
+        if experimentStore.hasUnrecoverableEdits {
             showsDiscardConfirmation = true
         } else {
             createExperiment()
@@ -373,6 +373,7 @@ private extension PlaygroundView {
         let configuration = ensureConfigurationIsApplied(configurationSnapshot(), beforeRun: true)
         experimentStore.updateActiveExperiment(configuration)
         pendingVoiceConfiguration = configuration
+        pendingVoiceLoadRevision = experimentStore.activeExperimentLoadRevision
         pendingVoiceMatchingPromptCount = transcriptPromptCount(matching: prompt)
         isRecordingRun = true
     }
@@ -384,8 +385,9 @@ private extension PlaygroundView {
     ) {
         var configuration = pendingVoiceConfiguration ?? configurationSnapshot()
         configuration.prompt = prompt
-        configuration.modifiedAt = .now
-        experimentStore.updateActiveExperiment(configuration)
+        if pendingVoiceLoadRevision == experimentStore.activeExperimentLoadRevision {
+            experimentStore.updateActiveExperiment { $0.prompt = prompt }
+        }
         pendingVoiceConfiguration = nil
 
         recordRun(
@@ -433,19 +435,6 @@ private extension PlaygroundView {
         case .privateCloudCompute:
             return "PrivateCloudComputeLanguageModel"
         }
-    }
-
-    private var hasMeaningfulActiveExperiment: Bool {
-        let configuration = experimentStore.activeExperiment
-        let isDefaultName = configuration.name.isEmpty
-            || configuration.name == "Untitled Experiment"
-            || configuration.name == String(localized: "Untitled Experiment")
-        return !isDefaultName
-            || !configuration.summary.isEmpty
-            || !configuration.prompt.isEmpty
-            || !configuration.instructions.isEmpty
-            || !configuration.selectedTools.isEmpty
-            || viewModel.session.transcript.count > 1
     }
 
     private func capturedRunEvents(
