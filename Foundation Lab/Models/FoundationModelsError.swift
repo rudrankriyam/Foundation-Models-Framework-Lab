@@ -117,6 +117,105 @@ struct FoundationModelsErrorHandler: Sendable {
         }
     }
 
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+    static func handleLanguageModelError(_ error: LanguageModelError) -> String {
+        switch error {
+        case .contextSizeExceeded(let context):
+            return detailedMessage(
+                String(localized: "This session ran out of context. Shorten the prompt or start a new experiment."),
+                details: context.debugDescription
+            )
+        case .rateLimited(let context):
+            return detailedMessage(
+                String(localized: "The model is receiving too many requests. Wait a moment, then try again."),
+                details: context.debugDescription
+            )
+        case .guardrailViolation(let context):
+            return detailedMessage(
+                String(localized: "The request or response triggered a safety guardrail. Revise the prompt and try again."),
+                details: context.debugDescription
+            )
+        case .refusal(let context):
+            return detailedMessage(
+                String(localized: "The model declined this request. Revise the prompt or try a different task."),
+                details: context.debugDescription
+            )
+        case .unsupportedCapability(let context):
+            return detailedMessage(
+                String(localized: "The model doesn’t support something this request needs. Change the request or choose another model."),
+                details: context.debugDescription
+            )
+        case .unsupportedTranscriptContent(let context):
+            return detailedMessage(
+                String(localized: "The model can’t read part of this conversation. Start a new experiment and try again."),
+                details: context.debugDescription
+            )
+        case .unsupportedGenerationGuide(let context):
+            return detailedMessage(
+                String(localized: "The model doesn’t support one of these generation guides. Simplify or remove the guide."),
+                details: context.debugDescription
+            )
+        case .unsupportedLanguageOrLocale(let context):
+            return detailedMessage(
+                String(localized: "The model doesn’t support this language or locale. Choose a supported language and try again."),
+                details: context.debugDescription
+            )
+        case .timeout(let context):
+            return detailedMessage(
+                String(localized: "The model took too long to respond. Try again or shorten the prompt."),
+                details: context.debugDescription
+            )
+        @unknown default:
+            return String(localized: "The model couldn’t generate a response. Try again or start a new experiment.")
+        }
+    }
+
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+    static func handleSessionError(_ error: LanguageModelSession.Error) -> String {
+        switch error {
+        case .concurrentRequests:
+            return String(localized: "Another request is already running in this session. Wait for it to finish or stop it first.")
+        case .transcriptMutationWhileResponding:
+            return String(localized: "The conversation changed while the model was responding. Wait for it to finish, then try again.")
+        @unknown default:
+            return String(localized: "The model couldn’t generate a response. Try again or start a new experiment.")
+        }
+    }
+
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+    static func handleSystemModelError(_ error: SystemLanguageModel.Error) -> String {
+        switch error {
+        case .assetsUnavailable(let context):
+            return detailedMessage(
+                String(localized: "The model isn’t ready. Wait for Apple Intelligence to finish downloading, then try again."),
+                details: context.debugDescription
+            )
+        @unknown default:
+            return String(localized: "The on-device model is currently unavailable.")
+        }
+    }
+
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
+    static func handleOS27Error(_ error: Error) -> String? {
+        switch error {
+        case let error as LanguageModelError:
+            handleLanguageModelError(error)
+        case let error as LanguageModelSession.Error:
+            handleSessionError(error)
+        case let error as SystemLanguageModel.Error:
+            handleSystemModelError(error)
+        case let error as PrivateCloudComputeLanguageModel.Error:
+            handlePrivateCloudComputeError(error)
+        case let error as GeneratedContent.ParsingError:
+            detailedMessage(
+                String(localized: "The response didn’t match the requested schema. Review the schema and generation guides."),
+                details: error.debugDescription
+            )
+        default:
+            nil
+        }
+    }
+
     /// Consolidates error handling for LanguageModelSession operations
     static func handleError(_ error: Error) -> String {
         if let generationError = error as? LanguageModelSession.GenerationError {
@@ -128,8 +227,8 @@ struct FoundationModelsErrorHandler: Sendable {
         }
 
         if #available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *),
-           let privateCloudComputeError = error as? PrivateCloudComputeLanguageModel.Error {
-            return handlePrivateCloudComputeError(privateCloudComputeError)
+           let message = handleOS27Error(error) {
+            return message
         }
 
         if let coreError = error as? FoundationLabCoreError {
