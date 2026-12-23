@@ -25,6 +25,7 @@ struct PlaygroundView: View {
     @State private var pendingVoiceConfiguration: FoundationLabExperimentConfiguration?
     @State private var isRecordingRun = false
     @State private var pendingVoiceMatchingPromptCount = 0
+    @State private var pendingVoiceLoadRevision: Int?
     @FocusState private var isPromptFocused: Bool
 
     var body: some View {
@@ -372,6 +373,7 @@ private extension PlaygroundView {
         let configuration = ensureConfigurationIsApplied(configurationSnapshot(), beforeRun: true)
         experimentStore.updateActiveExperiment(configuration)
         pendingVoiceConfiguration = configuration
+        pendingVoiceLoadRevision = experimentStore.activeExperimentLoadRevision
         pendingVoiceMatchingPromptCount = transcriptPromptCount(matching: prompt)
         isRecordingRun = true
     }
@@ -383,7 +385,7 @@ private extension PlaygroundView {
     ) {
         var configuration = pendingVoiceConfiguration ?? configurationSnapshot()
         configuration.prompt = prompt
-        if experimentStore.activeExperiment.id == configuration.id {
+        if pendingVoiceLoadRevision == experimentStore.activeExperimentLoadRevision {
             experimentStore.updateActiveExperiment { $0.prompt = prompt }
         }
         pendingVoiceConfiguration = nil

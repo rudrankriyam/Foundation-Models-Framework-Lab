@@ -72,6 +72,27 @@ final class ExperimentStoreTests {
         #expect(store.pendingExperiment?.id == second.id)
     }
 
+    @Test func deletingTheSavedCopyMakesTheOpenExperimentTheLastOne() async {
+        store.open(first)
+        store.updateActiveExperiment { $0.instructions = "Changed" }
+        await store.saveActiveExperiment()
+        store.deleteSavedExperiment(id: first.id)
+        store.open(second)
+
+        #expect(store.pendingExperiment?.id == second.id)
+    }
+
+    @Test func deletingTheOpenedRunMakesTheOpenExperimentTheLastOne() {
+        store.open(first)
+        let run = recordRun()
+        store.open(second)
+        store.open(run)
+        store.deleteRun(id: run.id)
+        store.open(second)
+
+        #expect(store.pendingExperiment?.id == second.id)
+    }
+
     @Test func savingAfterAVoiceRunDoesNotTurnTheLoadedPromptIntoAnEdit() async {
         store.open(first)
         store.typedPrompt = { _ in "first" }
