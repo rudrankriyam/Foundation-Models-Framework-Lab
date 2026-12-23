@@ -509,7 +509,9 @@ private extension PlaygroundView {
                 return structure.content.jsonString
             case .attachment(let attachment):
                 if #available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *) {
-                    return attachment.label.map { "[Attachment: \($0)]" } ?? "[Image attachment]"
+                    if let label = attachment.label { return "[Attachment: \(label)]" }
+                    if case .image = attachment.content { return "[Image attachment]" }
+                    return "[Data attachment]"
                 }
                 return nil
             @unknown default:
