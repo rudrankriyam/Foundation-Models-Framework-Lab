@@ -49,8 +49,7 @@ actor HealthKitService {
             activeEnergyType,
             distanceType,
             heartRateType,
-            sleepType,
-            HKObjectType.workoutType()
+            sleepType
         ]
 
         try await healthStore.requestAuthorization(toShare: [], read: readTypes)
