@@ -47,7 +47,7 @@ struct ToolCallTrajectoryViewerView: View {
     }
 
     private static let codeExample = """
-    let session = LanguageModelSession(profile: SessionObservabilityProfile())
+    let session = LanguageModelSession(profile: SessionObservabilityProfile(reasoningLevel: .light))
     _ = try await session.respond(to: prompt)
 
     let observedCalls = session.transcript.flatMap { entry -> [Transcript.ToolCall] in

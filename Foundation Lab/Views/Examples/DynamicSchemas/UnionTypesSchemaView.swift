@@ -94,7 +94,7 @@ struct UnionTypesSchemaView: View {
 
             Extracted Data
 
-            \(ExtractedEmails.flagUnknown(in: result, source: source))
+            \(ExtractedContactDetails.flagUnknown(in: result, source: source))
             """
         }
     }

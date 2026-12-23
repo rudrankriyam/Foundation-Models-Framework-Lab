@@ -58,7 +58,7 @@ struct LanguageDetectionView: View {
 
     private var codeExample: String {
         """
-import FoundationLabCore
+import FoundationModelsKit
 
 let result = FoundationModelSupportedLanguagesUseCase().execute(locale: .current)
 

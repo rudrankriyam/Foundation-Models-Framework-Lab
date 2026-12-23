@@ -27,8 +27,8 @@ final class ErrorRecoveryLabModel {
 
     private var runTask: Task<Void, Never>?
 
-    var isModelAvailable: Bool {
-        SystemLanguageModel.default.isAvailable
+    var unavailableMessage: String? {
+        SystemLanguageModel.default.unavailableMessage
     }
 
     func run() {
@@ -51,7 +51,7 @@ final class ErrorRecoveryLabModel {
             } catch {
                 guard !Task.isCancelled else { return }
                 didFail = true
-                message = error.localizedDescription
+                message = FoundationModelsErrorHandler.handleError(error)
             }
         }
     }
