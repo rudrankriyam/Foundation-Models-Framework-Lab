@@ -42,6 +42,9 @@ struct ImageInputResultSection: View {
                         LabeledContent("Total tokens", value: result.totalTokens.formatted())
                         LabeledContent("Transcript entries", value: result.transcriptEntryCount.formatted())
                         LabeledContent("Attachment segments", value: result.attachmentSegmentCount.formatted())
+                        if !result.toolCalls.isEmpty {
+                            LabeledContent("Tool calls", value: result.toolCalls.formatted())
+                        }
                         LabeledContent("Elapsed time", value: durationLabel)
                     }
                     .font(.callout)
