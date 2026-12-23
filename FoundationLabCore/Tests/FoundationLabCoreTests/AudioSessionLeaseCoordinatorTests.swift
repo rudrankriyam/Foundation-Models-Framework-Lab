@@ -34,8 +34,9 @@ struct AudioSessionLeaseCoordinatorTests {
         let first = UUID()
 
         try await coordinator.activate(first) { try await session.setActive(true) }
-        coordinator.deactivate(first) { try await session.setActive(false, after: .milliseconds(50)) }
+        let stop = coordinator.deactivate(first) { try await session.setActive(false, after: .milliseconds(50)) }
         try await coordinator.activate(UUID()) { try await session.setActive(true) }
+        try await stop?.value
 
         #expect(await session.isActive)
     }
