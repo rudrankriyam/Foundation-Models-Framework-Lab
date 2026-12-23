@@ -9,7 +9,8 @@
 /// (`^`, `$`) and for character classes in brackets (`[A-Z]`), so these use neither.
 ///
 /// A pattern also forces the model to write something that fits, even if the text does not.
-/// Email addresses have no pattern here for that reason: see `ExtractedEmails`.
+/// Text to extract, such as an email address, has no pattern here for that reason: see
+/// `ExtractedContactDetails`.
 nonisolated enum SchemaPatterns {
     static var usPhoneNumber: Regex<Substring> { /\(\d{3}\) \d{3}-\d{4}/ }
     static var phoneExtension: Regex<Substring> { /x\d{3,4}/ }
