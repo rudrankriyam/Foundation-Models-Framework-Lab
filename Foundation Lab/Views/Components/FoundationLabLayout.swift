@@ -9,7 +9,6 @@ enum FoundationLabLayout {
     static let minimumTouchTarget: CGFloat = 44
     static let readableContentWidth: CGFloat = 760
     static let transcriptContentWidth: CGFloat = 820
-    static let workspaceContentWidth: CGFloat = 960
     static let sidebarMinimumWidth: CGFloat = 180
     static let sidebarIdealWidth: CGFloat = 220
     static let sidebarMaximumWidth: CGFloat = 280
