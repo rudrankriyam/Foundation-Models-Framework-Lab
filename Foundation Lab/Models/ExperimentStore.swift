@@ -129,6 +129,7 @@ final class ExperimentStore {
             ? String(localized: "Couldn’t restore the active experiment. Your library is still available.")
             : nil
         activeExperimentPersistenceTask = nil
+        loadedPrompt = activeExperiment.prompt
     }
 }
 

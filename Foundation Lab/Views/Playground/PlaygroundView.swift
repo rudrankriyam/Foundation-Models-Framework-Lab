@@ -322,8 +322,7 @@ private extension PlaygroundView {
     }
 
     private func requestNewExperiment() {
-        if experimentStore.hasUnsentPrompt
-            || (experimentStore.hasUnsavedActiveExperiment && hasMeaningfulActiveExperiment) {
+        if experimentStore.hasUnrecoverableEdits {
             showsDiscardConfirmation = true
         } else {
             createExperiment()
@@ -361,7 +360,6 @@ private extension PlaygroundView {
     ) {
         var configuration = pendingVoiceConfiguration ?? configurationSnapshot()
         configuration.prompt = prompt
-        configuration.modifiedAt = .now
         if experimentStore.activeExperiment.id == configuration.id {
             experimentStore.updateActiveExperiment { $0.prompt = prompt }
         }
@@ -412,19 +410,6 @@ private extension PlaygroundView {
         case .privateCloudCompute:
             return "PrivateCloudComputeLanguageModel"
         }
-    }
-
-    private var hasMeaningfulActiveExperiment: Bool {
-        let configuration = experimentStore.activeExperiment
-        let isDefaultName = configuration.name.isEmpty
-            || configuration.name == "Untitled Experiment"
-            || configuration.name == String(localized: "Untitled Experiment")
-        return !isDefaultName
-            || !configuration.summary.isEmpty
-            || !configuration.prompt.isEmpty
-            || !configuration.instructions.isEmpty
-            || !configuration.selectedTools.isEmpty
-            || viewModel.session.transcript.count > 1
     }
 
     private func capturedRunEvents(

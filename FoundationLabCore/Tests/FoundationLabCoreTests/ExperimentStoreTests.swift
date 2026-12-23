@@ -34,6 +34,14 @@ final class ExperimentStoreTests {
         #expect(store.pendingExperiment == nil)
     }
 
+    @Test func onlyEditedExperimentsNeedAQuestionBeforeANewOne() {
+        store.open(first)
+        #expect(!store.hasUnrecoverableEdits)
+
+        store.updateActiveExperiment { $0.instructions = "Edited" }
+        #expect(store.hasUnrecoverableEdits)
+    }
+
     @Test(arguments: [("rewritten", true), ("first", false), ("", false)])
     func typedPromptCountsAsAnEdit(typedText: String, asks: Bool) {
         store.open(first)

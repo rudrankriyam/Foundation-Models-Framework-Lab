@@ -22,7 +22,9 @@ struct NutritionFallbackTests {
         ("two eggs", 144),
         ("greek yogurt", 150),
         ("a banana and 1 glass of milk", 208),
-        ("eggs & toast", 152)
+        ("eggs & toast", 152),
+        ("(2 eggs)", 144),
+        ("~3 bananas", 315)
     ])
     func recognizedMealsAreLabeledHeuristic(meal: String, calories: Int) throws {
         let result = try result(for: meal, error: guardrail)
@@ -34,7 +36,7 @@ struct NutritionFallbackTests {
         "grilled eggplant", "pineapple", "licorice", "a glass of water", "almond milk", "apple pie",
         "eggs with chicken curry", "20 almonds", "one almond", "dinner for 4 with pizza",
         "3 for breakfast with eggs", "2 people, one pizza", "at 7 eggs", "for 2: rice", "for 2: eggs", "for 2 pizza", "1.5 eggs", ".5 banana", "$5 pizza",
-        "€5 pizza", "-2 eggs", "200 chicken", "no eggs"
+        "€5 pizza", "-2 eggs", "2-3 eggs", "1/2 banana", "1/2 avocado", "200 chicken", "no eggs"
     ])
     func unrecognizedMealsAreNotEstimated(meal: String) {
         #expect(throws: FoundationLabCoreError.self) {
