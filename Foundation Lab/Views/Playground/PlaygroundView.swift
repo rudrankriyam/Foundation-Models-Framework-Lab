@@ -238,8 +238,7 @@ private extension PlaygroundView {
             loadRevision: experimentStore.activeExperimentLoadRevision
         )
         if effectiveConfiguration != configuration {
-            experimentStore.updateActiveExperiment(effectiveConfiguration)
-            experimentStore.markActiveExperimentAsLoaded()
+            experimentStore.adaptActiveExperiment(to: effectiveConfiguration)
         }
         pendingVoiceConfiguration = nil
         viewModel.draftPrompt = effectiveConfiguration.prompt

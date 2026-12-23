@@ -159,9 +159,13 @@ extension ExperimentStore {
         pendingExperiment = nil
     }
 
-    /// Accepts adjustments the app itself made to a configuration it just loaded.
-    func markActiveExperimentAsLoaded() {
-        loadedExperiment = activeExperiment
+    /// Applies the app's own adjustments, such as a model fallback, without counting them as edits.
+    func adaptActiveExperiment(to configuration: FoundationLabExperimentConfiguration) {
+        let hadUnrecoverableEdits = hasUnrecoverableEdits
+        updateActiveExperiment(configuration)
+        if !hadUnrecoverableEdits {
+            loadedExperiment = activeExperiment
+        }
     }
 
     @discardableResult
