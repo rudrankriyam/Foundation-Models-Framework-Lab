@@ -12,14 +12,16 @@ interface reference below is refreshed from the Xcode 27.3 beta SDK.
 Compared with Xcode 27.2 beta (build `27B5019j`), the last interface recorded
 here:
 
-- Foundation Models comes to tvOS, without an on-device model. Most declarations
-  previously marked `@available(tvOS, unavailable)` now carry `tvOS 27.0`,
-  matching their watchOS floor. `SystemLanguageModel` and everything that depends
-  on it, `PrivateCloudComputeLanguageModel`, image attachments, and the deprecated
-  `source`-based and `sampling:` initializers stay unavailable on tvOS. A tvOS app
-  has to supply its own `LanguageModel`. The 27.3 beta listed
-  `SystemLanguageModel` as available from `tvOS 27.3`; the released SDK (build
-  `27C47`) marks it unavailable.
+- Foundation Models comes to tvOS, without a built-in model. Most declarations
+  now carry a tvOS version equal to their watchOS version, `tvOS 27.0` for most of
+  them. That includes image attachments made from a `CGImage`, `CIImage`,
+  `CVPixelBuffer`, or image URL. These stay unavailable on tvOS:
+  `SystemLanguageModel` with its adapters and the session initializers that
+  default to it, `PrivateCloudComputeLanguageModel`, `Attachment(UIImage)`, and the
+  deprecated `GenerationError` and `sampling:` API. The deprecated `source` members
+  of `StructuredSegment` are not in the tvOS interface. A tvOS app has to supply
+  its own `LanguageModel`. The 27.3 beta listed `SystemLanguageModel` as available
+  from `tvOS 27.3`; the released SDK (build `27C47`) marks it unavailable.
 - `LanguageModelSession.SessionState` and `LanguageModelSession.SessionBinding`
   are new property wrappers. `@SessionState` owns mutable state for a session's
   lifetime; its projected value is a `SessionBinding` that child dynamic
@@ -235,8 +237,7 @@ extension SystemLanguageModel: LanguageModel {
     public var capabilities: LanguageModelCapabilities { get }
 }
 
-@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
-@available(tvOS, unavailable)
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, tvOS 27.0, *)
 public protocol LanguageModel: Sendable {
     associatedtype Executor: LanguageModelExecutor where Self == Self.Executor.Model
 
@@ -284,8 +285,7 @@ public struct EmptyDynamicInstructions: DynamicInstructions, Sendable
 ### Image attachments and generated image references
 
 ```swift
-@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, *)
-@available(tvOS, unavailable)
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, watchOS 27.0, tvOS 27.0, *)
 public struct Attachment<Content> where Content: AttachmentContent {
     public func label(_ label: String) -> Attachment<Content>
 }
@@ -450,7 +450,7 @@ Xcode 27 ships additional Foundation Models bridge frameworks:
 
 ### Platform availability
 
-Many Foundation Models prompting, schema, transcript, tool, feedback, and dynamic generation types include `watchOS 27.0` availability. As of Xcode 27.3, they also include `tvOS 27.0`, but `SystemLanguageModel`, Private Cloud Compute, adapters, and image attachments are unavailable on tvOS.
+Many Foundation Models prompting, schema, transcript, tool, feedback, and dynamic generation types include `watchOS 27.0` availability. As of Xcode 27.3, they also include `tvOS 27.0`, including image attachments, but `SystemLanguageModel`, its adapters, Private Cloud Compute, and `Attachment(UIImage)` are unavailable on tvOS.
 
 ## Raw Swift Interface Reference
 
