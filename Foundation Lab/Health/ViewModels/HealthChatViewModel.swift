@@ -21,11 +21,11 @@ final class HealthChatViewModel {
     private enum ErrorContext {
         case healthData
         case response
+        case deletion
     }
 
     // MARK: - Constants
 
-    private let sessionTimeout: TimeInterval = AppConfiguration.Health.sessionTimeout
     private let logger = Logger(subsystem: "com.foundationlab.health", category: "HealthChatViewModel")
 
     // MARK: - Published Properties
@@ -44,6 +44,8 @@ final class HealthChatViewModel {
             String(localized: "Couldn’t Load Health Data")
         case .response:
             String(localized: "Couldn’t Generate a Response")
+        case .deletion:
+            String(localized: "Couldn’t Delete the Conversation")
         }
     }
 
@@ -53,6 +55,8 @@ final class HealthChatViewModel {
             String(localized: "Health data is unavailable right now. Try again later.")
         case .response:
             String(localized: "The model couldn’t generate a response. Try again.")
+        case .deletion:
+            String(localized: "The saved messages are still on this device. Try again.")
         }
     }
 
@@ -72,6 +76,7 @@ final class HealthChatViewModel {
     private(set) var session: LanguageModelSession
     private var configurationTask: Task<Void, Never>?
     private var modelContext: ModelContext?
+    private(set) var hasSavedMessages = false
     private var responseTask: Task<Void, Never>?
     private let healthDataManager: HealthDataManager
     private let languageModel = SystemLanguageModel.default
@@ -128,6 +133,7 @@ final class HealthChatViewModel {
 
     func setModelContext(_ context: ModelContext) {
         modelContext = context
+        hasSavedMessages = HealthSession.hasSavedMessages(in: context)
     }
 
     // MARK: - Public Methods
@@ -147,26 +153,32 @@ final class HealthChatViewModel {
         }
 
         do {
-            await saveMessageToSession(content, isFromUser: true)
-
-            let responseText = try await conversationEngine.sendStreamingMessage(content)
+            _ = try await conversationEngine.sendStreamingMessage(content)
             syncConversationState()
-
-            if !responseText.isEmpty {
-                await saveMessageToSession(responseText, isFromUser: false)
-            }
-
         } catch is CancellationError {
             return
         } catch {
             logger.error("Failed to generate response: \(error.localizedDescription, privacy: .public)")
             let errorText = FoundationModelsErrorHandler.handleError(error)
             presentError(errorText, context: .response)
-            await saveMessageToSession(errorText, isFromUser: false)
         }
     }
 
-    func clearChat() {
+    func deleteConversation() {
+        if let modelContext {
+            do {
+                try HealthSession.deleteSavedMessages(in: modelContext)
+                hasSavedMessages = false
+            } catch {
+                logger.error("Failed to delete saved messages: \(error.localizedDescription, privacy: .public)")
+                presentError(
+                    String(localized: "The saved messages are still on this device. Try again."),
+                    context: .deletion
+                )
+                return
+            }
+        }
+
         responseTask?.cancel()
         responseTask = nil
         conversationEngine.clear()
@@ -231,38 +243,6 @@ private extension HealthChatViewModel {
         errorContext = context
         errorMessage = message
         showError = true
-    }
-
-}
-
-@MainActor
-private extension HealthChatViewModel {
-    func saveMessageToSession(_ content: String, isFromUser: Bool) async {
-        guard let modelContext else { return }
-
-        let descriptor = FetchDescriptor<HealthSession>(
-            sortBy: [SortDescriptor<HealthSession>(\.startDate, order: .reverse)]
-        )
-
-        do {
-            let sessions = try modelContext.fetch(descriptor)
-            let activeSession: HealthSession
-
-            if let existingSession = sessions.first,
-               existingSession.startDate.timeIntervalSinceNow > -sessionTimeout {
-                activeSession = existingSession
-            } else {
-                activeSession = HealthSession(sessionType: .coaching)
-                modelContext.insert(activeSession)
-            }
-
-            let message = BuddyMessage(content: content, isFromUser: isFromUser)
-            activeSession.messages.append(message)
-
-            try modelContext.save()
-        } catch {
-            logger.error("Failed to save message to session: \(error.localizedDescription, privacy: .public)")
-        }
     }
 
 }

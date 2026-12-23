@@ -65992,6 +65992,70 @@
         }
       }
     },
+    "Couldn’t Delete the Conversation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konversation konnte nicht gelöscht werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t Delete the Conversation"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo eliminar la conversación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de supprimer la conversation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile eliminare la conversazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会話を削除できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대화를 삭제할 수 없음"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível excluir a conversa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法删除对话"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法刪除對話"
+          }
+        }
+      }
+    },
     "Couldn’t Generate a Response" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -89866,6 +89930,70 @@
         }
       }
     },
+    "The saved messages are still on this device. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die gespeicherten Nachrichten sind noch auf diesem Gerät. Versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The saved messages are still on this device. Try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los mensajes guardados siguen en este dispositivo. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les messages enregistrés sont toujours sur cet appareil. Réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I messaggi salvati sono ancora su questo dispositivo. Riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存されたメッセージはまだこのデバイスに残っています。もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 메시지가 아직 이 기기에 있습니다. 다시 시도하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As mensagens salvas ainda estão neste dispositivo. Tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已保存的消息仍在此设备上。请重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存的訊息仍在此裝置上。請再試一次。"
+          }
+        }
+      }
+    },
     "The schema uses @Guide annotations for the rating, strengths, limitations, and recommendation." : {
       "localizations" : {
         "de" : {
@@ -91530,66 +91658,66 @@
         }
       }
     },
-    "This removes the current Health chat transcript." : {
+    "This removes this chat and any Health messages saved by earlier versions of the app." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dadurch wird das aktuelle Health-Chat-Transkript entfernt."
+            "value" : "Dadurch werden dieser Chat und alle Health-Nachrichten entfernt, die von früheren Versionen der App gespeichert wurden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This removes the current Health chat transcript."
+            "value" : "This removes this chat and any Health messages saved by earlier versions of the app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esto elimina la transcripción actual del chat de salud."
+            "value" : "Esto elimina este chat y los mensajes de salud guardados por versiones anteriores de la app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cela supprime la transcription actuelle du chat Santé."
+            "value" : "Cela supprime ce chat ainsi que les messages Santé enregistrés par les versions précédentes de l’app."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rimuove la trascrizione corrente della chat di salute."
+            "value" : "Rimuove questa chat e tutti i messaggi sulla salute salvati dalle versioni precedenti dell’app."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "これにより、現在のヘルスチャットのトランスクリプトが削除されます。"
+            "value" : "このチャットと、以前のバージョンのアプリが保存したヘルスメッセージが削除されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "현재 건강 채팅 기록이 제거됩니다."
+            "value" : "이 채팅과 이전 버전의 앱이 저장한 건강 메시지가 모두 제거됩니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Isso remove a transcrição atual do chat de Saúde."
+            "value" : "Isso remove este chat e todas as mensagens de Saúde salvas por versões anteriores do app."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这将删除当前的健康聊天记录。"
+            "value" : "这将删除此聊天以及旧版 App 保存的所有健康消息。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這將刪除目前的健康聊天記錄。"
+            "value" : "這將刪除此聊天以及舊版 App 儲存的所有健康訊息。"
           }
         }
       }

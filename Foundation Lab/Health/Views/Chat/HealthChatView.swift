@@ -51,7 +51,10 @@ struct HealthChatView: View {
                         isShowingDeleteConfirmation = true
                     }
                     .labelStyle(.iconOnly)
-                    .disabled(viewModel.session.transcript.isEmpty || viewModel.isLoading)
+                    .disabled(
+                        (viewModel.session.transcript.isEmpty && !viewModel.hasSavedMessages)
+                            || viewModel.isLoading
+                    )
                 }
             }
         }
@@ -74,9 +77,9 @@ struct HealthChatView: View {
             isPresented: $isShowingDeleteConfirmation,
             titleVisibility: .visible
         ) {
-            Button("Delete Conversation", role: .destructive, action: viewModel.clearChat)
+            Button("Delete Conversation", role: .destructive, action: viewModel.deleteConversation)
         } message: {
-            Text("This removes the current Health chat transcript.")
+            Text("This removes this chat and any Health messages saved by earlier versions of the app.")
         }
         .alert(viewModel.errorTitle, isPresented: $viewModel.showError) {
             Button("Dismiss", role: .cancel) {}
