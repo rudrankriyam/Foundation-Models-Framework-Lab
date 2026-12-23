@@ -150,28 +150,6 @@ extension DefaultPrompts {
       .replacingOccurrences(of: "\r", with: "\\n")
   }
 
-  static func basicChatCode(prompt: String, instructions: String? = nil) -> String {
-    var code = "import FoundationModels\n\n"
-    let escapedPrompt = codeEscaped(prompt)
-
-    if let instructions = instructions, !instructions.isEmpty {
-      let escapedInstructions = codeEscaped(instructions)
-      code += "// Create a session with custom instructions\n"
-      code += "let session = LanguageModelSession(\n"
-      code += "    instructions: Instructions(\"\(escapedInstructions)\")\n"
-      code += ")\n"
-    } else {
-      code += "// Create a basic language model session\n"
-      code += "let session = LanguageModelSession()\n"
-    }
-
-    code += "\n// Generate a response\n"
-    code += "let response = try await session.respond(to: \"\(escapedPrompt)\")\n"
-    code += "print(response.content)"
-
-    return code
-  }
-
   static func structuredDataCode(prompt: String) -> String {
     let escapedPrompt = codeEscaped(prompt)
     return """

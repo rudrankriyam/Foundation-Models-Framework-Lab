@@ -5,20 +5,32 @@ cd "$(dirname "$0")/../.."
 output="$(mktemp -d)"
 trap 'rm -rf "$output"' EXIT
 
-python3 Tools/ExampleChecks/extract-samples.py "$output/samples"
+# Compile the samples even if this reports a problem, so that one run shows everything.
+extracted=true
+python3 Tools/ExampleChecks/extract-samples.py "$output/samples" || extracted=false
 
 swift build
 products="$(swift build --show-bin-path)"
 target="$(uname -m)-apple-macos27.3"
 examples="Foundation Lab/Views/Examples/Xcode27"
 
+# `swift build` writes one object file for each module, or a folder of them, depending on its build system.
+objects=()
+for module in FoundationLabCore FoundationModelsKit FoundationModelsTools; do
+    if [ -f "$products/$module.o" ]; then
+        objects+=("$products/$module.o")
+    else
+        objects+=("$products/$module.build"/*.o)
+    fi
+done
+
 xcrun swiftc \
     "Foundation Lab/Views/Playground/ExperimentCodeGenerator.swift" \
     Tools/ExampleChecks/WriteExports.swift \
-    "$products"/{FoundationLabCore,FoundationModelsKit,FoundationModelsTools}.o \
+    "${objects[@]}" \
     -parse-as-library \
-    -target "$target" \
     -I "$products" \
+    -I "$products/Modules" \
     -o "$output/write-exports"
 "$output/write-exports" "$output/samples"
 
@@ -37,16 +49,7 @@ if xcrun swiftc -typecheck -target "$target" "$output/sdk.swift" 2>/dev/null; th
     has_xcode_27_3_sdk=true
 fi
 
-count=0
-failures=0
-skipped=0
-for sample in "$output"/samples/*/main.swift; do
-    if [[ "$sample" == *-xcode-27.3/* && "$has_xcode_27_3_sdk" == false ]]; then
-        skipped=$((skipped + 1))
-        continue
-    fi
-
-    count=$((count + 1))
+typecheck() {
     if xcrun swiftc \
         -typecheck \
         -diagnostic-style=llvm \
@@ -54,22 +57,47 @@ for sample in "$output"/samples/*/main.swift; do
         -target "$target" \
         -I "$output" \
         -I "$products" \
+        -I "$products/Modules" \
         -F "$(xcrun --sdk macosx --show-sdk-platform-path)/Developer/Library/Frameworks" \
-        "$sample" \
+        "$1/main.swift" \
         "$examples"/LocalReleaseRecord{Tool,Query,ExecutionRecorder}.swift \
         "$examples/SessionObservabilityProfile.swift" \
         "Foundation Lab/Services/GeminiDeveloperVideoLanguageModel.swift" \
-        2> "$output/diagnostics"
+        2> "$1/diagnostics"
     then
-        grep 'warning: .*deprecated' "$output/diagnostics" | sed "s|^$output/samples/||" || true
+        touch "$1/passed"
+    fi
+}
+
+# Three at a time. The results are printed afterwards, so their order stays the same.
+samples=()
+for sample in "$output"/samples/*; do
+    if [[ "$sample" == *-xcode-27.3 && "$has_xcode_27_3_sdk" == false ]]; then
+        location="$(sed -n 's/^#sourceLocation(file: "\(.*\)", line: \(.*\))$/\1:\2/p' "$sample/main.swift")"
+        echo "Skipped, needs the Xcode 27.3 SDK: $location"
+        continue
+    fi
+
+    samples+=("$sample")
+    typecheck "$sample" &
+    if [ $((${#samples[@]} % 3)) -eq 0 ]; then
+        wait
+    fi
+done
+wait
+
+failures=0
+for sample in "${samples[@]}"; do
+    if [ -f "$sample/passed" ]; then
+        grep 'warning: .*deprecated' "$sample/diagnostics" | sed "s|^$output/samples/||" || true
     else
         failures=$((failures + 1))
-        cat "$output/diagnostics"
+        cat "$sample/diagnostics"
     fi
 done
 
-if [ "$skipped" -gt 0 ]; then
-    echo "Skipped $skipped samples that need the Xcode 27.3 SDK"
+if [ "$failures" -gt 0 ]; then
+    echo "If one of these is not Swift, name it in Tools/ExampleChecks/not-swift.txt."
 fi
-echo "$((count - failures)) of $count samples compile"
-[ "$failures" -eq 0 ]
+echo "$((${#samples[@]} - failures)) of ${#samples[@]} samples compile"
+[ "$failures" -eq 0 ] && [ "$extracted" = true ]

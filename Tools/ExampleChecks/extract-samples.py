@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Writes each Swift sample that the app displays to its own file, for typecheck-samples.sh.
 
-A sample is a multi-line string literal in "Foundation Lab" that holds Swift code.
+Every multi-line string literal in "Foundation Lab" counts as a sample, except text that is
+translated with `localized:` and the literals in not-swift.txt.
 usage: extract-samples.py <output directory>
 """
 
@@ -9,10 +10,8 @@ import pathlib
 import re
 import sys
 
-SKIPPED = {
-    "CodeViewer.swift",  # SwiftUI preview content
-    "ExperimentCodeGenerator.swift",  # a template; WriteExports.swift checks its output
-}
+# Raise this when you add samples. Lower it only when you remove some on purpose.
+MINIMUM_SAMPLES = 59
 
 # Samples that leave out code on purpose, by file name and a line that only they contain.
 INCOMPLETE = {
@@ -43,10 +42,7 @@ VALUES = {
 }
 
 LITERAL = re.compile(r'(#*)"""\n(.*?)\n([ \t]*)(?<!\\)"""\1', re.S)
-SWIFT = re.compile(
-    r"^\s*(import |let |var |@Generable|struct |func |try |do \{|(for|if|guard|while|switch) .*\{$)", re.M
-)
-PYTHON = re.compile(r"^\s*(import \w+ as |from \w+ import |async def |def |with )", re.M)
+LOCALIZED = re.compile(r"\blocalized:\s*$")
 XCODE_27_3 = re.compile(r"@SessionState|@SessionBinding|DynamicInstructionsGroup|onDataEntry|@Guide\(key:")
 PATTERN_GUIDE = re.compile(r"\.pattern\(/(.*?)/\)")
 UNSUPPORTED_IN_PATTERN = re.compile(r"(?<!\\)[\^$\[]")
@@ -65,27 +61,48 @@ def runtime_problems(text):
                 yield f"{name} is inline and also in dependencies, which throws duplicateType"
 
 
+def not_swift(root):
+    """The literals in not-swift.txt, as (file, first line)."""
+    lines = (root / "Tools/ExampleChecks/not-swift.txt").read_text().splitlines()
+    return {tuple(line.split(": ", 1)) for line in lines if line and not line.startswith("#")}
+
+
 def main():
     root = pathlib.Path(__file__).resolve().parents[2]
     output = pathlib.Path(sys.argv[1])
     count = 0
-    skipped = 0
+    incomplete = []
     problems = []
+    listed = not_swift(root)
+    unused = set(listed)
 
     for path in sorted((root / "Foundation Lab").rglob("*.swift")):
-        if path.name in SKIPPED:
-            continue
         source = path.read_text()
+        name = str(path.relative_to(root / "Foundation Lab"))
+        rest = LITERAL.sub(lambda match: re.sub(r"[^\n]", " ", match.group()), source)
+        if '"""' in rest:
+            line = rest[: rest.index('"""')].count("\n") + 1
+            problems.append(f"{path.relative_to(root)}:{line}: error: cannot read this literal")
+
         for literal in LITERAL.finditer(source):
             pounds, text, indent = literal.groups()
-            if not SWIFT.search(text) or PYTHON.search(text):
+            entry = (name, text.strip().split("\n")[0].strip())
+            if entry in listed:
+                unused.discard(entry)
                 continue
+            if LOCALIZED.search(source[: literal.start()]):
+                continue
+
+            first_line = source[: literal.start()].count("\n") + 2
+            location = f"{path.relative_to(root)}:{first_line}"
 
             def value(match):
                 key = match.group(1)
                 found = VALUES.get((path.name, key), VALUES.get(key))
                 if found is None:
-                    sys.exit(f"{path.relative_to(root)}: add a value for \\({key}) to VALUES")
+                    line = first_line + text[: match.start()].count("\n")
+                    problems.append(f"{path.relative_to(root)}:{line}: error: add a value for \\({key}) to VALUES")
+                    return ""
                 return found
 
             text = "\n".join(line.removeprefix(indent) for line in text.split("\n"))
@@ -93,11 +110,9 @@ def main():
             text = re.sub(rf"\\{pounds}(.)", lambda m: ESCAPES.get(m.group(1), m.group(1)), text, flags=re.S)
 
             if any(path.name == name and line in text for name, line in INCOMPLETE):
-                skipped += 1
+                incomplete.append(location)
                 continue
 
-            first_line = source[: literal.start()].count("\n") + 2
-            location = f"{path.relative_to(root)}:{first_line}"
             problems += [f"{location}: error: {problem}" for problem in runtime_problems(text)]
 
             count += 1
@@ -111,11 +126,13 @@ def main():
                 f"{text}\n"
             )
 
-    if count == 0:
-        sys.exit("No samples found")
+    problems += [f"not-swift.txt: error: no such literal: {file}: {line}" for file, line in sorted(unused)]
+    if count < MINIMUM_SAMPLES:
+        problems.append(f"error: found {count} samples, expected at least {MINIMUM_SAMPLES}")
+    for location in incomplete:
+        print(f"Skipped, leaves out code on purpose: {location}")
     if problems:
         sys.exit("\n".join(problems))
-    print(f"Skipping {skipped} samples that leave out code on purpose")
 
 
 main()
