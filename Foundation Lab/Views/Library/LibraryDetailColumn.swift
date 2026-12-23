@@ -27,9 +27,6 @@ struct LibraryDetailColumn: View {
             .navigationDestination(for: ExperimentLibraryCatalog.self) { catalog in
                 ExperimentLibraryCatalogView(catalog: catalog)
             }
-            .navigationDestination(for: Workspace.self) { workspace in
-                WorkspaceView(workspace: workspace)
-            }
     }
 
     @ViewBuilder
@@ -77,8 +74,6 @@ struct LibraryDetailColumn: View {
             example.destination
         case .workshop(let catalog):
             ExperimentLibraryCatalogView(catalog: catalog)
-        case .workspace(let workspace):
-            WorkspaceView(workspace: workspace)
         }
     }
 

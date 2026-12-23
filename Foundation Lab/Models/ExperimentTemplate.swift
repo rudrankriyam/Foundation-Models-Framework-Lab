@@ -92,7 +92,6 @@ enum ExperimentLaunch: Hashable {
     case recipe(FoundationLabExperimentConfiguration)
     case guidedLab(ExampleType)
     case workshop(ExperimentLibraryCatalog)
-    case workspace(Workspace)
 
     var displayName: String {
         switch self {
@@ -102,8 +101,6 @@ enum ExperimentLaunch: Hashable {
             String(localized: "Guided Lab")
         case .workshop:
             String(localized: "Workshop")
-        case .workspace:
-            String(localized: "Workspace")
         }
     }
 
@@ -115,8 +112,6 @@ enum ExperimentLaunch: Hashable {
             "book.pages"
         case .workshop:
             "square.grid.2x2"
-        case .workspace:
-            "macwindow.and.cursorarrow"
         }
     }
 }
@@ -410,15 +405,6 @@ extension ExperimentTemplate {
             track: .workflows,
             launch: .workshop(.xcode27),
             keywords: ExampleType.xcode27Examples.flatMap { [$0.title, $0.subtitle] }
-        ),
-        ExperimentTemplate(
-            id: "adapter-comparison",
-            title: "Adapter Comparison",
-            summary: "Compare a custom .fmadapter package with the base model in fresh sessions.",
-            systemImage: "square.split.2x1",
-            track: .workflows,
-            launch: .workspace(.adapterComparison),
-            keywords: ["adapter", "fmadapter", "fine tuning", "comparison", "fmas"]
         )
     ]
 

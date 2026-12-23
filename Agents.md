@@ -12,8 +12,8 @@ tools.
 The product serves two audiences without splitting into two apps:
 
 - Developers can start from complete, editable recipes.
-- They can also compose custom prompts and tools, inspect runs, compare
-  adapters, and export reproducible app evidence.
+- They can also compose custom prompts and tools, inspect runs, and export
+  reproducible app evidence.
 
 ## Toolchain
 
@@ -89,7 +89,6 @@ FoundationLabApp
 - `recipe`: loads a `FoundationLabExperimentConfiguration` into Playground.
 - `guidedLab`: opens a focused API demonstration.
 - `workshop`: opens a schema or language progression.
-- `workspace`: opens Adapter Comparison.
 
 Do not add a second top-level destination for a feature that belongs in Library.
 Runnable prompt/tool examples should be recipes unless they genuinely need a
@@ -154,14 +153,6 @@ exposed through `FoundationLabBuiltInTool`:
 Tool recipes load these implementations into Playground. Do not recreate
 standalone tool screens. Preserve permission checks and require app-owned
 confirmation before side effects.
-
-## Workspaces
-
-### Adapter Comparison
-
-`Foundation Lab/AdapterStudio` contains the macOS adapter comparison engine and
-views. It is routed through `WorkspaceView` from Library. Adapter training
-and export live in `Tools/AdapterStudio` through the `fmas` CLI.
 
 ## Voice
 
@@ -243,7 +234,6 @@ Do not leave references to retired providers, screens, or navigation labels.
 Foundation Lab/                 Native app
 Foundation Lab Watch/           watchOS companion embedded in the iOS app (Private Cloud Compute only)
 FoundationLabCore/              Shared capability and experiment runtime
-Tools/AdapterStudio/            fmas adapter tooling
 BookPlaygrounds/                Chapter-oriented Xcode playgrounds
 ```
 
