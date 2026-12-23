@@ -74,13 +74,13 @@ struct MultilingualResponsesView: View {
 
     private var codeExample: String {
         """
-import FoundationLabCore
+import FoundationModelsKit
 
-let prompts: [LanguagePrompt] = [
-    .init(name: "English", text: "What is the capital of France?"),
-    .init(name: "Spanish", text: "¿Cuál es la capital de España?"),
-    .init(name: "French", text: "Quelle est la capitale de l'Allemagne?"),
-    .init(name: "German", text: "Was ist die Hauptstadt von Italien?")
+let prompts = [
+    (name: "English", text: "What is the capital of France?"),
+    (name: "Spanish", text: "¿Cuál es la capital de España?"),
+    (name: "French", text: "Quelle est la capitale de l'Allemagne?"),
+    (name: "German", text: "Was ist die Hauptstadt von Italien?")
 ]
 
 for prompt in prompts {
