@@ -27,6 +27,9 @@ enum NutritionHeuristic {
     }
 
     private static func portions(in description: String) -> [Portion]? {
+        // A symbol right before a number changes its meaning, as in ".5", "$5", or "-2".
+        guard description.firstMatch(of: /[^\p{L}\p{N}\s,&+]\p{N}/) == nil else { return nil }
+
         let words = description.lowercased()
             .replacing(/[^\p{L}\p{N}\s]/, with: " and ")
             .split(whereSeparator: \.isWhitespace)
