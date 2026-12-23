@@ -11,6 +11,27 @@ enum FoundationModelsPromptSupport {
         return combined.isEmpty ? nil : combined
     }
 
+    static func dateContextInstructions(
+        date: Date,
+        timeZone: TimeZone,
+        localeIdentifier: String
+    ) -> String {
+        let weekday = date.formatted(
+            Date.FormatStyle(
+                locale: Locale(identifier: "en_US_POSIX"),
+                calendar: Calendar(identifier: .gregorian),
+                timeZone: timeZone
+            )
+            .weekday(.wide)
+        )
+        return """
+        The user's current time zone is \(timeZone.identifier).
+        The user's current locale identifier is \(localeIdentifier).
+        The current local date and time is \(weekday), \(isoTimestamp(date, timeZoneIdentifier: timeZone.identifier)).
+        Use this information when interpreting relative dates like "today" or "tomorrow".
+        """
+    }
+
     static func resolvedTimeZone(identifier: String) -> TimeZone {
         TimeZone(identifier: identifier) ?? .current
     }
