@@ -67,8 +67,8 @@ public struct FoundationModelsNutritionAnalyzer: NutritionAnalyzing {
                     )
                 )
             ).content
-        } catch where FoundationModelErrorProjection.project(error)?.category == .guardrailViolation {
-            return localizedNutritionSummary(
+        } catch {
+            return try Self.templateSummary(
                 NutritionTotals(
                     foodName: parsedNutrition.foodName,
                     calories: parsedNutrition.calories,
@@ -76,9 +76,22 @@ public struct FoundationModelsNutritionAnalyzer: NutritionAnalyzing {
                     carbs: parsedNutrition.carbsGrams,
                     fat: parsedNutrition.fatGrams
                 ),
-                responseLanguage: request.responseLanguage
+                responseLanguage: request.responseLanguage,
+                recoveringFrom: error
             )
         }
+    }
+
+    /// Keeps the numbers the model already produced when it declines only the summary text.
+    static func templateSummary(
+        _ totals: NutritionTotals,
+        responseLanguage: String,
+        recoveringFrom error: any Error
+    ) throws -> String {
+        guard FoundationModelErrorProjection.project(error)?.category == .guardrailViolation else {
+            throw error
+        }
+        return localizedNutritionSummary(totals, responseLanguage: responseLanguage)
     }
 
     static func heuristicResult(

@@ -155,7 +155,7 @@ struct ProductionLanguageExampleView: View {
                     Divider()
 
                     VStack(alignment: .leading, spacing: Spacing.small) {
-                        Text(isHeuristic ? "Summary" : "Model Summary")
+                        Text("Summary")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.secondary)
 

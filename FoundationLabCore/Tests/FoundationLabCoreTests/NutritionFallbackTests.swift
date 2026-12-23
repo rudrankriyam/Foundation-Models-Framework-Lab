@@ -32,11 +32,30 @@ struct NutritionFallbackTests {
 
     @Test(arguments: [
         "grilled eggplant", "pineapple", "licorice", "a glass of water", "almond milk", "apple pie",
-        "eggs with chicken curry", "20 almonds", "one almond", "200 chicken", "no eggs"
+        "eggs with chicken curry", "20 almonds", "one almond", "dinner for 4 with pizza",
+        "3 for breakfast with eggs", "2 people, one pizza", "at 7 eggs", "for 2: rice", "for 2: eggs", "for 2 pizza", "1.5 eggs", "200 chicken", "no eggs"
     ])
     func unrecognizedMealsAreNotEstimated(meal: String) {
         #expect(throws: FoundationLabCoreError.self) {
             try result(for: meal, error: guardrail)
+        }
+    }
+
+    @Test func declinedSummaryKeepsTheModelNumbers() throws {
+        let totals = NutritionTotals(foodName: "Paella", calories: 510, protein: 24, carbs: 61, fat: 17)
+        let summary = try FoundationModelsNutritionAnalyzer.templateSummary(
+            totals,
+            responseLanguage: "English",
+            recoveringFrom: guardrail
+        )
+
+        #expect(summary.contains("Paella") && summary.contains("510"))
+        #expect(throws: CancellationError.self) {
+            try FoundationModelsNutritionAnalyzer.templateSummary(
+                totals,
+                responseLanguage: "English",
+                recoveringFrom: CancellationError()
+            )
         }
     }
 

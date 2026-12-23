@@ -28,8 +28,8 @@ enum NutritionHeuristic {
 
     private static func portions(in description: String) -> [Portion]? {
         let words = description.lowercased()
-            .replacing(/[,&+]/, with: " and ")
-            .split { !$0.isLetter && !$0.isNumber }
+            .replacing(/[^\p{L}\p{N}\s]/, with: " and ")
+            .split(whereSeparator: \.isWhitespace)
             .map(String.init)
         var portions: [Portion] = []
         var quantity: Int?
@@ -49,10 +49,11 @@ enum NutritionHeuristic {
 
             let word = words[index]
             if let number = Int(word) ?? numberWords[word] {
-                guard quantity == nil, (1...20).contains(number) else { return nil }
+                let countsPeople = index > 0 && words[index - 1] == "for"
+                guard quantity == nil, !countsPeople, (1...20).contains(number) else { return nil }
                 quantity = number
-            } else if !ignoredWords.contains(word) {
-                return nil
+            } else if !servingWords.contains(word) {
+                guard quantity == nil, connectingWords.contains(word) else { return nil }
             }
             followsFood = false
             index += 1
@@ -77,9 +78,13 @@ enum NutritionHeuristic {
         "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6
     ]
 
-    private static let ignoredWords: Set<String> = [
-        "a", "an", "and", "ate", "boiled", "bowl", "breakfast", "cup", "dinner", "for", "glass",
-        "grilled", "had", "i", "lunch", "my", "of", "plain", "scrambled", "snack", "some", "the", "with"
+    /// Words that can stand between a number and the food it counts.
+    private static let servingWords: Set<String> = [
+        "boiled", "bowl", "cup", "glass", "grilled", "of", "plain", "scrambled"
+    ]
+
+    private static let connectingWords: Set<String> = [
+        "a", "an", "and", "ate", "breakfast", "dinner", "for", "had", "i", "lunch", "my", "snack", "some", "the", "with"
     ]
 }
 
