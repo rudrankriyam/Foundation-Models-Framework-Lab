@@ -11,7 +11,7 @@ import sys
 
 SKIPPED = {
     "CodeViewer.swift",  # SwiftUI preview content
-    "ExperimentCodeGenerator.swift",  # a template, filled in from the experiment
+    "ExperimentCodeGenerator.swift",  # a template; WriteExports.swift checks its output
 }
 
 # Samples that leave out code on purpose, by file name and a line that only they contain.
@@ -19,6 +19,14 @@ INCOMPLETE = {
     ("DataContentLabLiveView.swift", "struct ColorSwatch: DataAttachmentRepresentable {"),
     ("ProviderBridgeWalkthroughView.swift", "struct MyLanguageModel: LanguageModel {"),
     ("SpotlightRAGLiveView.swift", "let session = LanguageModelSession(profile: SpotlightRAGProfile(tool: tool))"),
+}
+
+# Values that a sample uses without declaring them, and whose types belong to the app.
+APP_VALUES = {
+    "ToolCallingExperimentMode.swift": (
+        "let recorder = LocalReleaseRecordExecutionRecorder()\n"
+        "let tool = LocalReleaseRecordTool(recorder: recorder)\n"
+    ),
 }
 
 # Interpolated values, by the text between "\(" and ")". Anything else fails the run.
@@ -35,7 +43,9 @@ VALUES = {
 }
 
 LITERAL = re.compile(r'(#*)"""\n(.*?)\n([ \t]*)(?<!\\)"""\1', re.S)
-SWIFT = re.compile(r"^\s*(import |let |var |@Generable|struct |func |try )", re.M)
+SWIFT = re.compile(
+    r"^\s*(import |let |var |@Generable|struct |func |try |do \{|(for|if|guard|while|switch) .*\{$)", re.M
+)
 PYTHON = re.compile(r"^\s*(import \w+ as |from \w+ import |async def |def |with )", re.M)
 XCODE_27_3 = re.compile(r"@SessionState|@SessionBinding|DynamicInstructionsGroup|onDataEntry|@Guide\(key:")
 PATTERN_GUIDE = re.compile(r"\.pattern\(/(.*?)/\)")
@@ -89,15 +99,14 @@ def main():
             first_line = source[: literal.start()].count("\n") + 2
             location = f"{path.relative_to(root)}:{first_line}"
             problems += [f"{location}: error: {problem}" for problem in runtime_problems(text)]
-            if XCODE_27_3.search(text):
-                text = f"#if canImport(FoundationModels, _version: 2.2)\n{text}\n#endif"
-                first_line -= 1
 
             count += 1
-            sample = output / f"{count:03}" / "main.swift"
+            needs_27_3 = "-xcode-27.3" if XCODE_27_3.search(text) else ""
+            sample = output / f"{count:03}{needs_27_3}" / "main.swift"
             sample.parent.mkdir(parents=True)
             sample.write_text(
                 "import ExamplePrelude\n"
+                f"{APP_VALUES.get(path.name, '')}"
                 f'#sourceLocation(file: "{path.relative_to(root)}", line: {first_line})\n'
                 f"{text}\n"
             )
@@ -106,7 +115,7 @@ def main():
         sys.exit("No samples found")
     if problems:
         sys.exit("\n".join(problems))
-    print(f"Checking {count} samples, skipping {skipped} that leave out code on purpose")
+    print(f"Skipping {skipped} samples that leave out code on purpose")
 
 
 main()

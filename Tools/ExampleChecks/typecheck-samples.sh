@@ -8,9 +8,19 @@ trap 'rm -rf "$output"' EXIT
 python3 Tools/ExampleChecks/extract-samples.py "$output/samples"
 
 swift build
-modules="$(swift build --show-bin-path)"
+products="$(swift build --show-bin-path)"
 target="$(uname -m)-apple-macos27.3"
 examples="Foundation Lab/Views/Examples/Xcode27"
+
+xcrun swiftc \
+    "Foundation Lab/Views/Playground/ExperimentCodeGenerator.swift" \
+    Tools/ExampleChecks/WriteExports.swift \
+    "$products"/{FoundationLabCore,FoundationModelsKit,FoundationModelsTools}.o \
+    -parse-as-library \
+    -target "$target" \
+    -I "$products" \
+    -o "$output/write-exports"
+"$output/write-exports" "$output/samples"
 
 xcrun swiftc \
     -parse-as-library \
@@ -20,26 +30,46 @@ xcrun swiftc \
     -emit-module-path "$output/ExamplePrelude.swiftmodule" \
     Tools/ExampleChecks/ExamplePrelude.swift
 
-failures=0
+# FoundationModels 2.2 ships with Xcode 27.3.
+has_xcode_27_3_sdk=false
+printf '#if !canImport(FoundationModels, _version: 2.2)\n#error("older SDK")\n#endif\n' > "$output/sdk.swift"
+if xcrun swiftc -typecheck -target "$target" "$output/sdk.swift" 2>/dev/null; then
+    has_xcode_27_3_sdk=true
+fi
+
 count=0
+failures=0
+skipped=0
 for sample in "$output"/samples/*/main.swift; do
+    if [[ "$sample" == *-xcode-27.3/* && "$has_xcode_27_3_sdk" == false ]]; then
+        skipped=$((skipped + 1))
+        continue
+    fi
+
     count=$((count + 1))
-    xcrun swiftc \
+    if xcrun swiftc \
         -typecheck \
-        -suppress-warnings \
+        -diagnostic-style=llvm \
         -enable-bare-slash-regex \
         -target "$target" \
         -I "$output" \
-        -I "$modules" \
-        -I "$modules/Modules" \
+        -I "$products" \
         -F "$(xcrun --sdk macosx --show-sdk-platform-path)/Developer/Library/Frameworks" \
         "$sample" \
-        Tools/ExampleChecks/ExampleValues.swift \
         "$examples"/LocalReleaseRecord{Tool,Query,ExecutionRecorder}.swift \
         "$examples/SessionObservabilityProfile.swift" \
         "Foundation Lab/Services/GeminiDeveloperVideoLanguageModel.swift" \
-        || failures=$((failures + 1))
+        2> "$output/diagnostics"
+    then
+        grep 'warning: .*deprecated' "$output/diagnostics" | sed "s|^$output/samples/||" || true
+    else
+        failures=$((failures + 1))
+        cat "$output/diagnostics"
+    fi
 done
 
-echo "$((count - failures)) of $count displayed samples compile"
+if [ "$skipped" -gt 0 ]; then
+    echo "Skipped $skipped samples that need the Xcode 27.3 SDK"
+fi
+echo "$((count - failures)) of $count samples compile"
 [ "$failures" -eq 0 ]
