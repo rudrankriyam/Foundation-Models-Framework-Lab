@@ -6,9 +6,9 @@
 //
 
 import SwiftUI
-#if os(iOS)
+#if !os(macOS)
 import UIKit
-#elseif os(macOS)
+#else
 import AppKit
 #endif
 
@@ -50,13 +50,13 @@ struct HealthMessageBubbleView: View {
     }
 
     private func copyMessage() {
-        #if os(iOS)
+        #if !os(macOS)
         UIPasteboard.general.string = content
         UIAccessibility.post(
             notification: .announcement,
             argument: String(localized: "Message copied to the clipboard")
         )
-        #elseif os(macOS)
+        #else
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(content, forType: .string)
         #endif

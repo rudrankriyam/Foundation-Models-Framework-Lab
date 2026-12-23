@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-#if os(iOS)
+#if !os(macOS)
 import UIKit
 #endif
 
@@ -71,13 +71,13 @@ struct ResultDisplay: View {
   }
 
   private func copyToClipboard() {
-    #if os(iOS)
+    #if !os(macOS)
     UIPasteboard.general.string = result
     UIAccessibility.post(
       notification: .announcement,
       argument: String(localized: "Result copied to the clipboard")
     )
-    #elseif os(macOS)
+    #else
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(result, forType: .string)
     #endif

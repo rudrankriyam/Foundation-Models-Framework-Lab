@@ -10,10 +10,10 @@ import FoundationLabCore
 import FoundationModelsKit
 import Speech
 
-#if os(iOS)
+#if !os(macOS)
 import AVFoundation
 import UIKit
-#elseif os(macOS)
+#else
 import AppKit
 import AVFoundation
 #endif
@@ -289,11 +289,11 @@ final class PermissionManager: PermissionServiceProtocol {
     }
 
     func openSettings() {
-        #if os(iOS)
+        #if !os(macOS)
         if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
             UIApplication.shared.open(settingsURL)
         }
-        #elseif os(macOS)
+        #else
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy") {
             NSWorkspace.shared.open(url)
         }
