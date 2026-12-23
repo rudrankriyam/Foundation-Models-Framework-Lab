@@ -200,7 +200,7 @@ private extension LibraryView {
     }
 
     private func openSavedExperiment(_ experiment: FoundationLabExperimentConfiguration) {
-        experimentStore.load(experiment)
+        experimentStore.open(experiment)
         navigationCoordinator.openPlayground()
     }
 
@@ -222,7 +222,7 @@ private extension LibraryView {
     }
 
     private func openTemplate(_ configuration: FoundationLabExperimentConfiguration) {
-        experimentStore.load(configuration.asNewExperiment())
+        experimentStore.open(configuration.asNewExperiment())
         navigationCoordinator.openPlayground()
     }
 }

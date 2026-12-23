@@ -36,6 +36,9 @@ final class ExperimentStore {
     /// Bound edits intentionally do not affect this value.
     private(set) var activeExperimentLoadRevision = 0
 
+    /// A configuration waiting for the user to confirm that it may replace unsaved edits.
+    private(set) var pendingExperiment: FoundationLabExperimentConfiguration?
+
     var savedExperiments: [FoundationLabExperimentConfiguration] {
         libraryRepository.savedExperiments
     }
@@ -56,6 +59,17 @@ final class ExperimentStore {
             != Self.comparableConfiguration(savedExperiment)
     }
 
+    /// True when the active edits differ from what was loaded and exist in neither the Library nor Runs.
+    var hasUnrecoverableEdits: Bool {
+        let activeConfiguration = Self.comparableConfiguration(activeExperiment)
+        if let loadedExperiment, activeConfiguration == Self.comparableConfiguration(loadedExperiment) {
+            return false
+        }
+        return activeExperiment.hasContent
+            && hasUnsavedActiveExperiment
+            && !runs.contains { Self.comparableConfiguration($0.configuration) == activeConfiguration }
+    }
+
     @ObservationIgnored private let userDefaults: UserDefaults
     @ObservationIgnored private let activeExperimentKey: String
     @ObservationIgnored private let activeExperimentEncoder: JSONEncoder
@@ -63,6 +77,7 @@ final class ExperimentStore {
     @ObservationIgnored private var isNormalizingActiveExperiment = false
     @ObservationIgnored private var activeExperimentPersistenceTask: Task<Bool, Never>?
     @ObservationIgnored private var hasPendingActivationState = false
+    @ObservationIgnored private var loadedExperiment: FoundationLabExperimentConfiguration?
     private var activePersistenceErrorMessage: String?
 
     init(
@@ -105,24 +120,56 @@ extension ExperimentStore {
         if Self.activeStore == nil,
            self !== Self.fallback,
            Self.fallback.hasPendingActivationState {
-            let pendingExperiment = Self.fallback.activeExperiment
+            let requestedExperiment = Self.fallback.pendingExperiment ?? Self.fallback.activeExperiment
             Self.fallback.hasPendingActivationState = false
-            load(pendingExperiment)
+            Self.fallback.pendingExperiment = nil
+            open(requestedExperiment)
         }
 
         Self.activeStore = self
     }
 
-    func load(_ configuration: FoundationLabExperimentConfiguration) {
-        activeExperiment = configuration.normalized
-        activeExperimentLoadRevision += 1
-        markPendingActivationStateIfNeeded()
+    /// Loads a configuration, or holds it for confirmation when that would discard unsaved edits.
+    func open(_ configuration: FoundationLabExperimentConfiguration) {
+        if self === Self.fallback, Self.activeStore == nil {
+            pendingExperiment = configuration
+            hasPendingActivationState = true
+        } else if hasUnrecoverableEdits {
+            pendingExperiment = configuration
+        } else {
+            load(configuration)
+        }
+    }
+
+    /// Opens a run's configuration without letting a later save overwrite a newer saved experiment.
+    func open(_ run: FoundationLabExperimentRun) {
+        let configuration = run.configuration
+        let isOutdated = savedExperiments.contains {
+            $0.id == configuration.id
+                && Self.comparableConfiguration($0) != Self.comparableConfiguration(configuration)
+        }
+        open(isOutdated ? configuration.asNewExperiment() : configuration)
+    }
+
+    func confirmPendingExperiment(_ configuration: FoundationLabExperimentConfiguration) {
+        load(configuration)
+    }
+
+    func cancelPendingExperiment() {
+        pendingExperiment = nil
+    }
+
+    /// Accepts adjustments the app itself made to a configuration it just loaded.
+    func markActiveExperimentAsLoaded() {
+        loadedExperiment = activeExperiment
     }
 
     @discardableResult
     func newExperiment() -> FoundationLabExperimentConfiguration {
         let experiment = FoundationLabExperimentConfiguration(name: "")
+        pendingExperiment = nil
         activeExperiment = experiment
+        loadedExperiment = experiment
         activeExperimentLoadRevision += 1
         markPendingActivationStateIfNeeded()
         return experiment
@@ -219,6 +266,13 @@ extension ExperimentStore {
 }
 
 private extension ExperimentStore {
+    func load(_ configuration: FoundationLabExperimentConfiguration) {
+        pendingExperiment = nil
+        activeExperiment = configuration.normalized
+        loadedExperiment = activeExperiment
+        activeExperimentLoadRevision += 1
+    }
+
     static var activeSaveFailureMessage: String {
         String(localized: "Your active experiment couldn’t be saved. You can keep working and retry.")
     }
@@ -287,5 +341,11 @@ private extension ExperimentStore {
         if Self.activeStore == nil, self === Self.fallback {
             hasPendingActivationState = true
         }
+    }
+}
+
+private extension FoundationLabExperimentConfiguration {
+    var hasContent: Bool {
+        !name.isEmpty || !summary.isEmpty || !prompt.isEmpty || !instructions.isEmpty || !selectedTools.isEmpty
     }
 }
