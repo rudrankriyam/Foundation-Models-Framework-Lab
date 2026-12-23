@@ -8,8 +8,8 @@ providing focused labs for APIs that need a specialized interface.
 The app is designed for two complementary workflows:
 
 - Open a working recipe, change one thing, and run it immediately.
-- Compose custom prompts and tools, inspect every run,
-  compare adapters, and export reproducible evidence from the app.
+- Compose custom prompts and tools, inspect every run, and export reproducible
+  evidence from the app.
 
 <div align="center">
   <img src="images/FoundationLab-Library-macOS.png" alt="Foundation Lab for macOS showing the Library with editable recipes and built-in tool examples" width="1000"/>
@@ -39,7 +39,7 @@ Foundation Lab has three primary destinations:
 
 | Destination | Purpose |
 | --- | --- |
-| Library | Browse 18 editable recipes, 14 guided labs, three workshops, saved experiments, and one workspace. |
+| Library | Browse 18 editable recipes, 14 guided labs, three workshops, and saved experiments. |
 | Playground | Edit prompts and instructions, configure the model and tools, stream responses, use voice input, save experiments, and export Swift. |
 | Runs | Inspect persisted run status, configuration, transcript events, tool calls, timing, and token usage. |
 
@@ -48,7 +48,6 @@ Library entries identify how they open:
 - **Recipe** opens in Playground and can be edited, run, and saved.
 - **Guided Lab** uses a focused interface for a specific Foundation Models API.
 - **Workshop** groups related schema, language, or Xcode 27 examples without adding another top-level destination.
-- **Workspace** opens a dedicated tool such as Adapter Comparison.
 
 ## Requirements
 
@@ -141,28 +140,6 @@ When built with Xcode 27, Foundation Lab also demonstrates:
 The image-input probe under [`Tools/ImageInputProbe`](Tools/ImageInputProbe)
 can measure the current SDK's practical decoded-buffer boundary.
 
-## Workspaces
-
-### Adapter Comparison
-
-On macOS, import a `.fmadapter` package and run the same prompt through fresh
-base-model and adapter sessions. The workspace shows both streams and diagnostic
-time-to-first-token and total-duration measurements.
-
-Training and export remain in the companion `fmas` CLI:
-
-```bash
-python3.11 -m venv .venv-fmas
-source .venv-fmas/bin/activate
-python -m pip install -e Tools/AdapterStudio
-fmas init
-fmas setup
-fmas train-adapter --help
-fmas export --help
-```
-
-See [`Tools/AdapterStudio`](Tools/AdapterStudio) for the full workflow.
-
 ## Command-Line Interface
 
 The `afm` CLI now ships from the standalone
@@ -182,17 +159,20 @@ server-mode implementation.
 
 | Surface | Location | Purpose |
 | --- | --- | --- |
-| Foundation Lab | [`Foundation Lab`](Foundation%20Lab) | Native Library, Playground, Runs, guided labs, and workspaces |
+| Foundation Lab | [`Foundation Lab`](Foundation%20Lab) | Native Library, Playground, Runs, and guided labs |
 | FoundationLabCore | [`FoundationLabCore`](FoundationLabCore) | UI-independent requests, results, use cases, providers, and experiment models |
 | FoundationModelsKit | [`rryam/FoundationModelsKit`](https://github.com/rryam/FoundationModelsKit) | External transcript, context, history, and system-tool package |
 | AFM CLI | [`rudrankriyam/Foundation-Models-Framework-CLI`](https://github.com/rudrankriyam/Foundation-Models-Framework-CLI) | Scriptable Foundation Models workflows |
 | FoundationModelsBench | [`rudrankriyam/FoundationModelsBench`](https://github.com/rudrankriyam/FoundationModelsBench) | External quality, safety, tool-use, on-device, and Private Cloud Compute benchmark |
-| Adapter tooling | [`Tools/AdapterStudio`](Tools/AdapterStudio) | Adapter training and export with `fmas` |
 | Book playgrounds | [`BookPlaygrounds`](BookPlaygrounds) | Chapter-oriented `#Playground` examples |
 
 FoundationModelsBench and the AFM CLI are developed and released from their
-standalone repositories. Foundation Lab keeps the native app, app runtime, and
-adapter tooling here.
+standalone repositories. Foundation Lab keeps the native app and app runtime
+here.
+
+Adapter Studio and its `fmas` CLI were removed because Apple ended custom adapter
+support in OS 27. Commit [`231ce6d`](https://github.com/rudrankriyam/Foundation-Models-Framework-Lab/tree/231ce6d)
+has the final version of both.
 
 ## Swift Package Products
 
@@ -226,10 +206,7 @@ swift test
 
 On pull requests, CI runs the FoundationLabCore test suite (`swift test`) and
 typechecks the book playgrounds via `Tools/BookPlaygrounds/typecheck.sh`
-([`foundation-lab-pr.yml`](.github/workflows/foundation-lab-pr.yml)). A
-separate [`adapter-studio.yml`](.github/workflows/adapter-studio.yml) workflow
-lints and builds Foundation Lab for macOS and iOS Simulator when Adapter
-Studio files change.
+([`foundation-lab-pr.yml`](.github/workflows/foundation-lab-pr.yml)).
 
 ## TestFlight
 
