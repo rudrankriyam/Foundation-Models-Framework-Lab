@@ -7,6 +7,7 @@
 
 import Foundation
 import FoundationModels
+import SwiftData
 import SwiftUI
 
 struct AdaptiveNavigationView: View {
