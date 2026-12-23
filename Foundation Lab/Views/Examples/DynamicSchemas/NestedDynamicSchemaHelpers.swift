@@ -99,10 +99,11 @@ extension NestedDynamicSchemaView {
             ]
         )
 
-        // Register all schemas as dependencies
+        // The nested schemas are already inline. List a schema in dependencies
+        // only when another one refers to it by name with init(referenceTo:).
         let schema = try GenerationSchema(
             root: teamSchema,
-            dependencies: [addressSchema, personSchema]
+            dependencies: []
         )
         """
     }
@@ -214,7 +215,7 @@ extension NestedDynamicSchemaView {
 
         return try GenerationSchema(
             root: companySchema,
-            dependencies: [locationSchema, personSchema, departmentSchema]
+            dependencies: []
         )
     }
 
@@ -291,7 +292,7 @@ extension NestedDynamicSchemaView {
 
         return try GenerationSchema(
             root: orderSchema,
-            dependencies: [customerSchema, orderItemSchema, addressSchema, shippingSchema, paymentSchema]
+            dependencies: []
         )
     }
 
@@ -354,7 +355,7 @@ extension NestedDynamicSchemaView {
 
         return try GenerationSchema(
             root: eventSchema,
-            dependencies: [venueSchema, dateRangeSchema, speakerSchema, sessionSchema]
+            dependencies: []
         )
     }
 }

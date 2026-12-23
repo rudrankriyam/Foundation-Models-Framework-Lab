@@ -44,7 +44,7 @@ extension ArrayDynamicSchemaView {
 
         let schema = try GenerationSchema(
             root: arraySchema,
-            dependencies: [itemSchema]
+            dependencies: []
         )
 
         // The model will generate between 2 and 5 items

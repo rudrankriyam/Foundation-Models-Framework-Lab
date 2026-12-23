@@ -22,11 +22,11 @@ extension FormBuilderSchemaView {
 
         if lowercased.contains("email") || lowercased.contains("contact") {
             properties.append(
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "email",
                     type: String.self,
-                    guides: [.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z] {2,}$/)],
-                    description: "Email address"
+                    description: "Email address",
+                    isOptional: true
                 )
             )
         }
@@ -36,7 +36,7 @@ extension FormBuilderSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "phone",
                     type: String.self,
-                    guides: [.pattern(/\(\d {3}\) \d {3}-\d {4}/)],
+                    guides: [.pattern(SchemaPatterns.usPhoneNumber)],
                     description: "Phone number (US format)",
                     isOptional: true
                 )
@@ -137,16 +137,16 @@ extension FormBuilderSchemaView {
                     type: String.self,
                     description: "Applicant's full name"
                 ),
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "email",
                     type: String.self,
-                    guides: [.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z] {2,}$/)],
-                    description: "Email address"
+                    description: "Email address",
+                    isOptional: true
                 ),
                 DynamicSchemaHelpers.guidedProperty(
                     "phone",
                     type: String.self,
-                    guides: [.pattern(/\(\d {3}\) \d {3}-\d {4}/)],
+                    guides: [.pattern(SchemaPatterns.usPhoneNumber)],
                     description: "Phone number",
                     isOptional: true
                 )

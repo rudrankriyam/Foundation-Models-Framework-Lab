@@ -22,13 +22,13 @@ extension GuidedDynamicSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "phoneNumber",
                     type: String.self,
-                    guides: [.pattern(/\(\d {3}\) \d {3}-\d {4}/)],
+                    guides: [.pattern(SchemaPatterns.usPhoneNumber)],
                     description: "US phone number"
                 ),
                 DynamicSchemaHelpers.guidedProperty(
                     "extension",
                     type: String.self,
-                    guides: [.pattern(/x\d {3,4}/)],
+                    guides: [.pattern(SchemaPatterns.phoneExtension)],
                     description: "Extension",
                     isOptional: true
                 )
@@ -207,7 +207,7 @@ extension GuidedDynamicSchemaView {
                     }
                     return false
                 }.count
-                validations.append("\nAll \(validPhones) phone numbers match pattern")
+                validations.append("\n\(validPhones) of \(entries.count) phone numbers match the pattern")
             }
 
         case 1: // Range validation
@@ -218,7 +218,7 @@ extension GuidedDynamicSchemaView {
                     }
                     return false
                 }.count
-                validations.append("\nAll \(pricesInRange) prices within $10-$100 range")
+                validations.append("\n\(pricesInRange) of \(products.count) prices are within the $10-$100 range")
             }
 
         case 2: // Array constraints
