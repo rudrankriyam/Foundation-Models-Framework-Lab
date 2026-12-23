@@ -10,7 +10,7 @@ import FoundationModelsKit
 import SwiftUI
 
 struct ModelAvailabilityView: View {
-  @State private var availabilityStatus = "Run the check to see whether the on-device model is ready."
+  @State private var availabilityStatus: LocalizedStringResource = "Run the check to see whether the on-device model is ready."
   @State private var isChecking = false
   @State private var isAvailable: Bool?
 
@@ -81,24 +81,28 @@ struct ModelAvailabilityView: View {
     isChecking = false // Also reset the checking state
   }
 
-  private func availabilityMessage(for result: FoundationModelAvailability) -> String {
+  private func availabilityMessage(for result: FoundationModelAvailability) -> LocalizedStringResource {
     guard !result.isAvailable else {
       return "Apple Intelligence is available and the on-device model is ready."
     }
 
     switch result.reason {
     case .deviceNotEligible:
-      return "Apple Intelligence is not available because this device is not eligible. "
-        + "Foundation Lab requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ "
-        + "on supported Apple Intelligence hardware."
+      return """
+        Apple Intelligence is not available because this device is not eligible. \
+        Foundation Lab requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ \
+        on supported Apple Intelligence hardware.
+        """
     case .appleIntelligenceNotEnabled:
       return "Apple Intelligence is not enabled. Turn it on in Settings, then try again."
     case .modelNotReady:
       return "The on-device model is still downloading. Wait for it to finish, then check again."
     case .unknown, .none:
-      return "Apple Intelligence is not available on this device right now. "
-        + "This feature requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ "
-        + "and a compatible Apple device with Apple Intelligence enabled."
+      return """
+        Apple Intelligence is not available on this device right now. \
+        This feature requires iOS 26.0+, macOS 26.0+, or visionOS 26.0+ \
+        and a compatible Apple device with Apple Intelligence enabled.
+        """
     }
   }
 
@@ -127,7 +131,7 @@ struct ModelAvailabilityView: View {
 
 private struct RequirementRow: View {
   let icon: String
-  let text: String
+  let text: LocalizedStringResource
 
   var body: some View {
     HStack(spacing: 12) {
