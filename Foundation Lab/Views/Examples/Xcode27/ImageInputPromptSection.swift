@@ -31,6 +31,12 @@ struct ImageInputPromptSection: View {
                 }
                 .frame(minHeight: FoundationLabLayout.minimumTouchTarget)
 
+                if let message = recipe.missingToolsMessage {
+                    Label(message, systemImage: "exclamationmark.circle.fill")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+
                 TextField("Ask about the image", text: $prompt, axis: .vertical)
                     .lineLimit(3...8)
                     .textFieldStyle(.roundedBorder)
