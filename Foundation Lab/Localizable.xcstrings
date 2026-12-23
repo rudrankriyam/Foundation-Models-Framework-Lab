@@ -23784,6 +23784,70 @@
         }
       }
     },
+    "The text and barcode tools are not in the simulator SDK, so this runs without them. Use a device to try them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Tools für Text und Barcodes fehlen im Simulator-SDK, daher läuft dies ohne sie. Probiere sie auf einem Gerät aus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The text and barcode tools are not in the simulator SDK, so this runs without them. Use a device to try them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las herramientas de texto y códigos de barras no están en el SDK del simulador, así que esto se ejecuta sin ellas. Pruébalas en un dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les outils de texte et de codes-barres ne sont pas dans le SDK du simulateur ; l'exécution se fait donc sans eux. Essaie-les sur un appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli strumenti per testo e codici a barre non sono nell'SDK del simulatore, quindi l'esecuzione avviene senza. Provali su un dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキストとバーコードのツールはシミュレータSDKに含まれていないため、ツールなしで実行されます。デバイスでお試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "텍스트 및 바코드 도구가 시뮬레이터 SDK에 없어 도구 없이 실행됩니다. 기기에서 사용해 보세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As ferramentas de texto e código de barras não estão no SDK do simulador, então isto é executado sem elas. Experimente em um dispositivo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模拟器 SDK 中没有文本和条码工具，因此将在没有这些工具的情况下运行。请在设备上试用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模擬器 SDK 中沒有文字和條碼工具，因此會在沒有這些工具的情況下執行。請在裝置上試用。"
+          }
+        }
+      }
+    },
     "Text & Codes" : {
       "localizations" : {
         "de" : {

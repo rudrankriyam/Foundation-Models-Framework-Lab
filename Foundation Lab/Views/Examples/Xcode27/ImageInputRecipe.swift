@@ -113,7 +113,24 @@ extension ImageInputRecipe {
         case .altText, .screenshotBug, .uiAudit:
             []
         case .textAndCodes:
+            #if canImport(_Vision_FoundationModels)
             [OCRTool(), BarcodeReaderTool()]
+            #else
+            []
+            #endif
         }
+    }
+
+    /// Explains why the recipe runs without its tools. The simulator SDKs do not include them.
+    var missingToolsMessage: String? {
+        #if canImport(_Vision_FoundationModels)
+        nil
+        #else
+        self == .textAndCodes
+            ? String(
+                localized: "The text and barcode tools are not in the simulator SDK, so this runs without them. Use a device to try them."
+            )
+            : nil
+        #endif
     }
 }
