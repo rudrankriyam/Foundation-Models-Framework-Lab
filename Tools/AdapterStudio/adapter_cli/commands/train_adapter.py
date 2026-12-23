@@ -1,13 +1,13 @@
 """Train adapter command - Train adapter with toy dataset or custom data"""
 
 import os
-import shutil
 import subprocess
 from argparse import Namespace
 from datetime import datetime
 from pathlib import Path
 
 from .. import EXIT_FAILURE, EXIT_USAGE
+from ..checkpoints import keep_saved_checkpoints
 from ..config import get_toolkit_path
 
 
@@ -157,31 +157,17 @@ def run_train_adapter(args: Namespace) -> int:
         if result.returncode == 0:
             print(f"\nTraining complete! Checkpoints saved to: {checkpoint_dir}\n")
         else:
-            print(f"\nTraining failed with exit code {result.returncode}. Cleaning up checkpoint directory.\n")
-            if created_checkpoint_dir:
-                try:
-                    shutil.rmtree(checkpoint_dir)
-                except Exception as cleanup_error:
-                    print(f"Warning: Could not clean up checkpoint directory: {cleanup_error}\n")
+            print(f"\nTraining failed with exit code {result.returncode}.\n")
+            keep_saved_checkpoints(checkpoint_dir, created_checkpoint_dir)
 
         return result.returncode
     except subprocess.TimeoutExpired:
         print("\n\nTraining timed out (exceeded 24 hours). Consider reducing epochs or batch size.\n")
-        print("Cleaning up checkpoint directory.\n")
-        if created_checkpoint_dir:
-            try:
-                shutil.rmtree(checkpoint_dir)
-            except Exception as cleanup_error:
-                print(f"Warning: Could not clean up checkpoint directory: {cleanup_error}\n")
+        keep_saved_checkpoints(checkpoint_dir, created_checkpoint_dir)
         return EXIT_FAILURE
     except KeyboardInterrupt:
         print("\n\nTraining cancelled.\n")
-        print("Cleaning up checkpoint directory.\n")
-        if created_checkpoint_dir:
-            try:
-                shutil.rmtree(checkpoint_dir)
-            except Exception as cleanup_error:
-                print(f"Warning: Could not clean up checkpoint directory: {cleanup_error}\n")
+        keep_saved_checkpoints(checkpoint_dir, created_checkpoint_dir)
         return EXIT_FAILURE
     except FileNotFoundError as e:
         print(f"Error: File not found: {e}\n")
