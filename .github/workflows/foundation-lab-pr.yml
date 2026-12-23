@@ -51,9 +51,6 @@ jobs:
       - name: Typecheck book playgrounds
         run: bash Tools/BookPlaygrounds/typecheck.sh
 
-      - name: Typecheck displayed samples
-        run: bash Tools/ExampleChecks/typecheck-samples.sh
-
       - name: Build Foundation Lab for macOS
         run: |
           xcodebuild \
@@ -71,3 +68,8 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             build-for-testing
+
+      # Runs even if a build failed, so that neither result hides the other.
+      - name: Typecheck displayed samples
+        if: ${{ !cancelled() }}
+        run: bash Tools/ExampleChecks/typecheck-samples.sh
