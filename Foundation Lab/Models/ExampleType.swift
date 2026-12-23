@@ -35,6 +35,7 @@ enum ExampleType: String, CaseIterable, Identifiable {
     case toolCallTrajectoryViewer = "tool_call_trajectory_viewer"
     case foundationModelsSecurityPlayground = "foundation_models_security_playground"
     case usagePerformanceTrace = "usage_performance_trace"
+    case errorRecoveryLab = "error_recovery_lab"
     case spotlightRAGExplorer = "spotlight_rag_explorer"
     case providerBridgeWalkthrough = "provider_bridge_walkthrough"
     case dataContentLab = "data_content_lab"
@@ -55,7 +56,8 @@ extension ExampleType {
                 .contextWindowInspector,
                 .privateCloudCompute,
                 .imageInputPlayground,
-                .usagePerformanceTrace
+                .usagePerformanceTrace,
+                .errorRecoveryLab
             ]
         ),
         Xcode27ExampleSection(
@@ -149,6 +151,8 @@ extension ExampleType {
             return "Security Boundaries"
         case .usagePerformanceTrace:
             return "Usage & Performance"
+        case .errorRecoveryLab:
+            return "Error Recovery"
         case .spotlightRAGExplorer:
             return "Spotlight RAG"
         case .providerBridgeWalkthrough:
@@ -220,6 +224,8 @@ extension ExampleType {
             return "Separate framework guarantees from app responsibilities"
         case .usagePerformanceTrace:
             return "Measure response timing and reported token usage"
+        case .errorRecoveryLab:
+            return "Trigger real model errors and recover from each one"
         case .spotlightRAGExplorer:
             return "Ground responses in content indexed by your app"
         case .providerBridgeWalkthrough:
@@ -291,6 +297,8 @@ extension ExampleType {
             return "exclamationmark.shield"
         case .usagePerformanceTrace:
             return "speedometer"
+        case .errorRecoveryLab:
+            return "arrow.uturn.backward.circle"
         case .spotlightRAGExplorer:
             return "magnifyingglass.circle"
         case .providerBridgeWalkthrough:
