@@ -69,7 +69,7 @@ actor HealthKitService {
         async let steps = fetchSteps(from: startOfDay, to: endOfDay)
         async let activeEnergy = fetchActiveEnergy(from: startOfDay, to: endOfDay)
         async let distance = fetchDistance(from: startOfDay, to: endOfDay)
-        async let heartRate = fetchLatestHeartRate()
+        async let heartRate = fetchLatestHeartRate(from: startOfDay, to: endOfDay)
         async let sleep = fetchLastNightSleep()
 
         return await TodayHealthMetrics(
@@ -126,14 +126,15 @@ actor HealthKitService {
         .map { $0 / metersToKilometers }
     }
 
-    func fetchLatestHeartRate() async -> Double? {
+    func fetchLatestHeartRate(from startDate: Date, to endDate: Date) async -> Double? {
         guard let healthStore = healthStore,
               let heartRateType = HKObjectType.quantityType(forIdentifier: .heartRate) else {
             return nil
         }
 
+        let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate)
         let descriptor = HKSampleQueryDescriptor(
-            predicates: [HKSamplePredicate.quantitySample(type: heartRateType)],
+            predicates: [HKSamplePredicate.quantitySample(type: heartRateType, predicate: predicate)],
             sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)],
             limit: 1
         )
