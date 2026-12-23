@@ -41064,66 +41064,66 @@
         }
       }
     },
-    "Waited for the first response, then sent the request again" : {
+    "Waited until the session was free, then sent the request again" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf die erste Antwort gewartet und die Anfrage dann erneut gesendet"
+            "value" : "Gewartet, bis die Sitzung frei war, und die Anfrage dann erneut gesendet"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waited for the first response, then sent the request again"
+            "value" : "Waited until the session was free, then sent the request again"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se esperó la primera respuesta y se envió la solicitud de nuevo"
+            "value" : "Se esperó a que la sesión estuviera libre y se envió la solicitud de nuevo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attente de la première réponse, puis renvoi de la requête"
+            "value" : "Attente que la session soit libre, puis renvoi de la requête"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attesa la prima risposta, poi richiesta inviata di nuovo"
+            "value" : "Attesa che la sessione fosse libera, poi richiesta inviata di nuovo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最初の応答を待ってからリクエストを再送信しました"
+            "value" : "セッションが空くまで待ってからリクエストを再送信しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "첫 번째 응답을 기다린 뒤 요청을 다시 보냈습니다"
+            "value" : "세션이 비기를 기다린 뒤 요청을 다시 보냈습니다"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aguardou a primeira resposta e enviou o pedido novamente"
+            "value" : "Aguardou a sessão ficar livre e enviou o pedido novamente"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "等待第一个回答后重新发送了请求"
+            "value" : "等待会话空闲后重新发送了请求"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "等待第一個回答後重新傳送了要求"
+            "value" : "等待工作階段閒置後重新傳送了要求"
           }
         }
       }

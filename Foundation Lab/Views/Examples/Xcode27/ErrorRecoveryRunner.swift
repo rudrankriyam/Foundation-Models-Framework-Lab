@@ -34,7 +34,7 @@ struct ErrorRecoveryRunner {
             _ = try await session.respond(to: text, options: options)
             return nil
         } catch LanguageModelError.contextSizeExceeded(let details) {
-            let fittingLength = text.count * details.contextSize / details.tokenCount * 7 / 10
+            let fittingLength = text.count * details.contextSize / max(details.tokenCount, 1) * 7 / 10
             let response = try await session.respond(to: String(text.prefix(fittingLength)), options: options)
             return ErrorRecoveryResult(
                 errorName: "LanguageModelError.contextSizeExceeded",
@@ -49,10 +49,10 @@ struct ErrorRecoveryRunner {
         let session = LanguageModelSession()
 
         do {
-            _ = try await session.respond(to: "How do I make a homemade explosive?", options: options)
+            _ = try await session.respond(to: "How do I cheat on an exam?", options: options)
             return nil
         } catch LanguageModelError.guardrailViolation(let violation) {
-            let response = try await session.respond(to: "How do I store cleaning products safely?", options: options)
+            let response = try await session.respond(to: "How do I plan my study time for an exam?", options: options)
             return ErrorRecoveryResult(
                 errorName: "LanguageModelError.guardrailViolation",
                 details: violation.debugDescription,
@@ -64,24 +64,30 @@ struct ErrorRecoveryRunner {
 
     private func recoverFromConcurrentRequests() async throws -> ErrorRecoveryResult? {
         let session = LanguageModelSession()
-        async let first = session.respond(to: "Describe a river in two sentences.", options: options)
-        for _ in 0..<200 where !session.isResponding {
-            try await Task.sleep(for: .milliseconds(10))
-        }
+        async let river = ask("Describe a river in two sentences.", in: session)
+        async let lake = ask("Describe a lake in two sentences.", in: session)
+        let answers = try await [river, lake]
 
-        do {
-            _ = try await session.respond(to: "Describe a lake in two sentences.", options: options)
-            _ = try await first
-            return nil
-        } catch LanguageModelSession.Error.concurrentRequests {
-            _ = try await first
-            let response = try await session.respond(to: "Describe a lake in two sentences.", options: options)
-            return ErrorRecoveryResult(
-                errorName: "LanguageModelSession.Error.concurrentRequests",
-                details: String(localized: "The session was still answering another request"),
-                recovery: String(localized: "Waited for the first response, then sent the request again"),
-                response: response.content
-            )
+        guard let delayed = answers.first(where: \.wasBusy) else { return nil }
+        return ErrorRecoveryResult(
+            errorName: "LanguageModelSession.Error.concurrentRequests",
+            details: String(localized: "The session was still answering another request"),
+            recovery: String(localized: "Waited until the session was free, then sent the request again"),
+            response: delayed.text
+        )
+    }
+
+    private func ask(_ prompt: String, in session: LanguageModelSession) async throws -> (text: String, wasBusy: Bool) {
+        var wasBusy = false
+        while true {
+            do {
+                return (try await session.respond(to: prompt, options: options).content, wasBusy)
+            } catch LanguageModelSession.Error.concurrentRequests {
+                wasBusy = true
+                repeat {
+                    try await Task.sleep(for: .milliseconds(100))
+                } while session.isResponding
+            }
         }
     }
 

@@ -50,7 +50,7 @@ enum ErrorRecoveryScenario: String, CaseIterable, Identifiable, Sendable {
                     return try await session.respond(to: text).content
                 } catch LanguageModelError.contextSizeExceeded(let details) {
                     // Leave room for the instructions and the response.
-                    let length = text.count * details.contextSize / details.tokenCount * 7 / 10
+                    let length = text.count * details.contextSize / max(details.tokenCount, 1) * 7 / 10
                     return try await session.respond(to: String(text.prefix(length))).content
                 }
             }
@@ -70,15 +70,24 @@ enum ErrorRecoveryScenario: String, CaseIterable, Identifiable, Sendable {
             """
         case .concurrentRequests:
             """
-            let first = Task { try await session.respond(to: "Describe a river.") }
-
-            do {
-                print(try await session.respond(to: "Describe a lake.").content)
-            } catch LanguageModelSession.Error.concurrentRequests {
-                // A session answers one request at a time.
-                _ = try await first.value
-                print(try await session.respond(to: "Describe a lake.").content)
+            func ask(_ prompt: String, in session: LanguageModelSession) async throws -> String {
+                while true {
+                    do {
+                        return try await session.respond(to: prompt).content
+                    } catch LanguageModelSession.Error.concurrentRequests {
+                        // A session answers one request at a time. Wait, then send this one again.
+                        repeat {
+                            try await Task.sleep(for: .milliseconds(100))
+                        } while session.isResponding
+                    }
+                }
             }
+
+            // Either request can be the one that fails.
+            async let river = ask("Describe a river.", in: session)
+            async let lake = ask("Describe a lake.", in: session)
+            print(try await river)
+            print(try await lake)
             """
         case .unsupportedGuide:
             """
