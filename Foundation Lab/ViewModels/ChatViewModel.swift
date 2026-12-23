@@ -246,7 +246,10 @@ extension ChatViewModel {
         applySamplingMode(effectiveConfiguration.generationOptions.sampling)
 
         conversationEngine.rebuild(
-            baseInstructions: effectiveConfiguration.instructions,
+            baseInstructions: FoundationLabBuiltInTool.sessionInstructions(
+                effectiveConfiguration.instructions,
+                for: effectiveConfiguration.selectedTools
+            ),
             modelRuntime: effectiveConfiguration.modelRuntime,
             reasoningLevel: effectiveConfiguration.reasoningLevel,
             guardrails: .default,
@@ -268,6 +271,10 @@ extension ChatViewModel {
             activeExperimentLoadRevision = loadRevision
         }
         return effectiveConfiguration
+    }
+
+    var needsDateRefreshBeforeRun: Bool {
+        sessionCount == 1 && FoundationLabBuiltInTool.needsDateRefresh(for: selectedTools, before: session.transcript)
     }
 
     func applyGenerationOptions(_ options: FoundationModelGenerationOptions) {
