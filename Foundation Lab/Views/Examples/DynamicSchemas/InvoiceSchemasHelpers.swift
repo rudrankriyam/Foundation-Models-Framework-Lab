@@ -76,7 +76,9 @@ extension InvoiceSchemas {
         }
 
         // Check tax calculation
-        let expectedTax = subtotal * taxRate
+        let discount = abs(invoice["discountAmount"] as? Double ?? 0)
+        let taxableAmount = subtotal - discount
+        let expectedTax = taxableAmount * taxRate / 100
         let taxDifference = abs(expectedTax - taxAmount)
         if taxDifference > 0.01 {
             issues.append(String(format: "Tax calculation error: expected %.2f, got %.2f",
@@ -84,7 +86,7 @@ extension InvoiceSchemas {
         }
 
         // Check total calculation
-        let expectedTotal = subtotal + taxAmount
+        let expectedTotal = taxableAmount + taxAmount
         let totalDifference = abs(expectedTotal - total)
         if totalDifference > 0.01 {
             issues.append(String(format: "Total calculation error: expected %.2f, got %.2f",
