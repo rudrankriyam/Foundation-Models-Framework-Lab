@@ -35,8 +35,10 @@ nonisolated enum ExtractedContactDetails {
         // Whole addresses and numbers, so a part of one does not pass for it.
         let address = /[\p{Latin}\d_][\p{Latin}\d._%+'-]*@[\p{Latin}\d.-]+\.\p{Latin}{2,}/
         let addresses = Set(source.matches(of: address).map { $0.output.lowercased() })
-        let numbers = phoneNumbers(in: source)
-        let numbersWithExtension = phoneNumbersWithExtension(in: source)
+        // Also read "94105 (212) 555-0187" as two numbers.
+        let numbersText = source + "\n;\n" + source.replacing(/(\d{4}) +(?=[+(])/) { "\($0.output.1); " }
+        let numbers = phoneNumbers(in: numbersText)
+        let numbersWithExtension = phoneNumbersWithExtension(in: numbersText)
 
         return values(for: "email", in: object).filter { !addresses.contains(halfwidth($0).lowercased()) }
             + values(for: "phone", in: object).filter {
@@ -66,10 +68,12 @@ nonisolated enum ExtractedContactDetails {
     }
 
     /// Japanese, Chinese, and Korean text can use full-width letters, digits, and punctuation, and
-    /// other dashes in a number: U+2010 to U+2015, U+2212, and the long vowel mark.
+    /// other dashes in a number: U+2010 to U+2015, U+2212, and the long vowel mark. Some texts put
+    /// no-break spaces between the parts of a number.
     private static func halfwidth(_ text: String) -> String {
         (text.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? text)
             .replacing(/(\d)[\u{2010}-\u{2015}\u{2212}\u{30FC}\u{FF70}](?=\d)/) { "\($0.output.1)-" }
+            .replacing(/[\u{A0}\u{2007}\u{202F}]/, with: " ")
     }
 
     private static func digits(in number: String) -> String {

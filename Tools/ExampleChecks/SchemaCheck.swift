@@ -104,7 +104,13 @@ struct SchemaCheck {
             ("phone", "(212) 555-0187", "Call (212) 555-0187 ext. 42.", true),
             ("phone", "415-555-0136 x903", "Call 415-555-0136.", false),
             ("phone", "415-555-0136 x90", "Call 415-555-0136 x903.", false),
-            ("phone", "555-0136 x903", "Call 415-555-0136 x903.", false)
+            ("phone", "555-0136 x903", "Call 415-555-0136 x903.", false),
+            ("phone", "(212) 555-0187", "Zip 94105 (212) 555-0187", true),
+            ("phone", "+44 20 7946 0958", "Zip 94105 +44 20 7946 0958", true),
+            ("phone", "(212) 555-0187 x42", "Zip 94105 (212) 555-0187 x42", true),
+            ("phone", "(20) 7946 0958", "Call +44 (20) 7946 0958.", false),
+            ("phone", "+44 20 7946 0958", "Call +44\u{A0}20\u{202F}7946\u{A0}0958.", true),
+            ("phone", "7946 0958", "Call +44\u{A0}20\u{202F}7946\u{A0}0958.", false)
         ]
         for (text, email, phone) in contactTexts {
             samples.append(("email", "someone@example.com", text, false))
