@@ -222,7 +222,7 @@ private extension ImageInputViewModel {
                 orientation: selection.orientation
             )
             .label("selected-image")
-            let session = LanguageModelSession()
+            let session = LanguageModelSession(tools: recipe.tools)
             let clock = ContinuousClock()
             let startedAt = clock.now
             let response = try await session.respond {
@@ -245,6 +245,10 @@ private extension ImageInputViewModel {
                 totalTokens: response.usage.totalTokenCount,
                 transcriptEntryCount: session.transcript.count,
                 attachmentSegmentCount: Self.attachmentSegmentCount(in: session.transcript),
+                toolCalls: session.transcript.flatMap { entry -> [String] in
+                    guard case .toolCalls(let calls) = entry else { return [] }
+                    return calls.map(\.toolName)
+                },
                 duration: startedAt.duration(to: finishedAt)
             )
         } catch is CancellationError {
