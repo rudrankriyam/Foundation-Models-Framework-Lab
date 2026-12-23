@@ -769,6 +769,70 @@
         }
       }
     },
+    "No estimate: the model declined this meal and the built-in food table can’t estimate it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Modell hat diese Mahlzeit abgelehnt und die integrierte Lebensmitteltabelle kann sie nicht schätzen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No estimate: the model declined this meal and the built-in food table can’t estimate it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo rechazó esta comida y la tabla de alimentos integrada no puede estimarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle a refusé ce repas et la table d’aliments intégrée ne peut pas l’estimer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello ha rifiutato questo pasto e la tabella degli alimenti integrata non può stimarlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデルがこの食事の分析を拒否し、内蔵の食品表でも推定できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델이 이 식사의 분석을 거부했으며 내장 음식 표로도 추정할 수 없습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo recusou esta refeição e a tabela de alimentos integrada não consegue estimá-la."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型拒绝分析这一餐，内置食物表也无法估算。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型拒絕分析這一餐，內建食物表也無法估算。"
+          }
+        }
+      }
+    },
     "No Experiment Selected" : {
       "localizations" : {
         "de" : {
@@ -957,6 +1021,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "尚未回報"
+          }
+        }
+      }
+    },
+    "Numbers come from a small built-in food table, because the model declined this meal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Modell hat diese Mahlzeit abgelehnt. Diese Werte stammen aus einer kleinen integrierten Lebensmitteltabelle."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numbers come from a small built-in food table, because the model declined this meal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo rechazó esta comida. Estos números provienen de una pequeña tabla de alimentos integrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle a refusé ce repas. Ces chiffres proviennent d’une petite table d’aliments intégrée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello ha rifiutato questo pasto. Questi numeri provengono da una piccola tabella degli alimenti integrata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデルがこの食事の分析を拒否しました。これらの数値は内蔵の小さな食品表に基づいています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델이 이 식사의 분석을 거부했습니다. 이 수치는 작은 내장 음식 표에서 가져온 것입니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O modelo recusou esta refeição. Estes números vêm de uma pequena tabela de alimentos integrada."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型拒绝分析这一餐。这些数字来自一个小型内置食物表。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型拒絕分析這一餐。這些數字來自小型內建食物表。"
           }
         }
       }
