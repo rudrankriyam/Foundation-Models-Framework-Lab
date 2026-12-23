@@ -22,11 +22,11 @@ extension FormBuilderSchemaView {
 
         if lowercased.contains("email") || lowercased.contains("contact") {
             properties.append(
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "email",
                     type: String.self,
-                    guides: [.pattern(SchemaPatterns.email)],
-                    description: "Email address"
+                    description: "Email address",
+                    isOptional: true
                 )
             )
         }
@@ -137,11 +137,11 @@ extension FormBuilderSchemaView {
                     type: String.self,
                     description: "Applicant's full name"
                 ),
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "email",
                     type: String.self,
-                    guides: [.pattern(SchemaPatterns.email)],
-                    description: "Email address"
+                    description: "Email address",
+                    isOptional: true
                 ),
                 DynamicSchemaHelpers.guidedProperty(
                     "phone",

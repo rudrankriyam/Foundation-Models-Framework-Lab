@@ -29,7 +29,7 @@ extension UnionTypesSchemaView {
                 ISO timestamp)
                 • User Message (from, to, content, priority: low/normal/high/urgent, \
                 timestamp)
-                • Error (code matching [A-Z]{3}-\\d{3,4}, message, stackTrace, timestamp)
+                • Error (code matching \\w{3}-\\d{3,4}, message, stackTrace, timestamp)
                 """
         default: return ""
         }
@@ -45,11 +45,11 @@ extension UnionTypesSchemaView {
                     type: String.self,
                     description: "Person's full name"
                 ),
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "email",
                     type: String.self,
-                    guides: [.pattern(SchemaPatterns.email)],
-                    description: "Email address"
+                    description: "Email address",
+                    isOptional: true
                 ),
                 DynamicSchemaHelpers.typedProperty(
                     "role",
@@ -75,10 +75,9 @@ extension UnionTypesSchemaView {
                     description: "Industry sector",
                     isOptional: true
                 ),
-                DynamicSchemaHelpers.guidedProperty(
+                DynamicSchemaHelpers.typedProperty(
                     "contactEmail",
                     type: String.self,
-                    guides: [.pattern(SchemaPatterns.email)],
                     description: "Contact email",
                     isOptional: true
                 )

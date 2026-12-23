@@ -11,7 +11,7 @@ sources=(
     "$schemas"/NestedDynamicSchemaHelpers.swift
     "$schemas"/{FormBuilder,Referenced,UnionTypes}SchemaHelpers.swift
     "$schemas"/{GuidedDynamicSchema,SchemaErrorHandling,InvoiceSchemas}Helpers.swift
-    "$schemas"/{InvoiceSchemas,SchemaPatterns}.swift
+    "$schemas"/{ExtractedEmails,InvoiceSchemas,SchemaPatterns}.swift
 )
 
 xcrun swiftc \

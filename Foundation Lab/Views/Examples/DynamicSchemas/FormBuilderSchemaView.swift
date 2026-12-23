@@ -76,7 +76,7 @@ struct FormBuilderSchemaView: View {
                     prompt: "Extract form data from: \(formData)",
                     schema: extractionSchema
                 ) { content in
-                    let extractedData = formatGeneratedContent(content)
+                    let extractedData = ExtractedEmails.flagUnknown(in: formatGeneratedContent(content), source: formData)
                     return """
                     Generated Form Schema
 
@@ -113,7 +113,7 @@ struct FormBuilderSchemaView: View {
                     prompt: "Extract job application data from: \(formData)",
                     schema: extractionSchema
                 ) { content in
-                    let extractedData = formatGeneratedContent(content)
+                    let extractedData = ExtractedEmails.flagUnknown(in: formatGeneratedContent(content), source: formData)
                     return """
                     Job Application Schema Template
 
@@ -160,10 +160,8 @@ struct FormBuilderSchemaView: View {
                 properties.append(.init(
                     name: "email",
                     description: "Email address",
-                    schema: .init(
-                        type: String.self,
-                        guides: [.pattern(/(\\w|\\.|-)+@\\w+(\\.\\w+)+/)]
-                    )
+                    schema: .init(type: String.self),
+                    isOptional: true
                 ))
             }
 
@@ -190,6 +188,12 @@ struct FormBuilderSchemaView: View {
             to: Prompt("Extract: " + formData),
             schema: GenerationSchema(root: schema)
         )
+
+        // The model can write an address that is not in the text, so check it
+        let email = try response.content.value(String?.self, forProperty: "email")
+        if let email, !formData.contains(email) {
+            print("Not in the text: \\(email)")
+        }
         """
     }
 }
