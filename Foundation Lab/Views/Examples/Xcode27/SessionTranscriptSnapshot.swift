@@ -9,6 +9,7 @@ import FoundationModelsKit
 import CoreGraphics
 
 import FoundationModels
+import UniformTypeIdentifiers
 
 struct SessionTranscriptSnapshot: Equatable, Sendable {
     struct Entry: Equatable, Identifiable, Sendable {
