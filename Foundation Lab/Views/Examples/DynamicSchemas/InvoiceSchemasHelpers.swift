@@ -76,7 +76,7 @@ extension InvoiceSchemas {
         }
 
         // Check tax calculation
-        let discount = invoice["discountAmount"] as? Double ?? 0
+        let discount = abs(invoice["discountAmount"] as? Double ?? 0)
         let taxableAmount = subtotal - discount
         let expectedTax = taxableAmount * taxRate / 100
         let taxDifference = abs(expectedTax - taxAmount)

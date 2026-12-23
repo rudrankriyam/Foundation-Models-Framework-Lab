@@ -13,10 +13,15 @@ struct InvoiceValidationCheck {
     ]
 
     static func main() {
+        // The model reads the discount as printed on the invoice, "-$1,270.00".
+        var negativeDiscount = sampleInvoice
+        negativeDiscount["discountAmount"] = -1_270.0
+
         var wrongTotal = sampleInvoice
         wrongTotal["total"] = 12_528.68
 
         expect(InvoiceSchemas.validateInvoiceTotals(sampleInvoice), "All calculations are correct")
+        expect(InvoiceSchemas.validateInvoiceTotals(negativeDiscount), "All calculations are correct")
         expect(
             InvoiceSchemas.validateInvoiceTotals(wrongTotal),
             "Total calculation error: expected 12258.68, got 12528.68"
