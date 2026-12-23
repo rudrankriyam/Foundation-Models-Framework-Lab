@@ -150,32 +150,11 @@ extension DefaultPrompts {
       .replacingOccurrences(of: "\r", with: "\\n")
   }
 
-  static func basicChatCode(prompt: String, instructions: String? = nil) -> String {
-    var code = "import FoundationModels\n\n"
-    let escapedPrompt = codeEscaped(prompt)
-
-    if let instructions = instructions, !instructions.isEmpty {
-      let escapedInstructions = codeEscaped(instructions)
-      code += "// Create a session with custom instructions\n"
-      code += "let session = LanguageModelSession(\n"
-      code += "    instructions: Instructions(\"\(escapedInstructions)\")\n"
-      code += ")\n"
-    } else {
-      code += "// Create a basic language model session\n"
-      code += "let session = LanguageModelSession()\n"
-    }
-
-    code += "\n// Generate a response\n"
-    code += "let response = try await session.respond(to: \"\(escapedPrompt)\")\n"
-    code += "print(response.content)"
-
-    return code
-  }
-
   static func structuredDataCode(prompt: String) -> String {
     let escapedPrompt = codeEscaped(prompt)
     return """
 import FoundationLabCore
+import FoundationModelsKit
 
 let useCase = GenerateBookRecommendationUseCase()
 let response = try await useCase.execute(
@@ -231,10 +210,10 @@ print(response.rawContent.jsonString) // {"product_name": ..., "star_rating": ..
   static func generationGuidesCode(prompt: String) -> String {
     let escapedPrompt = codeEscaped(prompt)
     return """
+import FoundationLabCore
 import FoundationModels
-import FoundationModelsKit
 
-// Uses ProductReview struct from DataModels.swift
+// Uses ProductReview struct from FoundationLabCore
 let session = LanguageModelSession()
 let response = try await session.respond(
     to: "\(escapedPrompt)",
@@ -263,9 +242,10 @@ for try await partialResponse in stream {
   static func journalingCode(prompt: String) -> String {
     let escapedPrompt = codeEscaped(prompt)
     return """
+import FoundationLabCore
 import FoundationModels
 
-// Uses JournalEntrySummary struct from DataModels.swift
+// Uses JournalEntrySummary struct from FoundationLabCore
 let session = LanguageModelSession(
     instructions: Instructions("\(journalingInstructions)")
 )
@@ -306,7 +286,7 @@ let summary = response.content
   }
 
   static let modelAvailabilityCode = """
-import FoundationLabCore
+import FoundationModelsKit
 
 let result = FoundationModelAvailabilityUseCase().execute()
 

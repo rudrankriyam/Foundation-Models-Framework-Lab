@@ -72,7 +72,7 @@ struct TranscriptExplorerView: View {
     }
 
     private static let codeExample = """
-    let session = LanguageModelSession(profile: SessionObservabilityProfile())
+    let session = LanguageModelSession(profile: SessionObservabilityProfile(reasoningLevel: .light))
     _ = try await session.respond(to: prompt)
 
     for entry in session.transcript {
