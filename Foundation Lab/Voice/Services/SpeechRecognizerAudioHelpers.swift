@@ -80,7 +80,7 @@ extension SpeechRecognizer {
     func configureAudioSessionIfNeeded(lease: UUID) async throws {
         logger.debug("Configuring audio session for speech recognition")
 
-        #if os(iOS)
+        #if !os(macOS)
         do {
             try await AudioSessionLeaseCoordinator.voice.activate(lease) {
                 try await Self.configureAudioSession()
@@ -96,7 +96,7 @@ extension SpeechRecognizer {
         #endif
     }
 
-    #if os(iOS)
+    #if !os(macOS)
     @concurrent
     nonisolated private static func configureAudioSession() async throws {
         var lastError: Error?
@@ -166,12 +166,10 @@ extension SpeechRecognizer {
         }
 
         guard recordingFormat.sampleRate > 0, recordingFormat.channelCount > 0 else {
-            guard let fallbackFormat = AVAudioFormat(standardFormatWithSampleRate: 16000, channels: 1) else {
-                state = .error(.audioSessionFailed)
-                throw SpeechRecognitionError.audioSessionFailed
-            }
-            logger.debug("Installing tap with fallback sampleRate=16000 channels=1")
-            return fallbackFormat
+            // Installing a tap without a hardware format raises an Objective-C exception.
+            logger.error("No audio input format is available")
+            state = .error(.audioSessionFailed)
+            throw SpeechRecognitionError.audioSessionFailed
         }
 
         logger.debug("Installing tap with hardware format")

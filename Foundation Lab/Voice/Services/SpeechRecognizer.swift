@@ -258,7 +258,7 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
         cleanupRecognition()
 
         // Deactivate audio session to allow speech synthesis
-#if os(iOS)
+#if !os(macOS)
         guard let deactivation = AudioSessionLeaseCoordinator.voice.deactivate(audioSessionLease, using: {
             try await Self.deactivateAudioSession()
         }) else { return }
@@ -406,11 +406,11 @@ private extension SpeechRecognizer {
         }
     }
 
-#if os(iOS)
+#if !os(macOS)
     @concurrent
     nonisolated static func deactivateAudioSession() async throws {
         let audioSession = AVAudioSession.sharedInstance()
-        if #available(iOS 27.0, *) {
+        if #available(iOS 27.0, visionOS 27.0, *) {
             let didDeactivate = try await audioSession.deactivate(options: .notifyOthersOnDeactivation)
             guard didDeactivate else {
                 throw SpeechRecognitionError.audioSessionFailed
