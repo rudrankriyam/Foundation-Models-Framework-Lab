@@ -135,6 +135,7 @@ When built with Xcode 27, Foundation Lab also demonstrates:
 - Dynamic profiles and reasoning controls
 - Transcript inspection and history transforms
 - Context-budget visualization
+- Recovery from the OS 27 error types
 - Custom model executors, including a video-capable provider bridge
 
 The image-input probe under [`Tools/ImageInputProbe`](Tools/ImageInputProbe)

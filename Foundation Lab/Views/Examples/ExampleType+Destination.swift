@@ -52,6 +52,8 @@ extension ExampleType {
             AgentFlowInspectorView()
         case .historyTransformLab:
             HistoryTransformLabView()
+        case .errorRecoveryLab:
+            ErrorRecoveryLabView()
         case .riskyToolConfirmation:
             RiskyToolConfirmationDemoView()
         case .modelRouterDashboard:
