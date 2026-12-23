@@ -11,7 +11,7 @@ import re
 import sys
 
 # Raise this when you add samples. Lower it only when you remove some on purpose.
-MINIMUM_SAMPLES = 59
+MINIMUM_SAMPLES = 65
 
 # Samples that leave out code on purpose, by file name and a line that only they contain.
 INCOMPLETE = {

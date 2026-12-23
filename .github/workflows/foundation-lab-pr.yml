@@ -15,6 +15,7 @@ on:
       - 'Package.resolved'
       - 'SampleCode.xcconfig'
       - 'Tools/BookPlaygrounds/**'
+      - 'Tools/ExampleChecks/**'
       - '.swiftlint.yml'
       - '.github/workflows/foundation-lab-pr.yml'
   workflow_dispatch:
@@ -49,6 +50,9 @@ jobs:
 
       - name: Typecheck book playgrounds
         run: bash Tools/BookPlaygrounds/typecheck.sh
+
+      - name: Typecheck displayed samples
+        run: bash Tools/ExampleChecks/typecheck-samples.sh
 
       - name: Build Foundation Lab for macOS
         run: |
