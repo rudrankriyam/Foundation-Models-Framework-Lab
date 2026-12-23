@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes each Swift sample that the app displays to its own file, for typecheck-samples.sh.
 
-Every multi-line string literal in "Foundation Lab" counts as a sample, except text that is
-translated with `localized:` and the literals in not-swift.txt.
+Every multi-line string literal in "Foundation Lab" that has a sign of code is a sample, except
+the ones in not-swift.txt.
 usage: extract-samples.py <output directory>
 """
 
@@ -42,7 +42,14 @@ VALUES = {
 }
 
 LITERAL = re.compile(r'(#*)"""\n(.*?)\n([ \t]*)(?<!\\)"""\1', re.S)
-LOCALIZED = re.compile(r"\blocalized:\s*$")
+INTERPOLATION = re.compile(r"\\#*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)")
+# What prose does not have: a line that starts like a declaration, a comment, or a modifier, a line
+# that ends with a brace or a semicolon, a call, an assignment, or an arrow.
+CODE = re.compile(
+    r"^\s*(@|//|\.|#|[)\]]|(import|let|var|func|struct|class|enum|extension|protocol|actor|typealias|init|"
+    r"final|public|private|static|try|await|guard|switch|throw|defer)\b)|[{};]\s*$|\w\(| = |->",
+    re.M,
+)
 XCODE_27_3 = re.compile(r"@SessionState|@SessionBinding|DynamicInstructionsGroup|onDataEntry|@Guide\(key:")
 PATTERN_GUIDE = re.compile(r"\.pattern\(/(.*?)/\)")
 UNSUPPORTED_IN_PATTERN = re.compile(r"(?<!\\)[\^$\[]")
@@ -71,6 +78,7 @@ def main():
     root = pathlib.Path(__file__).resolve().parents[2]
     output = pathlib.Path(sys.argv[1])
     count = 0
+    prose = 0
     incomplete = []
     problems = []
     listed = not_swift(root)
@@ -90,7 +98,8 @@ def main():
             if entry in listed:
                 unused.discard(entry)
                 continue
-            if LOCALIZED.search(source[: literal.start()]):
+            if not CODE.search(INTERPOLATION.sub("x", text)):
+                prose += 1
                 continue
 
             first_line = source[: literal.start()].count("\n") + 2
@@ -131,6 +140,7 @@ def main():
         problems.append(f"error: found {count} samples, expected at least {MINIMUM_SAMPLES}")
     for location in incomplete:
         print(f"Skipped, leaves out code on purpose: {location}")
+    print(f"{prose} texts without code")
     if problems:
         sys.exit("\n".join(problems))
 

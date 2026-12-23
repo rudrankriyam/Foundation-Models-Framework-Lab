@@ -1,97 +1,12 @@
-# The multi-line string literals in "Foundation Lab" that typecheck-samples.sh does not compile.
-# Each line has the file and the first line of the literal, and each heading has the reason.
+# The multi-line string literals in "Foundation Lab" that have a sign of code, but that
+# typecheck-samples.sh does not compile. Each line has the file and the first line of the literal,
+# and each heading has the reason.
 
-# Prompts, instructions, and example input for the model
-AppIntents/QueryHealthDataIntent.swift: Use only measurements returned by the Health tool. Never invent missing values, trends, goals,
-Health/Tools/HealthDataTool.swift: The type of health data to fetch: 'today', 'weekly', or specific metric like 'steps', 'heartRate',
-Health/ViewModels/HealthChatViewModel.swift: Preserve the HealthKit measurements, date ranges, unavailable fields, and user questions already discussed.
-Health/ViewModels/HealthChatViewModel.swift: Summarize this Health data conversation using only information already present in the transcript:
-Health/ViewModels/HealthChatViewModel.swift: You help users understand HealthKit measurements that Foundation Lab can read.
-Models/DefaultPrompts.swift: Mood: A bit anxious and overwhelmed by deadlines.
-Models/DefaultPrompts.swift: Mood: Grateful but tired.
-Models/DefaultPrompts.swift: Mood: Restless and distracted.
-Models/DefaultPrompts.swift: Mood: Hopeful but unsure.
-Models/DefaultPrompts.swift: Mood: Calm and reflective.
-Models/DefaultPrompts.swift: Mood: Stressed and tense.
-Models/DefaultPrompts.swift: You are a gentle journaling coach. Offer empathetic prompts, a short uplifting message,
-Models/ExperimentTemplate+Recipes.swift: Find the latest official Apple documentation about the Foundation Models framework \
-Models/ExperimentTemplate+Recipes.swift: Extract the title, description, and useful preview metadata from \
-Models/ExperimentTemplate+Recipes.swift: Use the selected tool for current information. Ask for confirmation before creating or \
-Models/ExperimentTemplate+Recipes.swift: Use only measurements returned by the selected tool. Never invent health data, \
-Models/ExperimentTemplate+Recipes.swift: Use the selected tool for current information, cite the evidence it returns, \
-ViewModels/ChatViewModel.swift: Create comprehensive conversation summaries that \
-ViewModels/ChatViewModel.swift: Please summarize the following entire conversation comprehensively. Include all key points, \
-ViewModels/ChatViewModel.swift: Continue the conversation naturally, referencing this context when relevant. \
-ViewModels/ChatViewModel.swift: You are a clear, helpful assistant. Answer directly and be concise by default.
-ViewModels/GeminiVideoInputViewModel.swift: Return exactly three concise bullets: (1) describe the cracked terrain and distant horizon, (2) describe how \
-ViewModels/RAGChatViewModel.swift: Swift's concurrency model provides a safe and efficient way to write concurrent code. \
-ViewModels/RAGChatViewModel.swift: The Foundation Models framework enables AI-powered features in iOS apps. \
-ViewModels/RAGChatViewModel.swift: HealthKit provides a central repository for health and fitness data. \
-ViewModels/RAGChatViewModel.swift: You are a helpful assistant. Answer using only the sources provided.
-ViewModels/SpotlightRAGViewModel.swift: Search the app's Spotlight index before answering. Cite the titles of the indexed items you rely on. If the index \
-Views/Examples/DynamicSchemas/FormBuilderSchemaView.swift: Name: John Smith
-Views/Examples/DynamicSchemas/GenerablePatternView.swift: Create a delicious \(cuisineInput) recipe that would be perfect for a dinner party.
-Views/Examples/DynamicSchemas/GenerablePatternView.swift: Write a review for a popular \(movieGenreInput) movie.
-Views/Examples/DynamicSchemas/InvoiceProcessingSchemaView.swift: INVOICE #2025-001
-Views/Examples/DynamicSchemas/InvoiceProcessingSchemaView.swift: INVOICE
-Views/Examples/DynamicSchemas/NestedDynamicSchemaView.swift: Apple Inc. is headquartered in Cupertino, California. The CEO is Tim Cook who has been leading \
-Views/Examples/DynamicSchemas/NestedDynamicSchemaView.swift: Order #12345 was placed on January 15, 2024 by Jane Smith. She ordered 2 iPhone 15 Pro units \
-Views/Examples/DynamicSchemas/NestedDynamicSchemaView.swift: The AI Conference 2024 will be held at the Moscone Center in San Francisco from March 15-17. \
-Views/Examples/DynamicSchemas/NestedDynamicSchemaView.swift: Extract the structured information from this text:
-Views/Examples/DynamicSchemas/ReferencedSchemaView.swift: The blog post "Understanding AI" was written by John Smith on March 15, 2024. \
-Views/Examples/DynamicSchemas/ReferencedSchemaView.swift: The SwiftUI project is managed by Sarah Johnson and has 3 team members: \
-Views/Examples/DynamicSchemas/ReferencedSchemaView.swift: The library has 3 books: "1984" by George Orwell (borrowed by John on Jan 10), \
-Views/Examples/DynamicSchemas/ReferencedSchemaView.swift: Extract the structured information from this text:
-Views/Examples/Xcode27/ContextBudgetSimulation.swift: The user needs a native and truthful Foundation Models example. Preserve the latest constraints and use official APIs. Clearly separate
-Views/Examples/Xcode27/ContextWindowInspectorView.swift: You are a helpful assistant. Explain Foundation Models, then call tools if needed.
-Views/Examples/Xcode27/DynamicProfileWorkflowProfile.swift: Inspect the bundled sample release record. Call the read-only tool before answering, use only its output \
-Views/Examples/Xcode27/DynamicProfileWorkflowProfile.swift: Review release evidence already present in this session's history. Do not invent checks, rerun tools, or treat the \
-Views/Examples/Xcode27/SessionObservabilityProfile.swift: Demonstrate an observable, read-only tool turn. Use the registered in-memory fact tool before answering, then ground the \
-Views/Examples/Xcode27/SessionStateBudgetInstructions.swift: You help someone plan a weekend. This session has a reply budget. Replies remaining, including this one: \
-Views/Examples/Xcode27/SessionStateBudgetProfile.swift: The reply budget for this session is spent. Reply in one sentence that the budget is used up and that a new \
-Views/Examples/Xcode27/ToolCallingModeProfile.swift: The read-only local tool is the only source for the app's sample release record. Use it when policy permits. If \
-
-# Text that a view or a tool shows
-Health/Tools/HealthDataTool.swift: Invalid data type. Use 'today', 'weekly', 'steps', 'heartRate', 'sleep', 'activeEnergy', or 'distance'.
-Health/ViewModels/HealthChatViewModel.swift: This conversation reached its context limit, so a fresh session has started.
-Health/Views/Chat/HealthChatView.swift: This removes this chat, and any messages and health readings that earlier versions of the app saved on \
-Health/Views/Chat/HealthMessageBubbleView.swift: HealthKit returned 8,432 steps for today and 7.2 hours of sleep for last night.
-Views/Examples/Components/ExampleExecutor.swift: Title: \(book.title)
-Views/Examples/DynamicSchemas/ArrayDynamicSchemaHelpers.swift: This will extract an array of \(itemType) objects.
-Views/Examples/DynamicSchemas/FormBuilderSchemaView.swift: Generated Form Schema
-Views/Examples/DynamicSchemas/FormBuilderSchemaView.swift: Job Application Schema Template
+# Prose that mentions code
 Views/Examples/DynamicSchemas/GenerablePatternHelpers.swift: The @Generable macro automatically:
 Views/Examples/DynamicSchemas/GenerablePatternHelpers.swift: Movie Review demonstrates:
-Views/Examples/DynamicSchemas/GenerablePatternView.swift: Generated Recipe
-Views/Examples/DynamicSchemas/GenerablePatternView.swift: Movie Review
-Views/Examples/DynamicSchemas/GuidedDynamicSchemaView.swift: Pattern constraints use regex to ensure generated strings match \
-Views/Examples/DynamicSchemas/NestedDynamicSchemaHelpers.swift: Company
-Views/Examples/DynamicSchemas/NestedDynamicSchemaHelpers.swift: Order
-Views/Examples/DynamicSchemas/NestedDynamicSchemaHelpers.swift: Event
-Views/Examples/DynamicSchemas/NestedDynamicSchemaView.swift: Source Text
-Views/Examples/DynamicSchemas/ReferencedSchemaHelpers.swift: 📦 Person (reusable schema)
-Views/Examples/DynamicSchemas/ReferencedSchemaHelpers.swift: 📦 Person (base schema)
-Views/Examples/DynamicSchemas/ReferencedSchemaView.swift: Source Text
-Views/Examples/DynamicSchemas/SchemaErrorHandlingHelpers.swift: The schema requires fields that might not be present in the input. \
-Views/Examples/DynamicSchemas/SchemaErrorHandlingHelpers.swift: The input contains data that doesn't match the expected types. \
-Views/Examples/DynamicSchemas/SchemaErrorHandlingView.swift: Scenario: \(scenarios[selectedScenario])
-Views/Examples/DynamicSchemas/UnionTypesSchemaHelpers.swift: Payment can be:
-Views/Examples/DynamicSchemas/UnionTypesSchemaHelpers.swift: Notification can be:
-Views/Examples/DynamicSchemas/UnionTypesSchemaView.swift: Matched Variant
-Views/Examples/Xcode27/DataContentLabLiveView.swift: This lab runs PaletteDemoLanguageModel, a deterministic LanguageModel defined in this app. It is not \
-Views/Examples/Xcode27/DynamicProfileBuilderLiveView.swift: Keep one session while its active profile changes with the task. Inspect the bundled release record on device, \
-Views/Examples/Xcode27/DynamicProfileBuilderLiveView.swift: Inspect requires the deterministic tool before the model answers. Review removes the tool and uses only the \
-Views/Examples/Xcode27/DynamicProfileBuilderLiveView.swift: The app chooses the stage and model. DynamicProfile re-evaluates before each request, while LanguageModelSession \
-Views/Examples/Xcode27/DynamicProfileInstructionLifecycleView.swift: Each stage groups its instructions with DynamicInstructions.Group. The framework calls onActivate and \
-Views/Examples/Xcode27/ImageInputResolutionFindingsView.swift: Apple does not publish a maximum pixel size, megapixel count, file size, or aspect ratio for Foundation Models \
-Views/Examples/Xcode27/ImageInputResolutionFindingsView.swift: The interactive picker caps encoded files at 64 MB and estimated decoded buffers at 256 MB. \
-Views/Examples/Xcode27/ImageInputResultSection.swift: Run completed with \(result.totalTokens) total tokens, \(attachmentSegmentLabel), \
-Views/Examples/Xcode27/ImageInputResultSection.swift: Warning: run completed with \(attachmentSegmentLabel) in the transcript. \
-Views/Examples/Xcode27/ImageInputUnavailableView.swift: The live request is unavailable in this build. You can still inspect the verified attachment shape and measured \
-Views/Examples/Xcode27/ReasoningLevelComparisonLiveView.swift: Token counts come from Response.Usage. Elapsed time is this app's wall-clock observation of sequential requests. \
-Views/Examples/Xcode27/SessionStateLabLiveView.swift: A parent profile owns a reply budget with @SessionState and passes $remainingReplies to a child profile and \
+Views/Examples/GenerationGuidesView.swift: @Guide(key:) maps productName, rating, and recommendation to product_name, star_rating, \
 Views/Examples/Xcode27/SessionStateLabLiveView.swift: @SessionState is declared inside a profile or dynamic instructions, which owns its value for the session's \
-Views/Examples/Xcode27/ToolCallingModeLabLiveView.swift: Transcript calls and outputs come from the real LanguageModelSession transcript. Local executions are recorded inside \
 
 # JSON
 Health/Tools/HealthDataTool.swift: {
@@ -99,15 +14,16 @@ Health/Tools/HealthDataTool.swift: "\(metric.rawValue)": {
 Views/Examples/DynamicSchemas/BasicDynamicSchemaView.swift: {
 Views/Examples/DynamicSchemas/SchemaTextView.swift: {
 
-# Shell commands and Python
-Views/Examples/Xcode27/FMCLIPythonPlaygroundView.swift: fm --help
+# Python
 Views/Examples/Xcode27/FMCLIPythonPlaygroundView.swift: # Install first: python3 -m pip install apple_fm_sdk
 
-# Swift in previews, and parts that ExperimentCodeGenerator puts together (WriteExports.swift checks the result)
+# Swift in previews
 Views/Examples/Components/CodeViewer.swift: import FoundationModels
 Views/Examples/Components/CodeViewer.swift: @Generable
 Views/Examples/Components/CodeViewer.swift: // Basic chat example
 Views/Examples/Components/CodeViewer.swift: // Structured data example
+
+# Parts of an export; WriteExports.swift checks the whole
 Views/Playground/ExperimentCodeGenerator.swift: \(model)
 Views/Playground/ExperimentCodeGenerator.swift: import FoundationLabCore
 Views/Playground/ExperimentCodeGenerator.swift: \(imports)
