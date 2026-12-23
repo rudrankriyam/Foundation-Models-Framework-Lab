@@ -176,6 +176,12 @@ private extension InvoiceSchemas {
                 description: "Pre-tax total"
             ),
             DynamicSchemaHelpers.typedProperty(
+                "discountAmount",
+                type: Double.self,
+                description: "Discount subtracted from the subtotal, as a positive amount",
+                isOptional: true
+            ),
+            DynamicSchemaHelpers.typedProperty(
                 "taxAmount",
                 type: Double.self,
                 description: "Tax amount"
@@ -183,7 +189,7 @@ private extension InvoiceSchemas {
             DynamicSchemaHelpers.typedProperty(
                 "taxRate",
                 type: Double.self,
-                description: "Tax rate"
+                description: "Tax rate as a percentage, such as 7.25 for 7.25%"
             ),
             DynamicSchemaHelpers.typedProperty(
                 "total",
