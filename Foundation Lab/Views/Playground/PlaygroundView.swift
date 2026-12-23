@@ -378,7 +378,7 @@ private extension PlaygroundView {
     ) -> FoundationLabExperimentConfiguration {
         let normalizedConfiguration = configuration.normalized
         viewModel.applyGenerationOptions(normalizedConfiguration.generationOptions)
-        guard requiresSessionRebuild(
+        guard viewModel.hasOutdatedDateContext || requiresSessionRebuild(
             normalizedConfiguration,
             comparedWith: viewModel.appliedExperimentConfiguration
         ) else {
