@@ -7799,7 +7799,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "检查 Apple Intelligence 和端侧模型是否已准备就绪。"
+            "value" : "检查 Apple Intelligence 和设备端模型是否已准备就绪。"
           }
         },
         "zh-Hant" : {
@@ -7927,7 +7927,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "运行检查，查看端侧模型是否已准备就绪。"
+            "value" : "运行检查，查看设备端模型是否已准备就绪。"
           }
         },
         "zh-Hant" : {
@@ -7991,7 +7991,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Intelligence 可用，端侧模型已准备就绪。"
+            "value" : "Apple Intelligence 可用，设备端模型已准备就绪。"
           }
         },
         "zh-Hant" : {
@@ -8183,7 +8183,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端侧模型仍在下载。请等待下载完成，然后再次检查。"
+            "value" : "设备端模型仍在下载。请等待下载完成，然后再次检查。"
           }
         },
         "zh-Hant" : {
@@ -24427,7 +24427,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lesen Sie den Text und alle Barcodes oder QR-Codes in diesem Bild."
+            "value" : "Lies den Text und alle Barcodes oder QR-Codes in diesem Bild."
           }
         },
         "en" : {
@@ -24439,7 +24439,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lea el texto y los códigos de barras o códigos QR de esta imagen."
+            "value" : "Lee el texto y los códigos de barras o códigos QR de esta imagen."
           }
         },
         "fr" : {
@@ -51651,7 +51651,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette requête peut déclencher contextSizeExceeded. Choisissez une politique d’app qui réduit l’historique avant d’appeler respond."
+            "value" : "Cette requête peut déclencher contextSizeExceeded. Choisissez une règle d’app qui réduit l’historique avant d’appeler respond."
           }
         },
         "it" : {
@@ -51687,7 +51687,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此要求可能會擲出 contextSizeExceeded。請在呼叫 respond 之前選擇可減少歷史記錄的 App 策略。"
+            "value" : "此要求可能會擲出 contextSizeExceeded。請在呼叫 respond 之前選擇可減少歷史記錄的 App 政策。"
           }
         }
       }
@@ -60519,13 +60519,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端侧模型目前不可用。你仍可浏览配方和已保存的运行记录。"
+            "value" : "设备端模型目前不可用。您仍可浏览配方和已保存的运行记录。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "裝置端模型目前無法使用。你仍可瀏覽配方和已儲存的執行記錄。"
+            "value" : "裝置端模型目前無法使用。您仍可瀏覽配方和已儲存的執行記錄。"
           }
         }
       }
@@ -60583,13 +60583,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此设备不支持 Apple Intelligence，而 Foundation Lab 需要它来运行端侧模型。你仍可浏览配方和已保存的运行记录。"
+            "value" : "此设备不支持 Apple Intelligence，而 Foundation Lab 需要它来运行设备端模型。您仍可浏览配方和已保存的运行记录。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此裝置不支援 Apple Intelligence，而 Foundation Lab 需要它來執行裝置端模型。你仍可瀏覽配方和已儲存的執行記錄。"
+            "value" : "此裝置不支援 Apple Intelligence，而 Foundation Lab 需要它來執行裝置端模型。您仍可瀏覽配方和已儲存的執行記錄。"
           }
         }
       }
@@ -60711,13 +60711,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "端侧模型仍在下载。你现在可以浏览 Foundation Lab，下载完成后再试。"
+            "value" : "设备端模型仍在下载。您现在可以浏览 Foundation Lab，下载完成后再试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "裝置端模型仍在下載。你現在可以瀏覽 Foundation Lab，下載完成後再試一次。"
+            "value" : "裝置端模型仍在下載。您現在可以瀏覽 Foundation Lab，下載完成後再試一次。"
           }
         }
       }
@@ -60775,13 +60775,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Intelligence 暂时不可用。你可以先浏览配方和已保存的运行记录，稍后再试用模型。"
+            "value" : "Apple Intelligence 暂时不可用。您可以先浏览配方和已保存的运行记录，稍后再试用模型。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Intelligence 暫時無法使用。你可以先瀏覽配方和已儲存的執行記錄，稍後再試用模型。"
+            "value" : "Apple Intelligence 暫時無法使用。您可以先瀏覽配方和已儲存的執行記錄，稍後再試用模型。"
           }
         }
       }
