@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import FoundationLabCore
 import Speech
 import AVFoundation
 import Accelerate
@@ -149,12 +150,15 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
     var currentAmplitude: Double = 0
 
     let logger = VoiceLogging.recognition
-    let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+    let speechRecognizer = SFSpeechRecognizer() ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
     var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     var recognitionTask: SFSpeechRecognitionTask?
-    let audioEngine = AVAudioEngine()
+    private(set) var audioEngine = AVAudioEngine()
     private var stateHandlers: [UUID: (SpeechRecognitionState) -> Void] = [:]
     var audioBufferCount = 0
+    var activeTapID: UUID?
+    private var activeStartID: UUID?
+    private var audioSessionLease = UUID()
 
     var transcript = SpeechTranscript()
 
@@ -170,6 +174,8 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
         // Check initial permission status
         let authStatus = SFSpeechRecognizer.authorizationStatus()
         hasPermission = authStatus == .authorized
+
+        observeAudioEngineConfiguration()
     }
 
     @discardableResult
@@ -210,7 +216,16 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
         try validateAuthorization()
         try ensureRecognizerAvailable()
         cleanUpIfCurrentlyListening()
-        try await configureAudioSessionIfNeeded()
+        let startID = UUID()
+        activeStartID = startID
+        audioSessionLease = startID
+        do {
+            try await configureAudioSessionIfNeeded(lease: startID)
+        } catch {
+            guard activeStartID == startID else { throw CancellationError() }
+            throw error
+        }
+        guard activeStartID == startID else { throw CancellationError() }
         try Task.checkCancellation()
 
         transcript = SpeechTranscript()
@@ -223,6 +238,7 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
 
     func stopRecognition() {
         logger.info("STOP RECOGNITION CALLED")
+        activeStartID = nil
 
         // If we're listening and have partial text, complete with that text
         if case .listening(let partialText) = state,
@@ -243,9 +259,12 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
 
         // Deactivate audio session to allow speech synthesis
 #if os(iOS)
+        guard let deactivation = AudioSessionLeaseCoordinator.voice.deactivate(audioSessionLease, using: {
+            try await Self.deactivateAudioSession()
+        }) else { return }
         Task { @MainActor in
             do {
-                try await Self.deactivateAudioSession()
+                try await deactivation.value
                 logger.debug("Deactivated audio session after speech recognition")
             } catch {
                 logger.error("Failed to deactivate audio session: \(error.localizedDescription, privacy: .public)")
@@ -253,21 +272,6 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
         }
 #endif
     }
-
-#if os(iOS)
-    @concurrent
-    nonisolated private static func deactivateAudioSession() async throws {
-        let audioSession = AVAudioSession.sharedInstance()
-        if #available(iOS 27.0, *) {
-            let didDeactivate = try await audioSession.deactivate(options: .notifyOthersOnDeactivation)
-            guard didDeactivate else {
-                throw SpeechRecognitionError.audioSessionFailed
-            }
-            return
-        }
-        try audioSession.setActive(false, options: .notifyOthersOnDeactivation)
-    }
-#endif
 
     // MARK: - Private Helper Methods
 
@@ -361,6 +365,61 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
             handler(state)
         }
     }
+}
+
+// MARK: - Audio Hardware
+private extension SpeechRecognizer {
+    func observeAudioEngineConfiguration() {
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(audioEngineConfigurationDidChange),
+            name: .AVAudioEngineConfigurationChange,
+            object: audioEngine
+        )
+    }
+
+    /// The engine stops itself when the input hardware's format changes.
+    @objc nonisolated func audioEngineConfigurationDidChange() {
+        Task { @MainActor [weak self] in
+            self?.resumeAfterConfigurationChange()
+        }
+    }
+
+    func resumeAfterConfigurationChange() {
+        guard state.isListening, !audioEngine.isRunning else { return }
+
+        logger.info("Audio input changed, restarting recognition")
+        transcript.interruptRequest()
+        cleanupRecognition()
+
+        // A new engine reads the current hardware format, so its tap can't be installed with the old one.
+        NotificationCenter.default.removeObserver(self, name: .AVAudioEngineConfigurationChange, object: audioEngine)
+        audioEngine = AVAudioEngine()
+        observeAudioEngineConfiguration()
+
+        startRecognitionRequest()
+        do {
+            try prepareAudioEngine()
+            state = .listening(partialText: transcript.text)
+        } catch {
+            logger.error("Could not resume after the audio input changed")
+        }
+    }
+
+#if os(iOS)
+    @concurrent
+    nonisolated static func deactivateAudioSession() async throws {
+        let audioSession = AVAudioSession.sharedInstance()
+        if #available(iOS 27.0, *) {
+            let didDeactivate = try await audioSession.deactivate(options: .notifyOthersOnDeactivation)
+            guard didDeactivate else {
+                throw SpeechRecognitionError.audioSessionFailed
+            }
+            return
+        }
+        try audioSession.setActive(false, options: .notifyOthersOnDeactivation)
+    }
+#endif
 }
 
 // MARK: - SFSpeechRecognitionTaskDelegate
