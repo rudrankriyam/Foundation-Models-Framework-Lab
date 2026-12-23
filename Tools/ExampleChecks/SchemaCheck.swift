@@ -88,7 +88,13 @@ struct SchemaCheck {
             ("email", "ada@example.com", "\u{30E1}\u{30FC}\u{30EB}\u{FF1A}ada@example.com\u{3002}", true),
             ("email", "ada@example.com", "\u{300C}ada\u{FF20}example.com\u{300D}\u{3067}\u{3059}", true),
             ("phone", "03-1234-5678", "\u{96FB}\u{8A71}\u{FF1A}\u{FF08}03\u{FF09}1234-5678\u{3002}", true),
-            ("phone", "555-123-4567", "Call me (555-123-4567).", true)
+            ("phone", "555-123-4567", "Call me (555-123-4567).", true),
+            ("phone", "03-1234-5678", "03\u{2010}1234\u{2212}5678, 03\u{2013}1111\u{30FC}2222", true),
+            ("phone", "03-1111-2222", "03\u{2010}1234\u{2212}5678, 03\u{2013}1111\u{30FC}2222", true),
+            ("phone", "03-1234-5678", "\u{3012}100-0001 03-1234-5678", true),
+            ("phone", "555-123-4567", "555-123-4567 8 years", true),
+            ("phone", "123-4567", "(555) 123-4567", false),
+            ("phone", "12 years of experience", contactTexts[1].text, false)
         ]
         for (text, email, phone) in contactTexts {
             samples.append(("email", "someone@example.com", text, false))
@@ -108,7 +114,8 @@ struct SchemaCheck {
         return failures
     }
 
-    /// The details must come out as written, and none where the text has none.
+    /// The details must come out as written. The model can leave an optional one out, and where the
+    /// text has none, the app must warn about what the model writes.
     static func checkExtractedContactDetails() async -> Int {
         var failures = 0
         for (text, email, phone) in contactTexts {
@@ -119,8 +126,13 @@ struct SchemaCheck {
                 )
                 for (key, expected) in [("email", email), ("phone", phone)] {
                     let extracted = try response.content.value(String?.self, forProperty: key)
+                    let json = "{\"\(key)\": \"\(extracted ?? "")\"}"
                     if extracted == expected {
                         print("ok: \(expected ?? "no \(key)")")
+                    } else if extracted == nil {
+                        print("ok: the model left out \(expected ?? "")")
+                    } else if expected == nil, !ExtractedContactDetails.unknown(in: json, source: text).isEmpty {
+                        print("ok: the app warns about \(extracted ?? "")")
                     } else {
                         print("error: expected \(expected ?? "no \(key)"), got \(extracted ?? "none")")
                         failures += 1

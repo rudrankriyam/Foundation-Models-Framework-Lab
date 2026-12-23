@@ -23,15 +23,21 @@ nonisolated enum ExtractedContactDetails {
         // Whole addresses and numbers, so a part of one does not pass for it.
         let address = /[\p{Latin}\d_][\p{Latin}\d._%+'-]*@[\p{Latin}\d.-]+\.\p{Latin}{2,}/
         let addresses = Set(source.matches(of: address).map { $0.output.lowercased() })
-        let numbers = Set(source.matches(of: /[+(]*\d[\d ().\/-]*\d/).map { digits(in: String($0.output)) })
+        // The second pattern finds a number such as 03-1234-5678 that follows another one after a space.
+        let numbers = Set((source.matches(of: /[+(]*\d[\d ().\/-]*\d/) + source.matches(of: /\d+(?:[.-]\d+){2,}/))
+            .map { digits(in: String($0.output)) })
 
         return values(for: "email", in: object).filter { !addresses.contains(halfwidth($0).lowercased()) }
-            + values(for: "phone", in: object).filter { !numbers.contains(digits(in: halfwidth($0))) }
+            + values(for: "phone", in: object).filter {
+                $0.contains(where: \.isLetter) || !numbers.contains(digits(in: halfwidth($0)))
+            }
     }
 
-    /// Japanese, Chinese, and Korean text can use full-width letters, digits, and punctuation.
+    /// Japanese, Chinese, and Korean text can use full-width letters, digits, and punctuation, and
+    /// other dashes in a number: U+2010 to U+2015, U+2212, and the long vowel mark.
     private static func halfwidth(_ text: String) -> String {
-        text.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? text
+        (text.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? text)
+            .replacing(/(\d)[\u{2010}-\u{2015}\u{2212}\u{30FC}\u{FF70}](?=\d)/) { "\($0.output.1)-" }
     }
 
     private static func digits(in number: String) -> String {
