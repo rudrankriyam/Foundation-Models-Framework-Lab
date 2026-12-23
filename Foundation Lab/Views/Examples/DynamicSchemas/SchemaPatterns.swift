@@ -5,11 +5,16 @@
 
 /// The regular expressions that the dynamic schema examples pass to `GenerationGuide.pattern(_:)`.
 ///
-/// `Tools/ExampleChecks/check-patterns.sh` runs each one against sample values.
+/// The model matches the whole string and throws `unsupportedGenerationGuide` for anchors
+/// (`^`, `$`) and for character classes in brackets (`[A-Z]`), so these use neither.
 nonisolated enum SchemaPatterns {
     static var usPhoneNumber: Regex<Substring> { /\(\d{3}\) \d{3}-\d{4}/ }
     static var phoneExtension: Regex<Substring> { /x\d{3,4}/ }
-    static var email: Regex<Substring> { /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ }
-    static var productID: Regex<Substring> { /^PROD-\d{6}$/ }
-    static var sku: Regex<Substring> { /^[A-Z]{3}-\d{3}-[A-Z]{3}$/ }
+    static var email: Regex<Substring> { /(?:\w|\.|\+|-)+@(?:\w|-)+(?:\.\w+)+/ }
+    static var productID: Regex<Substring> { /PROD-\d{6}/ }
+    static var sku: Regex<Substring> { /\w{3}-\d{3}-\w{3}/ }
+    static var lastFourDigits: Regex<Substring> { /\d{4}/ }
+    static var routingNumber: Regex<Substring> { /\d{9}/ }
+    static var timestamp: Regex<Substring> { /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/ }
+    static var errorCode: Regex<Substring> { /\w{3}-\d{3,4}/ }
 }

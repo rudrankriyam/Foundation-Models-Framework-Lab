@@ -162,7 +162,7 @@ struct FormBuilderSchemaView: View {
                     description: "Email address",
                     schema: .init(
                         type: String.self,
-                        guides: [.pattern(/^[\\w.-]+@[\\w.-]+\\.\\w+$/)]
+                        guides: [.pattern(/(\\w|\\.|-)+@\\w+(\\.\\w+)+/)]
                     )
                 ))
             }

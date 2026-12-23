@@ -48,7 +48,7 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "email",
                     type: String.self,
-                    guides: [.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)],
+                    guides: [.pattern(SchemaPatterns.email)],
                     description: "Email address"
                 ),
                 DynamicSchemaHelpers.typedProperty(
@@ -78,7 +78,7 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "contactEmail",
                     type: String.self,
-                    guides: [.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)],
+                    guides: [.pattern(SchemaPatterns.email)],
                     description: "Contact email",
                     isOptional: true
                 )
@@ -112,7 +112,7 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "lastFourDigits",
                     type: String.self,
-                    guides: [.pattern(/^\d{4}$/)],
+                    guides: [.pattern(SchemaPatterns.lastFourDigits)],
                     description: "Last four digits of card"
                 ),
                 DynamicSchemaHelpers.guidedProperty(
@@ -151,14 +151,14 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "accountNumber",
                     type: String.self,
-                    guides: [.pattern(/^\d{4}$/)],
+                    guides: [.pattern(SchemaPatterns.lastFourDigits)],
                     description: "Bank account last 4 digits",
                     isOptional: true
                 ),
                 DynamicSchemaHelpers.guidedProperty(
                     "routingNumber",
                     type: String.self,
-                    guides: [.pattern(/^\d{9}$/)],
+                    guides: [.pattern(SchemaPatterns.routingNumber)],
                     description: "Bank routing number",
                     isOptional: true
                 ),
@@ -251,7 +251,7 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "timestamp",
                     type: String.self,
-                    guides: [.pattern(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/)],
+                    guides: [.pattern(SchemaPatterns.timestamp)],
                     description: "ISO 8601 timestamp",
                     isOptional: true
                 )
@@ -316,7 +316,7 @@ extension UnionTypesSchemaView {
                 DynamicSchemaHelpers.guidedProperty(
                     "code",
                     type: String.self,
-                    guides: [.pattern(/^[A-Z]{3}-\d{3,4}$/)],
+                    guides: [.pattern(SchemaPatterns.errorCode)],
                     description: "Error code",
                     isOptional: true
                 ),
