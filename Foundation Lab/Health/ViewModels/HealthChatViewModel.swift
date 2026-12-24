@@ -210,7 +210,7 @@ private extension HealthChatViewModel {
     static let baseInstructions = """
     Use only measurements returned by the selected tool. \
     Never invent health data, diagnoses, correlations, or predictions. \
-    Do not provide medical advice.
+    Do not provide medical advice. Never infer a goal or score.
     """
 
     func syncConversationState() {
