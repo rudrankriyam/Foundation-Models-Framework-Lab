@@ -51,7 +51,7 @@ struct ErrorRecoveryLabLiveView: View {
 
     private var scenarioSection: some View {
         VStack(alignment: .leading, spacing: Spacing.medium) {
-            MenuPicker("Scenario", selection: $model.scenario, value: model.scenario.title) {
+            MenuPicker("Scenario", selection: $model.scenario, value: model.scenario.title, showsTitle: true) {
                 ForEach(ErrorRecoveryScenario.allCases) { scenario in
                     Text(scenario.title).tag(scenario)
                 }
