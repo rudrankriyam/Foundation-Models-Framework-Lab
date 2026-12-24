@@ -137,6 +137,10 @@ struct HealthChatView: View {
             #endif
             .scrollPosition(id: $scrollID, anchor: .bottom)
             .onChange(of: viewModel.session.transcript.count) { _, _ in
+                guard !isConversationEmpty else {
+                    proxy.scrollTo("welcome", anchor: .top)
+                    return
+                }
                 if let lastEntryID = transcriptDisplayEntries.last?.id {
                     scroll(to: lastEntryID, using: proxy)
                 }
