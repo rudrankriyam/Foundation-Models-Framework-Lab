@@ -80,7 +80,7 @@ extension SpeechRecognizer {
     func configureAudioSessionIfNeeded(lease: UUID) async throws {
         logger.debug("Configuring audio session for speech recognition")
 
-        #if os(iOS)
+        #if !os(macOS)
         do {
             try await AudioSessionLeaseCoordinator.voice.activate(lease) {
                 try await Self.configureAudioSession()
@@ -96,7 +96,7 @@ extension SpeechRecognizer {
         #endif
     }
 
-    #if os(iOS)
+    #if !os(macOS)
     @concurrent
     nonisolated private static func configureAudioSession() async throws {
         var lastError: Error?
@@ -159,20 +159,22 @@ extension SpeechRecognizer {
     }
 
     func determineTapFormat(for inputNode: AVAudioInputNode) throws -> AVAudioFormat {
+        let hardwareFormat = inputNode.inputFormat(forBus: 0)
         let recordingFormat = inputNode.outputFormat(forBus: 0)
         if VoiceLogging.isVerboseEnabled {
-            logger.debug("Hardware sampleRate=\(recordingFormat.sampleRate, format: .fixed(precision: 2))")
-            logger.debug("Hardware channels=\(recordingFormat.channelCount)")
+            logger.debug("Hardware sampleRate=\(hardwareFormat.sampleRate, format: .fixed(precision: 2))")
+            logger.debug("Hardware channels=\(hardwareFormat.channelCount)")
         }
 
-        guard recordingFormat.sampleRate > 0, recordingFormat.channelCount > 0 else {
-            // Installing a tap without a hardware format raises an Objective-C exception.
-            logger.error("No audio input format is available")
+        guard hardwareFormat.sampleRate > 0, hardwareFormat.channelCount > 0,
+              recordingFormat.channelCount > 0, recordingFormat.sampleRate == hardwareFormat.sampleRate else {
+            // Installing a tap without a matching hardware format can raise an Objective-C exception.
+            logger.error("No usable audio input format is available")
             state = .error(.audioSessionFailed)
             throw SpeechRecognitionError.audioSessionFailed
         }
 
-        logger.debug("Installing tap with hardware format")
+        logger.debug("Installing tap with the input node's output format")
         return recordingFormat
     }
 

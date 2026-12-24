@@ -228,6 +228,7 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
         guard activeStartID == startID else { throw CancellationError() }
         try Task.checkCancellation()
 
+        replaceAudioEngine()
         transcript = SpeechTranscript()
         startRecognitionRequest()
         try prepareAudioEngine()
@@ -258,7 +259,7 @@ class SpeechRecognizer: NSObject, SpeechRecognitionService {
         cleanupRecognition()
 
         // Deactivate audio session to allow speech synthesis
-#if os(iOS)
+#if !os(macOS)
         guard let deactivation = AudioSessionLeaseCoordinator.voice.deactivate(audioSessionLease, using: {
             try await Self.deactivateAudioSession()
         }) else { return }
@@ -378,6 +379,14 @@ private extension SpeechRecognizer {
         )
     }
 
+    /// A new engine reads the current hardware format, so its tap can't be installed with an old one.
+    func replaceAudioEngine() {
+        cleanupRecognition()
+        NotificationCenter.default.removeObserver(self, name: .AVAudioEngineConfigurationChange, object: audioEngine)
+        audioEngine = AVAudioEngine()
+        observeAudioEngineConfiguration()
+    }
+
     /// The engine stops itself when the input hardware's format changes.
     @objc nonisolated func audioEngineConfigurationDidChange() {
         Task { @MainActor [weak self] in
@@ -390,13 +399,7 @@ private extension SpeechRecognizer {
 
         logger.info("Audio input changed, restarting recognition")
         transcript.interruptRequest()
-        cleanupRecognition()
-
-        // A new engine reads the current hardware format, so its tap can't be installed with the old one.
-        NotificationCenter.default.removeObserver(self, name: .AVAudioEngineConfigurationChange, object: audioEngine)
-        audioEngine = AVAudioEngine()
-        observeAudioEngineConfiguration()
-
+        replaceAudioEngine()
         startRecognitionRequest()
         do {
             try prepareAudioEngine()
@@ -406,11 +409,11 @@ private extension SpeechRecognizer {
         }
     }
 
-#if os(iOS)
+#if !os(macOS)
     @concurrent
     nonisolated static func deactivateAudioSession() async throws {
         let audioSession = AVAudioSession.sharedInstance()
-        if #available(iOS 27.0, *) {
+        if #available(iOS 27.0, visionOS 27.0, *) {
             let didDeactivate = try await audioSession.deactivate(options: .notifyOthersOnDeactivation)
             guard didDeactivate else {
                 throw SpeechRecognitionError.audioSessionFailed
