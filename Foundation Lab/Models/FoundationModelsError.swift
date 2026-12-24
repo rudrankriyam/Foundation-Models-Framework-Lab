@@ -235,11 +235,10 @@ struct FoundationModelsErrorHandler: Sendable {
             return error.localizedDescription
         }
 
-        // The system gives this error no public type, for example in a simulator that reports the model as available.
-        if error.localizedDescription.contains("ModelManagerServices.ModelManagerError") {
+        if let missingModelError = missingModelError(in: error) {
             return detailedMessage(
                 String(localized: "The on-device model couldn’t run here. Try again on a device with Apple Intelligence turned on."),
-                details: error.localizedDescription
+                details: "\(missingModelError.domain) \(missingModelError.code)"
             )
         }
 
@@ -248,5 +247,20 @@ struct FoundationModelsErrorHandler: Sendable {
 
     private static func detailedMessage(_ message: String, details: String) -> String {
         "\(message) \(String(localized: "Details:")) \(details)"
+    }
+}
+
+private extension FoundationModelsErrorHandler {
+    /// Private error types of the system for a model that is reported as available but is not there, such as in a simulator.
+    static let missingModelDomains: Set<String> = [
+        "ModelManagerServices.ModelManagerError",
+        "ModelCatalog.CatalogErrors.AssetErrors"
+    ]
+
+    /// The framework wraps these errors in an `NSError` that cannot be cast to `LanguageModelError`, despite its domain.
+    static func missingModelError(in error: Error) -> NSError? {
+        let error = error as NSError
+        if missingModelDomains.contains(error.domain) { return error }
+        return error.underlyingErrors.lazy.compactMap { missingModelError(in: $0) }.first
     }
 }
