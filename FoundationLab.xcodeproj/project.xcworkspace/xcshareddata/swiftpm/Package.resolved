@@ -41,8 +41,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rudrankriyam/PicoDocs.git",
       "state" : {
-        "revision" : "5386f4db95da841b3f6e37e698baec2d0055afd6",
-        "version" : "1.0.1"
+        "revision" : "69e741127e94de379380b791fe035aacf95fff9b",
+        "version" : "1.0.2"
       }
     },
     {
