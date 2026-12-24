@@ -329,4 +329,5 @@ extension AdaptiveNavigationView {
 
 #Preview {
     AdaptiveNavigationView()
+        .modelContainer(for: [HealthMetric.self, HealthSession.self], inMemory: true)
 }
