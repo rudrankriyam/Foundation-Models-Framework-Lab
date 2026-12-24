@@ -11,7 +11,7 @@ import re
 import sys
 
 # Raise this when you add samples. Lower it only when you remove some on purpose.
-MINIMUM_SAMPLES = 59
+MINIMUM_SAMPLES = 63
 
 # Samples that leave out code on purpose, by file name and a line that only they contain.
 INCOMPLETE = {
@@ -31,7 +31,6 @@ APP_VALUES = {
 # Interpolated values, by the text between "\(" and ")". Anything else fails the run.
 VALUES = {
     "escapedPrompt": "Hello",
-    "journalingInstructions": "Be brief.",
     "parameter": ", messageTool: any Tool",
     "toolSetup": "let tools: [any Tool] = [messageTool]",
     "Self.modelName": "model-name",

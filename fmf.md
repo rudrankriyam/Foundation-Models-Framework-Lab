@@ -59,7 +59,8 @@ Compared with Xcode 27.0 Release Candidate (build `27A266a`):
   from `Transcript.DataAttachment`; `DataEntryRepresentable` does the same for
   custom top-level model output through `Transcript.DataEntry`. Both transcript
   payloads carry `Data` plus optional `GeneratedContent` metadata. These APIs
-  are available on iOS, macOS, visionOS, and watchOS 27.2; tvOS is unavailable.
+  are available on iOS, macOS, visionOS, and watchOS 27.2. Xcode 27.3 adds them
+  to tvOS 27.2.
 - `Attachment` can wrap a `DataAttachmentRepresentable` value. Transcript
   attachments and entries add `.data` cases, allowing custom binary formats to
   survive transcript encoding even when the declaring package isn't installed.
@@ -308,6 +309,8 @@ public struct ImageReference: Sendable, Equatable, Generable {
 The `_FoundationModels_UIKit` overlay also adds:
 
 ```swift
+@available(iOS 27.0, visionOS 27.0, watchOS 27.0, *)
+@available(tvOS, unavailable)
 extension Attachment where Content == ImageAttachmentContent {
     public init(_ uiImage: UIImage, orientation: UIImage.Orientation? = nil)
 }

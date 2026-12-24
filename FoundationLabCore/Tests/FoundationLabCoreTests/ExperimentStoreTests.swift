@@ -34,6 +34,14 @@ final class ExperimentStoreTests {
         #expect(store.pendingExperiment == nil)
     }
 
+    @Test func onlyEditedExperimentsNeedAQuestionBeforeANewOne() {
+        store.open(first)
+        #expect(!store.hasUnrecoverableEdits)
+
+        store.updateActiveExperiment { $0.instructions = "Edited" }
+        #expect(store.hasUnrecoverableEdits)
+    }
+
     @Test(arguments: [("rewritten", true), ("first", false), ("", false)])
     func typedPromptCountsAsAnEdit(typedText: String, asks: Bool) {
         store.open(first)
@@ -49,6 +57,88 @@ final class ExperimentStoreTests {
         store.typedPrompt = { _ in "first" }
         store.updateActiveExperiment { $0.prompt = "spoken" }
         recordRun()
+        store.open(second)
+
+        #expect(store.activeExperiment.id == second.id)
+    }
+
+    @Test func undoingASavedChangeByHandIsAnEdit() async {
+        store.open(first)
+        store.updateActiveExperiment { $0.instructions = "Changed" }
+        await store.saveActiveExperiment()
+        store.updateActiveExperiment { $0.instructions = "" }
+        store.open(second)
+
+        #expect(store.pendingExperiment?.id == second.id)
+    }
+
+    @Test func deletingTheSavedCopyMakesTheOpenExperimentTheLastOne() async {
+        store.open(first)
+        store.updateActiveExperiment { $0.instructions = "Changed" }
+        await store.saveActiveExperiment()
+        store.deleteSavedExperiment(id: first.id)
+        store.open(second)
+
+        #expect(store.pendingExperiment?.id == second.id)
+    }
+
+    @Test func deletingTheOpenedRunMakesTheOpenExperimentTheLastOne() {
+        store.open(first)
+        let run = recordRun()
+        store.open(second)
+        store.open(run)
+        store.deleteRun(id: run.id)
+        store.open(second)
+
+        #expect(store.pendingExperiment?.id == second.id)
+    }
+
+    @Test func deletingTheOnlyRunOfAnUntouchedExperimentAsks() {
+        store.open(first)
+        let run = recordRun()
+        #expect(!store.hasUnrecoverableEdits)
+
+        store.deleteRun(id: run.id)
+        #expect(store.hasUnrecoverableEdits)
+    }
+
+    @Test func runningAnEditedExperimentKeepsTheSavedCopyInMind() async {
+        store.open(first)
+        await store.saveActiveExperiment()
+        store.updateActiveExperiment { $0.instructions = "Edited" }
+        recordRun()
+        store.updateActiveExperiment { $0.instructions = "" }
+        #expect(!store.hasUnrecoverableEdits)
+
+        store.deleteSavedExperiment(id: first.id)
+        #expect(store.hasUnrecoverableEdits)
+    }
+
+    @Test(arguments: [false, true])
+    func deletingTheRunBehindANewCopyAsks(afterConfirmation: Bool) async throws {
+        store.open(first)
+        let run = recordRun()
+        store.updateActiveExperiment { $0.instructions = "Newer" }
+        await store.saveActiveExperiment()
+        if afterConfirmation {
+            store.updateActiveExperiment { $0.instructions = "Unsaved" }
+        }
+        store.open(run)
+        if afterConfirmation {
+            store.confirmPendingExperiment(try #require(store.pendingExperiment))
+        }
+        #expect(store.activeExperiment.id != first.id)
+        #expect(!store.hasUnrecoverableEdits)
+
+        store.deleteRun(id: run.id)
+        #expect(store.hasUnrecoverableEdits)
+    }
+
+    @Test func savingAfterAVoiceRunDoesNotTurnTheLoadedPromptIntoAnEdit() async {
+        store.open(first)
+        store.typedPrompt = { _ in "first" }
+        store.updateActiveExperiment { $0.prompt = "spoken" }
+        await store.saveActiveExperiment()
         store.open(second)
 
         #expect(store.activeExperiment.id == second.id)

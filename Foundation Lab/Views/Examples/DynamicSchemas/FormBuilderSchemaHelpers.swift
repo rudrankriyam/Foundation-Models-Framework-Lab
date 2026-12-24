@@ -9,6 +9,10 @@ import Foundation
 import FoundationModels
 
 extension FormBuilderSchemaView {
+    func asksForPhone(_ lowercased: String) -> Bool {
+        lowercased.contains("phone") || lowercased.contains("contact")
+    }
+
     func addPersonalInfoFields(to properties: inout [DynamicGenerationSchema.Property], for lowercased: String) {
         if lowercased.contains("personal") || lowercased.contains("name") {
             properties.append(
@@ -31,7 +35,7 @@ extension FormBuilderSchemaView {
             )
         }
 
-        if lowercased.contains("phone") || lowercased.contains("contact") {
+        if asksForPhone(lowercased) {
             properties.append(
                 DynamicSchemaHelpers.typedProperty(
                     "phone",
