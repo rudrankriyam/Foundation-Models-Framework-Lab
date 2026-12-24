@@ -30,6 +30,7 @@ final class ChatViewModel {
     @ObservationIgnored var activeVoiceStartID: UUID?
     @ObservationIgnored private var activeGenerationTask: Task<String, Error>?
     @ObservationIgnored private var activeGenerationID: UUID?
+    @ObservationIgnored private var stoppedTranscript: Transcript?
     @ObservationIgnored let permissionManager: PermissionManager
     @ObservationIgnored let speechSynthesizer: SpeechSynthesisService
     @ObservationIgnored let conversationEngine: FoundationModelConversationEngine
@@ -294,6 +295,9 @@ extension ChatViewModel {
     }
 
     func cancelGeneration() {
+        if isLoading {
+            stoppedTranscript = conversationEngine.session.transcript
+        }
         toolMutationApprovalCoordinator.cancelAll()
         activeGenerationTask?.cancel()
         activeGenerationTask = nil
@@ -306,6 +310,12 @@ extension ChatViewModel {
             conversationEngine.clear()
         }
         isLoading = false
+    }
+
+    /// The conversation as it was when the last message was stopped, including its tool calls, which `session` drops.
+    func takeStoppedTranscript() -> Transcript? {
+        defer { stoppedTranscript = nil }
+        return stoppedTranscript
     }
 
     /// The typed prompt, or an empty string while it still belongs to a previously loaded experiment.

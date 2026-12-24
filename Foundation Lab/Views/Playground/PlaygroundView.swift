@@ -304,7 +304,9 @@ private extension PlaygroundView {
         case .notStarted:
             return
         }
+        let stoppedTranscript = viewModel.takeStoppedTranscript()
         let events = capturedRunEvents(
+            from: (status == .cancelled ? stoppedTranscript : nil) ?? viewModel.session.transcript,
             ensuringPrompt: prompt,
             startedAt: startedAt,
             matchingPromptCountBeforeRun: matchingPromptCountBeforeRun
@@ -438,11 +440,12 @@ private extension PlaygroundView {
     }
 
     private func capturedRunEvents(
+        from transcript: Transcript,
         ensuringPrompt currentPrompt: String? = nil,
         startedAt: Date? = nil,
         matchingPromptCountBeforeRun: Int = 0
     ) -> [FoundationLabExperimentEvent] {
-        var events = viewModel.session.transcript.flatMap { capturedEvents(for: $0) }
+        var events = transcript.flatMap { capturedEvents(for: $0) }
         let capturedPromptCount = currentPrompt.map { prompt in
             events.count(where: { $0.role == .user && $0.text == prompt })
         } ?? 0
