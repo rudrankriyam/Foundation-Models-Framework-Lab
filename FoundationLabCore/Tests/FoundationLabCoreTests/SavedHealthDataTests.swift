@@ -5,6 +5,23 @@ import Testing
 @MainActor
 @Suite("Saved Health data")
 struct SavedHealthDataTests {
+    @Test("Deleting everything also clears the store's files")
+    func deletesEverything() throws {
+        try withStore { context, storeURL in
+            let session = HealthSession()
+            session.addMessage(BuddyMessage(content: "saved-text", isFromUser: true))
+            context.insert(session)
+            context.insert(HealthMetric(type: .steps, value: 1, unit: "saved-reading"))
+            try context.save()
+            #expect(try storedBytes(nextTo: storeURL).contains("saved-text"))
+
+            try SavedHealthData.deleteAll(in: context)
+
+            #expect(try !SavedHealthData.exists(in: context))
+            #expect(try !storedBytes(nextTo: storeURL).contains("saved-"))
+        }
+    }
+
     @Test("An interrupted deletion removes older records and keeps newer ones")
     func finishesInterruptedDeletion() throws {
         try withStore { context, storeURL in
