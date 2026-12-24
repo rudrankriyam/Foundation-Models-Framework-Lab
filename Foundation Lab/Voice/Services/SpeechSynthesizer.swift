@@ -155,7 +155,7 @@ final class SpeechSynthesizer: NSObject, SpeechSynthesisService {
     }
 
     private func configurePlaybackSession() async -> Bool {
-        #if os(iOS)
+        #if !os(macOS)
         do {
             audioSessionLease = UUID()
             try await AudioSessionLeaseCoordinator.voice.activate(audioSessionLease) {
@@ -173,7 +173,7 @@ final class SpeechSynthesizer: NSObject, SpeechSynthesisService {
     }
 
     private func deactivatePlaybackSession(ifActivated: Bool) async {
-        #if os(iOS)
+        #if !os(macOS)
         guard ifActivated else { return }
 
         do {
@@ -187,7 +187,7 @@ final class SpeechSynthesizer: NSObject, SpeechSynthesisService {
         #endif
     }
 
-    #if os(iOS)
+    #if !os(macOS)
     /// `setActive` is synchronous, so keep it off the main actor to avoid blocking UI work.
     @concurrent
     private nonisolated static func activatePlaybackSession() async throws {
