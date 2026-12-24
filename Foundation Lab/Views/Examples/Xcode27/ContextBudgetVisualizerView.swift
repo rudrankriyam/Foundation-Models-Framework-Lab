@@ -113,15 +113,11 @@ struct ContextBudgetVisualizerView: View {
     private var policyControls: some View {
         Xcode27Section(String(localized: "App-owned policy")) {
             VStack(alignment: .leading, spacing: Spacing.medium) {
-                LabeledContent("Transcript policy") {
-                    Picker("Transcript policy", selection: $policy) {
-                        ForEach(ContextBudgetPolicy.allCases) { policy in
-                            Label(policy.title, systemImage: policy.systemImage)
-                                .tag(policy)
-                        }
+                MenuPicker("Transcript policy", selection: $policy, value: policy.title, showsTitle: true) {
+                    ForEach(ContextBudgetPolicy.allCases) { policy in
+                        Label(policy.title, systemImage: policy.systemImage)
+                            .tag(policy)
                     }
-                    .labelsHidden()
-                    .pickerStyle(.menu)
                 }
 
                 Text(policy.explanation)
