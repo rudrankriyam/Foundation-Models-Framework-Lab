@@ -235,8 +235,8 @@ struct FoundationModelsErrorHandler: Sendable {
             return error.localizedDescription
         }
 
-        // The system passes this error on untyped, for example in a simulator that reports the model as available.
-        if (error as NSError).domain == "ModelManagerServices.ModelManagerError" {
+        // The system gives this error no public type, for example in a simulator that reports the model as available.
+        if error.localizedDescription.contains("ModelManagerServices.ModelManagerError") {
             return detailedMessage(
                 String(localized: "The on-device model couldn’t run here. Try again on a device with Apple Intelligence turned on."),
                 details: error.localizedDescription

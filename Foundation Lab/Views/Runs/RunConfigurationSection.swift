@@ -20,12 +20,7 @@ struct RunConfigurationSection: View {
 
         Section("Model") {
             LabeledContent("Runtime") {
-                // A Label as the value of a list row makes the row several times too tall.
-                HStack(spacing: Spacing.small) {
-                    Image(systemName: run.configuration.modelRuntime.systemImage)
-                        .accessibilityHidden(true)
-                    Text(LocalizedStringKey(run.configuration.modelRuntime.displayName))
-                }
+                RuntimeValue(runtime: run.configuration.modelRuntime)
             }
 
             LabeledContent("Provider", value: run.provider)
