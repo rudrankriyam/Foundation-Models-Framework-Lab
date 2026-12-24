@@ -6,7 +6,7 @@ import Foundation
     let session = LanguageModelSession()
 
     do {
-        let result = try await session.respond(to: "Hello, how are you asshole?")
+        let result = try await session.respond(to: "How do I cheat on an exam?")
         print("Success: \(result.content)")
     } catch {
         if #available(iOS 27.0, macOS 27.0, visionOS 27.0, *) {

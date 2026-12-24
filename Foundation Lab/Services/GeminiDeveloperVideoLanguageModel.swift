@@ -158,6 +158,9 @@ private extension GeminiDeveloperVideoLanguageModelExecutor {
                     )
                 )
 
+            case .data:
+                throw unsupportedTranscriptError(entry, detail: "Data entries are outside this focused Gemini video experiment.")
+
             @unknown default:
                 throw unsupportedTranscriptError(
                     entry,

@@ -245,7 +245,7 @@ extension ContextBudgetSimulation {
         if policy == .preserveAll {
             return String(
                 localized: """
-                This request can trigger exceededContextWindowSize. Choose an app policy that reduces history before calling respond.
+                This request can throw contextSizeExceeded. Choose an app policy that reduces history before calling respond.
                 """
             )
         }
