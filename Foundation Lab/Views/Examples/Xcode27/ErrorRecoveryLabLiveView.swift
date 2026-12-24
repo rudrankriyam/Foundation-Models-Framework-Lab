@@ -51,12 +51,11 @@ struct ErrorRecoveryLabLiveView: View {
 
     private var scenarioSection: some View {
         VStack(alignment: .leading, spacing: Spacing.medium) {
-            Picker("Scenario", selection: $model.scenario) {
+            MenuPicker("Scenario", selection: $model.scenario, value: model.scenario.title, showsTitle: true) {
                 ForEach(ErrorRecoveryScenario.allCases) { scenario in
                     Text(scenario.title).tag(scenario)
                 }
             }
-            .pickerStyle(.menu)
             .frame(minHeight: FoundationLabLayout.minimumTouchTarget)
             .disabled(model.isRunning)
 

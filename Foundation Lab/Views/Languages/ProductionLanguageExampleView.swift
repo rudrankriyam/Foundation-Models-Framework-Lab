@@ -85,7 +85,7 @@ struct ProductionLanguageExampleView: View {
                 if languageService.isLoading {
                     ProgressView("Loading supported languages…")
                 } else {
-                    Picker("Response Language", selection: $selectedLanguage) {
+                    MenuPicker("Response Language", selection: $selectedLanguage, value: selectedLanguage) {
                         if !detectedLanguage.isEmpty {
                             Text(detectedLanguage).tag(detectedLanguage)
                         }
@@ -100,7 +100,6 @@ struct ProductionLanguageExampleView: View {
                             Text(language).tag(language)
                         }
                     }
-                    .pickerStyle(.menu)
                 }
             }
             .padding(.top, Spacing.small)

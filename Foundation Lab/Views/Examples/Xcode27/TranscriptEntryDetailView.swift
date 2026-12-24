@@ -36,7 +36,11 @@ struct TranscriptEntryDetailView: View {
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 } else {
-                    Picker(String(localized: "Segment"), selection: $selectedSegmentID) {
+                    MenuPicker(
+                        "Segment",
+                        selection: $selectedSegmentID,
+                        value: selectedSegment.map { "\($0.kind.title): \($0.label)" } ?? ""
+                    ) {
                         ForEach(entry.segments) { segment in
                             Text("\(segment.kind.title): \(segment.label)")
                                 .tag(Optional(segment.id))
