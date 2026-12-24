@@ -10,8 +10,15 @@ import FoundationLabCore
 import FoundationModelsKit
 
 struct ProductionLanguageExampleView: View {
+    /// Named like the reported languages, so that it matches them in every app language.
+    private static let english = FoundationModelSupportedLanguage(
+        identifier: "en-US",
+        languageCode: "en",
+        regionCode: "US"
+    ).displayName(in: .current)
+
     @State private var detectedLanguage = ""
-    @State private var selectedLanguage = "English (en-US)"
+    @State private var selectedLanguage = Self.english
     @State private var foodDescription = "I had 2 scrambled eggs with toast for breakfast"
     @State private var nutritionResult: AnalyzeNutritionResult?
     @State private var isRunning = false
@@ -90,12 +97,12 @@ struct ProductionLanguageExampleView: View {
                             Text(detectedLanguage).tag(detectedLanguage)
                         }
 
-                        if detectedLanguage != "English (en-US)" {
-                            Text("English (en-US)").tag("English (en-US)")
+                        if detectedLanguage != Self.english {
+                            Text(Self.english).tag(Self.english)
                         }
 
                         ForEach(languageService.getSupportedLanguageNames().filter {
-                            $0 != detectedLanguage && $0 != "English (en-US)"
+                            $0 != detectedLanguage && $0 != Self.english
                         }, id: \.self) { language in
                             Text(language).tag(language)
                         }
