@@ -7,6 +7,7 @@
 
 import Foundation
 import FoundationModels
+import SwiftData
 import SwiftUI
 
 struct AdaptiveNavigationView: View {
@@ -19,6 +20,7 @@ struct AdaptiveNavigationView: View {
     @State private var persistenceFlushTask: Task<Void, Never>?
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.modelContext) private var modelContext
 #if os(macOS)
     @AppStorage(FoundationLabPreferenceKey.navigationSelection)
     private var persistedSelection = TabSelection.library.rawValue
@@ -52,6 +54,7 @@ struct AdaptiveNavigationView: View {
             experimentStore.typedPrompt = playgroundViewModel.typedPrompt(forLoadRevision:)
             navigationCoordinator.activate()
             experimentStore.activate()
+            try? SavedHealthData.finishPendingDeletion(in: modelContext)
         }
         .onChange(of: navigationCoordinator.tabSelection) { oldValue, newValue in
             persistNavigationSelection(newValue)
