@@ -82788,7 +82788,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cerca brani nel catalogo musicale. Per cercare invece album o artisti, lo indichi nella richiesta."
+            "value" : "Cerca brani nel catalogo musicale. Per cercare invece album o artisti, indicalo nella richiesta."
           }
         },
         "ja" : {
@@ -82800,7 +82800,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "음악 카탈로그에서 노래를 검색합니다. 앨범이나 아티스트를 찾으시려면 요청에 명시해 주십시오."
+            "value" : "음악 카탈로그에서 노래를 검색합니다. 앨범이나 아티스트를 찾으시려면 요청에 명시해 주세요."
           }
         },
         "pt-BR" : {
