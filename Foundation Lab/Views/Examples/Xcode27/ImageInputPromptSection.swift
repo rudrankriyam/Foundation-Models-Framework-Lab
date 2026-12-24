@@ -16,18 +16,14 @@ struct ImageInputPromptSection: View {
     var body: some View {
         Xcode27Section(String(localized: "Prompt")) {
             VStack(alignment: .leading, spacing: Spacing.medium) {
-                LabeledContent("Starting prompt") {
-                    Picker("Starting prompt", selection: $recipe) {
-                        ForEach(ImageInputRecipe.allCases) { recipe in
-                            Text(recipe.title).tag(recipe)
-                        }
+                MenuPicker("Starting prompt", selection: $recipe, value: recipe.title, showsTitle: true) {
+                    ForEach(ImageInputRecipe.allCases) { recipe in
+                        Text(recipe.title).tag(recipe)
                     }
-                    .labelsHidden()
-                    .pickerStyle(.menu)
-                    .disabled(isBusy)
-                    .onChange(of: recipe) { _, newValue in
-                        chooseRecipe(newValue)
-                    }
+                }
+                .disabled(isBusy)
+                .onChange(of: recipe) { _, newValue in
+                    chooseRecipe(newValue)
                 }
                 .frame(minHeight: FoundationLabLayout.minimumTouchTarget)
 

@@ -20,7 +20,7 @@ struct LocaleSupportSection: View {
                 .accessibilityAddTraits(.isHeader)
 
             VStack(alignment: .leading, spacing: Spacing.medium) {
-                Picker("Locale", selection: $identifier) {
+                MenuPicker("Locale", selection: $identifier, value: name(for: identifier)) {
                     ForEach(identifiers, id: \.self) { identifier in
                         Text(verbatim: name(for: identifier)).tag(identifier)
                     }

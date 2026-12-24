@@ -38,12 +38,11 @@ struct SchemaErrorHandlingView: View {
             content: {
                 VStack(alignment: .leading, spacing: Spacing.medium) {
                     GroupBox("Scenario") {
-                    Picker("Scenario", selection: $selectedScenario) {
+                    MenuPicker("Scenario", selection: $selectedScenario, value: scenarios[selectedScenario]) {
                         ForEach(0..<scenarios.count, id: \.self) { index in
                             Text(scenarios[index]).tag(index)
                         }
                     }
-                    .pickerStyle(.menu)
                     .padding(.top, Spacing.small)
                     }
 
