@@ -147,7 +147,7 @@ struct HealthChatView: View {
                 }
             }
         }
-        .defaultScrollAnchor(.bottom)
+        .defaultScrollAnchor(isConversationEmpty ? .top : .bottom)
     }
 
     private var isConversationEmpty: Bool {
