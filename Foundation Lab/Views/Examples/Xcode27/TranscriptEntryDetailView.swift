@@ -39,7 +39,7 @@ struct TranscriptEntryDetailView: View {
                     MenuPicker(
                         "Segment",
                         selection: $selectedSegmentID,
-                        value: selectedSegment.map { "\($0.kind.title): \($0.label)" } ?? ""
+                        value: selectedSegment.map { String(localized: "\($0.kind.title): \($0.label)") } ?? ""
                     ) {
                         ForEach(entry.segments) { segment in
                             Text("\(segment.kind.title): \(segment.label)")

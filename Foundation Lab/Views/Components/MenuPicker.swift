@@ -38,6 +38,7 @@ struct MenuPicker<Selection: Hashable, Options: View>: View {
                 }
                 menu
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         } else if showsTitle {
             LabeledContent(title) {
                 picker
