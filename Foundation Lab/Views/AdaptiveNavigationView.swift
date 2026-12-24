@@ -89,7 +89,7 @@ struct AdaptiveNavigationView: View {
             }
         }
         .modifier(PendingExperimentAlert(experimentStore: experimentStore))
-        .modifier(VoiceModeInterruption(suspendVoiceMode: playgroundViewModel.suspendVoiceMode))
+        .modifier(VoiceModeInterruption(viewModel: playgroundViewModel))
     }
 
     @ViewBuilder
