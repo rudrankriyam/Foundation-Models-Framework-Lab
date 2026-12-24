@@ -10,6 +10,7 @@ nonisolated struct SpeechTranscript: Equatable {
     enum Outcome: Equatable {
         case listening
         case restartRequest
+        case finish
         case fail
     }
 
@@ -44,9 +45,10 @@ nonisolated struct SpeechTranscript: Equatable {
     }
 
     /// A request that never produced a result fails the session, unless it only heard silence.
+    /// Text from earlier requests is kept by finishing instead.
     mutating func receiveError(isNoSpeech: Bool) -> Outcome {
         guard requestDeliveredResult || (isNoSpeech && requestReceivedAudio) else {
-            return .fail
+            return text.isEmpty ? .fail : .finish
         }
         commitRequestText()
         return .restartRequest
