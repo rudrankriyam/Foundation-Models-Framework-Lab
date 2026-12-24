@@ -1089,6 +1089,70 @@
         }
       }
     },
+    "No speech was recognized, so voice input stopped. Use the voice button to try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde keine Sprache erkannt, daher wurde die Spracheingabe beendet. Versuchen Sie es mit der Sprachtaste erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No speech was recognized, so voice input stopped. Use the voice button to try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se reconoció ninguna voz, por lo que la entrada de voz se detuvo. Use el botón de voz para volver a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune parole n’a été reconnue, la saisie vocale s’est donc arrêtée. Utilisez le bouton vocal pour réessayer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è stato riconosciuto alcun parlato, quindi l’input vocale si è interrotto. Usa il pulsante vocale per riprovare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声を認識できなかったため、音声入力を停止しました。音声ボタンを使ってもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음성이 인식되지 않아 음성 입력이 중지되었습니다. 음성 버튼을 사용해 다시 시도하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma fala foi reconhecida, então a entrada de voz foi interrompida. Use o botão de voz para tentar novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未识别到语音，语音输入已停止。请使用语音按钮重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未辨識到語音，語音輸入已停止。請使用語音按鈕再試一次。"
+          }
+        }
+      }
+    },
     "Not in the source text, so do not use: %@" : {
       "localizations" : {
         "de" : {
@@ -11894,6 +11958,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "檢視程式碼"
+          }
+        }
+      }
+    },
+    "Voice Mode Couldn’t Continue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprachmodus konnte nicht fortgesetzt werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice Mode Couldn’t Continue"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo continuar con el modo de voz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de poursuivre le mode vocal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile continuare la modalità vocale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声モードを続行できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음성 모드를 계속할 수 없습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível continuar o modo de voz"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语音模式无法继续"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "語音模式無法繼續"
           }
         }
       }
@@ -84291,70 +84419,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "語音播放已停止。"
-          }
-        }
-      }
-    },
-    "Speech recognition stopped unexpectedly. %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Spracherkennung wurde unerwartet gestoppt. %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speech recognition stopped unexpectedly. %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El reconocimiento de voz se detuvo inesperadamente. %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La reconnaissance vocale s'est arrêtée de manière inattendue. %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il riconoscimento vocale si è interrotto inaspettatamente. %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音声認識が予期せず停止しました。%@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음성 인식이 예기치 않게 중단되었습니다. %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O reconhecimento de fala parou inesperadamente. %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "语音识别意外停止。%@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "語音辨識意外停止。%@"
           }
         }
       }

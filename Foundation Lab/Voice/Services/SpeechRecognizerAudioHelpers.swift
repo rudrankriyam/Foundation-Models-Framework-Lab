@@ -265,7 +265,7 @@ extension SpeechRecognizer {
         let isNoSpeech = nsError.domain == "kAFAssistantErrorDomain" && nsError.code == 1110
         guard transcript.receiveError(isNoSpeech: isNoSpeech) == .restartRequest else {
             recognitionRequest = nil
-            state = .error(.recognitionFailed(error.localizedDescription))
+            state = .error(.recognitionFailed)
             return
         }
         restartRecognitionRequest()

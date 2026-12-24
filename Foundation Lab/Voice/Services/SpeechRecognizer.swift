@@ -55,7 +55,7 @@ enum SpeechRecognitionError: LocalizedError, Equatable {
     case notAuthorized
     case recognizerNotAvailable
     case audioSessionFailed
-    case recognitionFailed(String)
+    case recognitionFailed
 
     var errorDescription: String? {
         switch self {
@@ -65,23 +65,8 @@ enum SpeechRecognitionError: LocalizedError, Equatable {
             return String(localized: "Speech recognition is not available on this device.")
         case .audioSessionFailed:
             return String(localized: "Voice input couldn’t start because the audio session isn’t available.")
-        case .recognitionFailed(let message):
-            return String(localized: "Speech recognition stopped unexpectedly. \(message)")
-        }
-    }
-
-    static func == (lhs: SpeechRecognitionError, rhs: SpeechRecognitionError) -> Bool {
-        switch (lhs, rhs) {
-        case (.notAuthorized, .notAuthorized):
-            return true
-        case (.recognizerNotAvailable, .recognizerNotAvailable):
-            return true
-        case (.audioSessionFailed, .audioSessionFailed):
-            return true
-        case (.recognitionFailed(let lhsMessage), .recognitionFailed(let rhsMessage)):
-            return lhsMessage == rhsMessage
-        default:
-            return false
+        case .recognitionFailed:
+            return String(localized: "No speech was recognized, so voice input stopped. Use the voice button to try again.")
         }
     }
 }

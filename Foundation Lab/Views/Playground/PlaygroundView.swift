@@ -182,7 +182,10 @@ struct PlaygroundView: View {
             }
         }
 #endif
-        .alert("Experiment Couldn’t Run", isPresented: $viewModel.showError) {
+        .alert(
+            viewModel.voiceState.isError ? Text("Voice Mode Couldn’t Continue") : Text("Experiment Couldn’t Run"),
+            isPresented: $viewModel.showError
+        ) {
             if viewModel.shouldOfferPermissionSettings {
                 Button("Open Settings", action: viewModel.openPermissionSettings)
             }
