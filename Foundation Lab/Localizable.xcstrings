@@ -1094,7 +1094,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es wurde keine Sprache erkannt, daher wurde die Spracheingabe beendet. Versuchen Sie es mit der Sprachtaste erneut."
+            "value" : "Es wurde keine Sprache erkannt, daher wurde die Spracheingabe beendet. Versuchen Sie es mit der Taste für den Sprachmodus erneut."
           }
         },
         "en" : {
@@ -1118,7 +1118,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non è stato riconosciuto alcun parlato, quindi l’input vocale si è interrotto. Usa il pulsante vocale per riprovare."
+            "value" : "Non è stata riconosciuta alcuna voce, quindi l’input vocale si è interrotto. Usa il pulsante vocale per riprovare."
           }
         },
         "ja" : {

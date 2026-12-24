@@ -263,13 +263,16 @@ extension SpeechRecognizer {
 
         let nsError = error as NSError
         let isNoSpeech = nsError.domain == "kAFAssistantErrorDomain" && nsError.code == 1110
-        guard transcript.receiveError(isNoSpeech: isNoSpeech) == .restartRequest else {
+        switch transcript.receiveError(isNoSpeech: isNoSpeech) {
+        case .fail:
             recognitionRequest = nil
             state = .error(.recognitionFailed)
-            return
+        case .finish:
+            stopRecognition()
+        case .listening, .restartRequest:
+            restartRecognitionRequest()
+            state = .listening(partialText: transcript.text)
         }
-        restartRecognitionRequest()
-        state = .listening(partialText: transcript.text)
     }
 
     func processRecognitionResult(_ result: SFSpeechRecognitionResult) {
