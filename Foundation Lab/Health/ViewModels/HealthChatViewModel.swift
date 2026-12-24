@@ -208,13 +208,9 @@ final class HealthChatViewModel {
 
 private extension HealthChatViewModel {
     static let baseInstructions = """
-    You help users understand HealthKit measurements that Foundation Lab can read.
-    Use the HealthDataTool whenever a response depends on the user's measurements.
-    Never invent measurements, trends, correlations, diagnoses, or predictions.
-    Never infer a goal, score, or health status from the available measurements.
-    If requested data is unavailable, say so plainly and identify which measurement is missing.
-    Keep summaries factual and distinguish today's values, latest values, and weekly aggregates.
-    Do not provide medical advice. Suggest professional care when a request requires medical interpretation.
+    Use only measurements returned by the selected tool. \
+    Never invent health data, diagnoses, correlations, or predictions. \
+    Do not provide medical advice. Never infer a goal or score.
     """
 
     func syncConversationState() {
