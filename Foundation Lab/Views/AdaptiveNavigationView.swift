@@ -64,7 +64,6 @@ struct AdaptiveNavigationView: View {
                 navigationCoordinator.activate()
                 experimentStore.activate()
             } else {
-                playgroundViewModel.suspendVoiceMode()
                 schedulePersistenceFlush()
             }
         }
@@ -90,6 +89,7 @@ struct AdaptiveNavigationView: View {
             }
         }
         .modifier(PendingExperimentAlert(experimentStore: experimentStore))
+        .modifier(VoiceModeInterruption(suspendVoiceMode: playgroundViewModel.suspendVoiceMode))
     }
 
     @ViewBuilder
