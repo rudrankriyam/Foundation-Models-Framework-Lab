@@ -73,3 +73,24 @@ jobs:
       - name: Typecheck displayed samples
         if: ${{ !cancelled() }}
         run: bash Tools/ExampleChecks/typecheck-samples.sh
+
+  build-visionos:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+
+      - name: Build Foundation Lab for visionOS
+        run: |
+          xcodebuild \
+            -project FoundationLab.xcodeproj \
+            -scheme 'Foundation Lab' \
+            -destination 'generic/platform=visionOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
