@@ -32294,6 +32294,71 @@
         }
       }
     },
+    "Foundation Lab didn’t read any Health data, so it can’t answer this question. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foundation Lab hat keine Gesundheitsdaten gelesen und kann diese Frage deshalb nicht beantworten. Versuchen Sie es noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foundation Lab didn’t read any Health data, so it can’t answer this question. Try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foundation Lab no ha leído ningún dato de Salud, por lo que no puede responder a esta pregunta. Inténtelo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foundation Lab n’a lu aucune donnée de santé et ne peut donc pas répondre à cette question. Réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foundation Lab non ha letto alcun dato sanitario, quindi non può rispondere a questa domanda. Riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foundation Lab はヘルスケアデータを読み取らなかったため、この質問に回答できません。もう一度試してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foundation Lab이 건강 데이터를 읽지 않아 이 질문에 답할 수 없습니다. 다시 시도하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Foundation Lab não leu nenhum dado de Saúde e, por isso, não pode responder a esta pergunta. Tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foundation Lab 没有读取任何健康数据，因此无法回答这个问题。请重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foundation Lab 沒有讀取任何健康資料，因此無法回答這個問題。請再試一次。"
+          }
+        }
+      }
+    },
     "Foundation Lab rebuilds a session from this run's recorded transcript. The original live session is not used." : {
       "localizations" : {
         "de" : {

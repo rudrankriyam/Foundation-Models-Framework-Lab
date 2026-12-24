@@ -15,7 +15,7 @@ public struct FoundationModelsHealthDataQuerier: HealthDataQuerying {
             throw FoundationLabCoreError.invalidRequest("Missing query")
         }
 
-        return try await toolInvoker.respond(
+        guard let result = try await toolInvoker.respondAfterToolCall(
             to: query,
             using: HealthTool(),
             systemPrompt: FoundationLabBuiltInTool.sessionInstructions(
@@ -27,7 +27,10 @@ public struct FoundationModelsHealthDataQuerier: HealthDataQuerying {
             ),
             modelUseCase: request.modelUseCase,
             guardrails: request.guardrails
-        )
+        ) else {
+            throw HealthDataNotReadError()
+        }
+        return result
     }
 
     /// The health tool counts a night of sleep on the day it ends.
