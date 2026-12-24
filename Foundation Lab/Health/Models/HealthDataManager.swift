@@ -24,9 +24,12 @@ final class HealthDataManager {
     private(set) var currentHeartRate: Double?
     private(set) var lastNightSleep: Double?
     private(set) var lastUpdated: Date?
+    private var startOfMeasuredDay: Date?
+    private var startedReads = 0
+    private var newestFinishedRead = 0
 
     var hasValuesForToday: Bool {
-        lastUpdated.map(Calendar.current.isDateInToday) ?? false
+        startOfMeasuredDay == Calendar.current.startOfDay(for: .now)
     }
 
     var currentMetrics: [MetricType: Double] {
@@ -61,9 +64,13 @@ final class HealthDataManager {
             throw HealthDataManagerError.notAuthorized
         }
 
+        startedReads += 1
+        let read = startedReads
         let fetchDate = Date()
-        let metrics = await healthKitService.fetchAllTodayMetrics()
-        if let lastUpdated, lastUpdated > fetchDate { return }
+        let startOfDay = Calendar.current.startOfDay(for: fetchDate)
+        let metrics = try await healthKitService.fetchAllTodayMetrics()
+        guard read > newestFinishedRead else { return }
+        newestFinishedRead = read
 
         todaySteps = metrics.steps
         todayActiveEnergy = metrics.activeEnergy
@@ -71,6 +78,7 @@ final class HealthDataManager {
         currentHeartRate = metrics.heartRate
         lastNightSleep = metrics.sleep
         lastUpdated = fetchDate
+        startOfMeasuredDay = startOfDay
     }
 
     // MARK: - Fetch Weekly Data

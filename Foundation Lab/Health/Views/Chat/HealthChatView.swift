@@ -52,7 +52,7 @@ struct HealthChatView: View {
                     }
                     .labelStyle(.iconOnly)
                     .disabled(
-                        (viewModel.session.transcript.isEmpty && !viewModel.hasSavedData)
+                        (isConversationEmpty && !viewModel.hasSavedData)
                             || viewModel.isLoading
                     )
                 }
@@ -100,7 +100,7 @@ struct HealthChatView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: Spacing.large) {
-                    if viewModel.session.transcript.isEmpty {
+                    if isConversationEmpty {
                         WelcomeMessageView(healthMetrics: viewModel.currentHealthMetrics)
                             .id("welcome")
                     }
@@ -147,7 +147,13 @@ struct HealthChatView: View {
                 }
             }
         }
-        .defaultScrollAnchor(.bottom)
+        .defaultScrollAnchor(isConversationEmpty ? .top : .bottom)
+    }
+
+    private var isConversationEmpty: Bool {
+        !viewModel.session.transcript.contains { entry in
+            if case .instructions = entry { false } else { true }
+        }
     }
 
     private var transcriptDisplayEntries: [(id: String, entry: Transcript.Entry)] {
