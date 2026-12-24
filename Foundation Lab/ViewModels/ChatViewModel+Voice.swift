@@ -274,7 +274,8 @@ extension ChatViewModel {
             case .completed(let finalText):
                 // Recognition ended by itself, so the text waits in the prompt field.
                 if case .listening = voiceState {
-                    draftPrompt = finalText
+                    let typedText = draftPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+                    draftPrompt = typedText.isEmpty ? finalText : typedText + " " + finalText
                     suspendVoiceMode()
                     return
                 }
