@@ -35,11 +35,7 @@ struct SavedExperimentRow: View {
                 .foregroundStyle(.secondary)
             }
         } icon: {
-            Image(systemName: experiment.kind.systemImage)
-                .font(.title3)
-                .foregroundStyle(.tint)
-                .symbolRenderingMode(.hierarchical)
-                .accessibilityHidden(true)
+            LibraryRowIcon(systemImage: experiment.kind.systemImage)
         }
         .padding(.vertical, Spacing.xSmall)
         .contentShape(.rect)

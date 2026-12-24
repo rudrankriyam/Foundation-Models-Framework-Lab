@@ -22,11 +22,7 @@ struct LibraryTemplateRow: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         } icon: {
-            Image(systemName: template.systemImage)
-                .font(.title3)
-                .foregroundStyle(.tint)
-                .symbolRenderingMode(.hierarchical)
-                .accessibilityHidden(true)
+            LibraryRowIcon(systemImage: template.systemImage)
         }
         .padding(.vertical, Spacing.xSmall)
         .contentShape(.rect)

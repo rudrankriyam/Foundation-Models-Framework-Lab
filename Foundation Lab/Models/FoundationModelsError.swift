@@ -231,12 +231,16 @@ struct FoundationModelsErrorHandler: Sendable {
             return message
         }
 
-        if let coreError = error as? FoundationLabCoreError {
-            return coreError.localizedDescription
+        if error is FoundationLabCoreError || error is FoundationModelsError {
+            return error.localizedDescription
         }
 
-        if let customError = error as? FoundationModelsError {
-            return customError.localizedDescription
+        // The system passes this error on untyped, for example in a simulator that reports the model as available.
+        if (error as NSError).domain == "ModelManagerServices.ModelManagerError" {
+            return detailedMessage(
+                String(localized: "The on-device model couldn’t run here. Try again on a device with Apple Intelligence turned on."),
+                details: error.localizedDescription
+            )
         }
 
         return String(localized: "Something went wrong. \(error.localizedDescription)")

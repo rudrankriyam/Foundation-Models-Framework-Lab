@@ -28,7 +28,10 @@ final class LanguageService {
     func loadSupportedLanguages() async {
         isLoading = true
 
-        supportedLanguages = listSupportedLanguagesUseCase.execute(locale: .current).languages
+        // The framework reports a set, so its order changes with every launch.
+        supportedLanguages = listSupportedLanguagesUseCase.execute(locale: .current).languages.sorted {
+            getDisplayName(for: $0).localizedStandardCompare(getDisplayName(for: $1)) == .orderedAscending
+        }
 
         isLoading = false
     }
@@ -43,7 +46,7 @@ final class LanguageService {
 
     func getSupportedLanguageNames() -> [String] {
         // Return display names for all supported languages directly
-        return supportedLanguages.map { getDisplayName(for: $0) }.sorted()
+        return supportedLanguages.map { getDisplayName(for: $0) }
     }
 
     func getCurrentUserLanguageDisplayName() -> String {
