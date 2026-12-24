@@ -802,8 +802,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/rryam/FoundationModelsKit.git";
 			requirement = {
-				kind = revision;
-				revision = 35f668853a00206c8c4206087619bb9c3f26c68b;
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.2.0;
 			};
 		};
 		0AC6037E2E1D5288002106F9 /* XCRemoteSwiftPackageReference "HighlightSwift" */ = {

@@ -6,7 +6,7 @@ import FoundationModelsKit
 struct SearchMusicCatalogIntent: AppIntent {
     static let title: LocalizedStringResource = "Search Music Catalog"
     static let description = IntentDescription(
-        "Searches the music catalog for songs, albums, and artists."
+        "Searches the music catalog for songs. To find albums or artists instead, say so in your request."
     )
     static let openAppWhenRun = true
 
