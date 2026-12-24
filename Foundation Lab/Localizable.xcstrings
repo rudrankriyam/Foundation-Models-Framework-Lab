@@ -82759,66 +82759,66 @@
         }
       }
     },
-    "Searches the music catalog for songs, albums, and artists." : {
+    "Searches the music catalog for songs. To find albums or artists instead, say so in your request." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durchsucht den Musikkatalog nach Titeln, Alben und Künstlern."
+            "value" : "Durchsucht den Musikkatalog nach Titeln. Wenn Sie stattdessen Alben oder Künstler suchen, geben Sie das in Ihrer Anfrage an."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Searches the music catalog for songs, albums, and artists."
+            "value" : "Searches the music catalog for songs. To find albums or artists instead, say so in your request."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busca canciones, álbumes y artistas en el catálogo de música."
+            "value" : "Busca canciones en el catálogo de música. Si prefiere buscar álbumes o artistas, indíquelo en su solicitud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherche des chansons, des albums et des artistes dans le catalogue musical."
+            "value" : "Recherche des chansons dans le catalogue musical. Pour trouver plutôt des albums ou des artistes, précisez-le dans votre demande."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cerca brani, album e artisti nel catalogo musicale."
+            "value" : "Cerca brani nel catalogo musicale. Per cercare invece album o artisti, indicalo nella richiesta."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "音楽カタログで曲、アルバム、アーティストを検索します。"
+            "value" : "音楽カタログで曲を検索します。アルバムやアーティストを検索する場合は、リクエストでそのように指定してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "음악 카탈로그에서 노래, 앨범 및 아티스트를 검색합니다."
+            "value" : "음악 카탈로그에서 노래를 검색합니다. 앨범이나 아티스트를 찾으시려면 요청에 명시해 주세요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pesquisa músicas, álbuns e artistas no catálogo de música."
+            "value" : "Pesquisa músicas no catálogo de música. Para encontrar álbuns ou artistas, informe isso na sua solicitação."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在音乐目录中搜索歌曲、专辑和艺术家。"
+            "value" : "在音乐目录中搜索歌曲。如需改为查找专辑或艺术家，请在请求中说明。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在音樂目錄中搜尋歌曲、專輯和藝人。"
+            "value" : "在音樂目錄中搜尋歌曲。如需改為尋找專輯或藝人，請在要求中說明。"
           }
         }
       }

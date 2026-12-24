@@ -298,7 +298,13 @@ extension ChatViewModel {
         activeGenerationTask?.cancel()
         activeGenerationTask = nil
         activeGenerationID = nil
+        let isFirstSession = conversationEngine.sessionCount == 1
         conversationEngine.cancelActiveResponse()
+        // Stopping the first message counts as a second session, which would skip the date refresh.
+        if isFirstSession,
+           FoundationLabBuiltInTool.needsDateRefresh(for: selectedTools, before: conversationEngine.session.transcript) {
+            conversationEngine.clear()
+        }
         isLoading = false
     }
 

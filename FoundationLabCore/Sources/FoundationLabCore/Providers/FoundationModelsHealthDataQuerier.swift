@@ -15,22 +15,7 @@ public struct FoundationModelsHealthDataQuerier: HealthDataQuerying {
             throw FoundationLabCoreError.invalidRequest("Missing query")
         }
 
-        let calendar = Calendar.current
-        let today = request.referenceDate
-        let yesterday = calendar.date(byAdding: .day, value: -1, to: today) ?? today
-        let weekAgo = calendar.date(byAdding: .day, value: -7, to: today) ?? today
-        let todayString = FoundationModelsPromptSupport.isoDayString(
-            today,
-            timeZoneIdentifier: request.timeZoneIdentifier
-        )
-        let yesterdayString = FoundationModelsPromptSupport.isoDayString(
-            yesterday,
-            timeZoneIdentifier: request.timeZoneIdentifier
-        )
-        let weekAgoString = FoundationModelsPromptSupport.isoDayString(
-            weekAgo,
-            timeZoneIdentifier: request.timeZoneIdentifier
-        )
+        let (todayString, yesterdayString, weekAgoString) = Self.days(for: request)
 
         let healthPrompt = """
         \(query)
@@ -66,5 +51,17 @@ public struct FoundationModelsHealthDataQuerier: HealthDataQuerying {
             modelUseCase: request.modelUseCase,
             guardrails: request.guardrails
         )
+    }
+
+    /// The days as `YYYY-MM-DD`. The health tool includes the last day, so a week starts six days before today.
+    static func days(for request: QueryHealthDataRequest) -> (today: String, yesterday: String, weekStart: String) {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = FoundationModelsPromptSupport.resolvedTimeZone(identifier: request.timeZoneIdentifier)
+
+        func day(_ offset: Int) -> String {
+            let date = calendar.date(byAdding: .day, value: offset, to: request.referenceDate) ?? request.referenceDate
+            return FoundationModelsPromptSupport.isoDayString(date, timeZoneIdentifier: request.timeZoneIdentifier)
+        }
+        return (day(0), day(-1), day(-6))
     }
 }
