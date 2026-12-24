@@ -1,5 +1,4 @@
 import Foundation
-import FoundationModelsKit
 import Testing
 @testable import FoundationLabCore
 
@@ -11,12 +10,10 @@ struct HealthDataQuerierDaysTests {
         ("2026-10-26T22:30:00Z", "2026-10-26", "2026-10-25", "2026-10-20")
     ])
     func weekIsSevenDaysThatEndToday(now: String, today: String, yesterday: String, weekStart: String) throws {
-        let days = FoundationModelsHealthDataQuerier.days(for: QueryHealthDataRequest(
-            query: "How far did I walk this week?",
-            referenceDate: try Date(now, strategy: .iso8601),
-            timeZoneIdentifier: "Europe/Berlin",
-            context: FoundationModelInvocationContext(source: .app)
-        ))
+        let days = FoundationModelsHealthDataQuerier.days(
+            on: try Date(now, strategy: .iso8601),
+            timeZoneIdentifier: "Europe/Berlin"
+        )
 
         #expect(days.today == today)
         #expect(days.yesterday == yesterday)

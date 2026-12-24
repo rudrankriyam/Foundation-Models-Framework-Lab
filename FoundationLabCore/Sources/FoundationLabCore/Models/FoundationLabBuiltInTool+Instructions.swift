@@ -3,7 +3,7 @@ import FoundationModels
 
 extension FoundationLabBuiltInTool {
     public var needsCurrentDate: Bool {
-        self == .calendar || self == .reminders
+        self == .calendar || self == .reminders || self == .health
     }
 
     /// True when the first message is about to be sent, so its session should start with the current date and time.
@@ -14,7 +14,8 @@ extension FoundationLabBuiltInTool {
         }
     }
 
-    /// Returns session instructions that also state the current date, time zone, and locale when a selected tool needs them.
+    /// Returns session instructions that also state the current date, time zone, and locale when a selected tool needs them,
+    /// and the days to ask the health tool for.
     public static func sessionInstructions(
         _ instructions: String,
         for tools: [FoundationLabBuiltInTool],
@@ -29,6 +30,12 @@ extension FoundationLabBuiltInTool {
             timeZone: timeZone,
             localeIdentifier: locale.identifier
         )
-        return FoundationModelsPromptSupport.combinedSystemPrompt([instructions, dateContext]) ?? dateContext
+        return FoundationModelsPromptSupport.combinedSystemPrompt([
+            instructions,
+            dateContext,
+            tools.contains(.health)
+                ? FoundationModelsHealthDataQuerier.dayInstructions(on: date, timeZoneIdentifier: timeZone.identifier)
+                : nil
+        ]) ?? dateContext
     }
 }
