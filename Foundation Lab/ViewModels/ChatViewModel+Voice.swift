@@ -96,9 +96,9 @@ extension ChatViewModel {
     }
 
     func cancelVoiceMode() {
-        suspendVoiceMode()
         errorMessage = nil
         showError = false
+        suspendVoiceMode()
     }
 
     func stopSpeaking() {
