@@ -251,16 +251,11 @@ struct FoundationModelsErrorHandler: Sendable {
 }
 
 private extension FoundationModelsErrorHandler {
-    /// Private error types of the system for a model that is reported as available but is not there, such as in a simulator.
-    static let missingModelDomains: Set<String> = [
-        "ModelManagerServices.ModelManagerError",
-        "ModelCatalog.CatalogErrors.AssetErrors"
-    ]
-
-    /// The framework wraps these errors in an `NSError` that cannot be cast to `LanguageModelError`, despite its domain.
+    /// Finds the system's private `ModelManagerError.assetNotFound`. A simulator reports the model as available, then throws this.
+    /// It arrives as it is, or inside an `NSError` that cannot be cast to `LanguageModelError`, despite its domain.
     static func missingModelError(in error: Error) -> NSError? {
         let error = error as NSError
-        if missingModelDomains.contains(error.domain) { return error }
+        if error.domain == "ModelManagerServices.ModelManagerError", error.code == 1019 { return error }
         return error.underlyingErrors.lazy.compactMap { missingModelError(in: $0) }.first
     }
 }
