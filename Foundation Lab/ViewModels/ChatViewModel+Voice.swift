@@ -16,7 +16,10 @@ extension ChatViewModel {
         speechRecognizer?.stopRecognition()
         speechRecognizer = nil
         speechSynthesizer.cancelSpeaking()
-        voiceState = .idle
+        // The open alert's title depends on the error state. Dismissing the alert clears it.
+        if !(voiceState.isError && showError) {
+            voiceState = .idle
+        }
     }
 
     func startVoiceMode() async {
@@ -269,8 +272,11 @@ extension ChatViewModel {
                     voiceState = .listening(partialText: partialText)
                 }
             case .completed(let finalText):
+                // Recognition ended by itself, so the text waits in the prompt field.
                 if case .listening = voiceState {
-                    voiceState = .listening(partialText: finalText)
+                    draftPrompt = finalText
+                    suspendVoiceMode()
+                    return
                 }
             case .error(let speechError):
                 handleVoiceError(speechError.localizedDescription)
