@@ -803,7 +803,7 @@
 			repositoryURL = "https://github.com/rryam/FoundationModelsKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 4.2.0;
+				minimumVersion = 4.2.1;
 			};
 		};
 		0AC6037E2E1D5288002106F9 /* XCRemoteSwiftPackageReference "HighlightSwift" */ = {
