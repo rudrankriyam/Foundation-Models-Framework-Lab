@@ -15,56 +15,45 @@ public struct FoundationModelsHealthDataQuerier: HealthDataQuerying {
             throw FoundationLabCoreError.invalidRequest("Missing query")
         }
 
-        let calendar = Calendar.current
-        let today = request.referenceDate
-        let yesterday = calendar.date(byAdding: .day, value: -1, to: today) ?? today
-        let weekAgo = calendar.date(byAdding: .day, value: -7, to: today) ?? today
-        let todayString = FoundationModelsPromptSupport.isoDayString(
-            today,
-            timeZoneIdentifier: request.timeZoneIdentifier
-        )
-        let yesterdayString = FoundationModelsPromptSupport.isoDayString(
-            yesterday,
-            timeZoneIdentifier: request.timeZoneIdentifier
-        )
-        let weekAgoString = FoundationModelsPromptSupport.isoDayString(
-            weekAgo,
-            timeZoneIdentifier: request.timeZoneIdentifier
-        )
-
-        let healthPrompt = """
-        \(query)
-
-        Today's date is: \(todayString)
-
-        Please use the Health tool (`accessHealth`) with the appropriate `dataType`, `startDate`, and `endDate`
-        based on the query above.
-
-        Important:
-        - Do NOT include an `action` argument (the tool does not support it).
-        - `dataType` must be one of: steps, heartRate, workouts, sleep, activeEnergy, distance.
-
-        IMPORTANT: Pay attention to time periods in the query:
-        - "today" means use startDate="\(todayString)" and endDate="\(todayString)"
-        - "yesterday" means use startDate="\(yesterdayString)" and endDate="\(yesterdayString)"
-        - "this week" means last 7 days: startDate="\(weekAgoString)" and endDate="\(todayString)"
-        - If no time period specified, default to last 7 days: startDate="\(weekAgoString)" and endDate="\(todayString)"
-
-        Examples:
-        - steps today: dataType="steps", startDate="\(todayString)", endDate="\(todayString)"
-        - heartRate (last 7 days): dataType="heartRate", startDate="\(weekAgoString)", endDate="\(todayString)"
-        - workouts (last 7 days): dataType="workouts", startDate="\(weekAgoString)", endDate="\(todayString)"
-        - sleep (last 7 days): dataType="sleep", startDate="\(weekAgoString)", endDate="\(todayString)"
-        - activeEnergy (last 7 days): dataType="activeEnergy", startDate="\(weekAgoString)", endDate="\(todayString)"
-        - distance (last 7 days): dataType="distance", startDate="\(weekAgoString)", endDate="\(todayString)"
-        """
-
-        return try await toolInvoker.respond(
-            to: healthPrompt,
+        guard let result = try await toolInvoker.respondAfterToolCall(
+            to: query,
             using: HealthTool(),
-            systemPrompt: request.systemPrompt,
+            systemPrompt: FoundationLabBuiltInTool.sessionInstructions(
+                request.systemPrompt ?? "",
+                for: [.health],
+                date: request.referenceDate,
+                timeZone: FoundationModelsPromptSupport.resolvedTimeZone(identifier: request.timeZoneIdentifier),
+                locale: request.context.localeIdentifier.map(Locale.init(identifier:)) ?? .current
+            ),
             modelUseCase: request.modelUseCase,
             guardrails: request.guardrails
-        )
+        ) else {
+            throw HealthDataNotReadError()
+        }
+        return result
+    }
+
+    /// The health tool counts a night of sleep on the day it ends.
+    static func dayInstructions(on date: Date, timeZoneIdentifier: String) -> String {
+        let (today, yesterday, weekStart) = days(on: date, timeZoneIdentifier: timeZoneIdentifier)
+        return """
+        Always pass startDate and endDate. Both days are included. Today and last night's sleep: \(today) to \(today). \
+        Yesterday: \(yesterday) to \(yesterday). Last 7 days: \(weekStart) to \(today).
+        """
+    }
+
+    /// The days as `YYYY-MM-DD`. The health tool includes the last day, so a week starts six days before today.
+    static func days(
+        on date: Date,
+        timeZoneIdentifier: String
+    ) -> (today: String, yesterday: String, weekStart: String) {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = FoundationModelsPromptSupport.resolvedTimeZone(identifier: timeZoneIdentifier)
+
+        func day(_ offset: Int) -> String {
+            let day = calendar.date(byAdding: .day, value: offset, to: date) ?? date
+            return FoundationModelsPromptSupport.isoDayString(day, timeZoneIdentifier: timeZoneIdentifier)
+        }
+        return (day(0), day(-1), day(-6))
     }
 }
