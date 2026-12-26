@@ -20,11 +20,7 @@ struct RunConfigurationSection: View {
 
         Section("Model") {
             LabeledContent("Runtime") {
-                Label {
-                    Text(LocalizedStringKey(run.configuration.modelRuntime.displayName))
-                } icon: {
-                    Image(systemName: run.configuration.modelRuntime.systemImage)
-                }
+                RuntimeValue(runtime: run.configuration.modelRuntime)
             }
 
             LabeledContent("Provider", value: run.provider)

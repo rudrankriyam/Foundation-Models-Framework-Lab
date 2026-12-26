@@ -231,12 +231,15 @@ struct FoundationModelsErrorHandler: Sendable {
             return message
         }
 
-        if let coreError = error as? FoundationLabCoreError {
-            return coreError.localizedDescription
+        if error is FoundationLabCoreError || error is FoundationModelsError {
+            return error.localizedDescription
         }
 
-        if let customError = error as? FoundationModelsError {
-            return customError.localizedDescription
+        if let missingModelError = missingModelError(in: error) {
+            return detailedMessage(
+                String(localized: "The on-device model couldn’t run here. Try again on a device with Apple Intelligence turned on."),
+                details: "\(missingModelError.domain) \(missingModelError.code)"
+            )
         }
 
         return String(localized: "Something went wrong. \(error.localizedDescription)")
@@ -244,5 +247,15 @@ struct FoundationModelsErrorHandler: Sendable {
 
     private static func detailedMessage(_ message: String, details: String) -> String {
         "\(message) \(String(localized: "Details:")) \(details)"
+    }
+}
+
+private extension FoundationModelsErrorHandler {
+    /// Finds the system's private `ModelManagerError.assetNotFound`. A simulator reports the model as available, then throws this.
+    /// It arrives as it is, or inside an `NSError` that cannot be cast to `LanguageModelError`, despite its domain.
+    static func missingModelError(in error: Error) -> NSError? {
+        let error = error as NSError
+        if error.domain == "ModelManagerServices.ModelManagerError", error.code == 1019 { return error }
+        return error.underlyingErrors.lazy.compactMap { missingModelError(in: $0) }.first
     }
 }

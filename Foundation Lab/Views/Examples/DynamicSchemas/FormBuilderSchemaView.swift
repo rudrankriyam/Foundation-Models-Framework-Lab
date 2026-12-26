@@ -45,12 +45,11 @@ struct FormBuilderSchemaView: View {
             content: {
             VStack(alignment: .leading, spacing: Spacing.medium) {
                 GroupBox("Configuration") {
-                    Picker("Mode", selection: $generationMode) {
+                    MenuPicker("Mode", selection: $generationMode, value: modes[generationMode]) {
                         ForEach(0..<modes.count, id: \.self) { index in
                             Text(modes[index]).tag(index)
                         }
                     }
-                    .pickerStyle(.menu)
                     .padding(.top, Spacing.small)
                 }
 

@@ -61,7 +61,7 @@ actor HealthKitService {
         isAuthorized = true
     }
 
-    func fetchAllTodayMetrics() async -> TodayHealthMetrics {
+    func fetchAllTodayMetrics() async throws -> TodayHealthMetrics {
         let calendar = Calendar.current
         let startOfDay = calendar.startOfDay(for: Date())
         let endOfDay = Date()
@@ -72,7 +72,7 @@ actor HealthKitService {
         async let heartRate = fetchLatestHeartRate(from: startOfDay, to: endOfDay)
         async let sleep = fetchLastNightSleep()
 
-        return await TodayHealthMetrics(
+        return try await TodayHealthMetrics(
             steps: steps,
             activeEnergy: activeEnergy,
             distance: distance,
@@ -98,8 +98,8 @@ actor HealthKitService {
         return weeklyData
     }
 
-    func fetchSteps(from startDate: Date, to endDate: Date) async -> Double? {
-        await fetchQuantityData(
+    func fetchSteps(from startDate: Date, to endDate: Date) async throws -> Double? {
+        try await fetchQuantityData(
             quantityTypeIdentifier: .stepCount,
             unit: HKUnit.count(),
             from: startDate,
@@ -107,8 +107,8 @@ actor HealthKitService {
         )
     }
 
-    func fetchActiveEnergy(from startDate: Date, to endDate: Date) async -> Double? {
-        await fetchQuantityData(
+    func fetchActiveEnergy(from startDate: Date, to endDate: Date) async throws -> Double? {
+        try await fetchQuantityData(
             quantityTypeIdentifier: .activeEnergyBurned,
             unit: .kilocalorie(),
             from: startDate,
@@ -116,8 +116,8 @@ actor HealthKitService {
         )
     }
 
-    func fetchDistance(from startDate: Date, to endDate: Date) async -> Double? {
-        await fetchQuantityData(
+    func fetchDistance(from startDate: Date, to endDate: Date) async throws -> Double? {
+        try await fetchQuantityData(
             quantityTypeIdentifier: .distanceWalkingRunning,
             unit: .meter(),
             from: startDate,
@@ -126,7 +126,7 @@ actor HealthKitService {
         .map { $0 / metersToKilometers }
     }
 
-    func fetchLatestHeartRate(from startDate: Date, to endDate: Date) async -> Double? {
+    func fetchLatestHeartRate(from startDate: Date, to endDate: Date) async throws -> Double? {
         guard let healthStore = healthStore,
               let heartRateType = HKObjectType.quantityType(forIdentifier: .heartRate) else {
             return nil
@@ -145,15 +145,18 @@ actor HealthKitService {
                 let unit = HKUnit.count().unitDivided(by: .minute())
                 return sample.quantity.doubleValue(for: unit)
             }
+        } catch let error as HKError where error.code == .errorNoData {
+            return nil
         } catch {
             logger.error("Failed to fetch heart rate data: \(error.localizedDescription)")
+            throw error
         }
 
         return nil
     }
 
-    func fetchLastNightSleep() async -> Double? {
-        await fetchSleepHours(forNightEndingOn: Date())
+    func fetchLastNightSleep() async throws -> Double? {
+        try await fetchSleepHours(forNightEndingOn: Date())
     }
 
     private func fetchQuantityData(
@@ -161,7 +164,7 @@ actor HealthKitService {
         unit: HKUnit,
         from startDate: Date,
         to endDate: Date
-    ) async -> Double? {
+    ) async throws -> Double? {
         guard let healthStore = healthStore,
               let quantityType = HKObjectType.quantityType(forIdentifier: quantityTypeIdentifier) else {
             return nil
@@ -180,8 +183,11 @@ actor HealthKitService {
             if let sum = result?.sumQuantity() {
                 return sum.doubleValue(for: unit)
             }
+        } catch let error as HKError where error.code == .errorNoData {
+            return nil
         } catch {
             logger.error("Failed to fetch \(quantityTypeIdentifier.rawValue) data: \(error.localizedDescription)")
+            throw error
         }
 
         return nil
@@ -206,21 +212,21 @@ actor HealthKitService {
             let value: Double?
             switch metricType {
             case .steps:
-                value = await fetchQuantityData(
+                value = try? await fetchQuantityData(
                     quantityTypeIdentifier: .stepCount,
                     unit: HKUnit.count(),
                     from: dayStart,
                     to: dayEnd
                 )
             case .activeEnergy:
-                value = await fetchQuantityData(
+                value = try? await fetchQuantityData(
                     quantityTypeIdentifier: .activeEnergyBurned,
                     unit: .kilocalorie(),
                     from: dayStart,
                     to: dayEnd
                 )
             case .sleep:
-                value = await fetchSleepHours(forNightEndingOn: dayStart)
+                value = try? await fetchSleepHours(forNightEndingOn: dayStart)
             default:
                 value = nil
             }
@@ -236,7 +242,7 @@ actor HealthKitService {
         return dailyData
     }
 
-    private func fetchSleepHours(forNightEndingOn date: Date) async -> Double? {
+    private func fetchSleepHours(forNightEndingOn date: Date) async throws -> Double? {
         guard let healthStore = healthStore,
               let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else {
             return nil
@@ -263,11 +269,12 @@ actor HealthKitService {
         do {
             let sleepSamples = try await descriptor.result(for: healthStore)
             return totalAsleepDuration(in: sleepSamples, within: window).map { $0 / secondsToHours }
+        } catch let error as HKError where error.code == .errorNoData {
+            return nil
         } catch {
             logger.error("Failed to fetch sleep value: \(error.localizedDescription)")
+            throw error
         }
-
-        return nil
     }
 
     private func totalAsleepDuration(in samples: [HKCategorySample], within window: DateInterval) -> TimeInterval? {

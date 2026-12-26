@@ -5,6 +5,7 @@
 //  Created by Rudrank Riyam on 6/23/25.
 //
 
+import Combine
 import SwiftUI
 import SwiftData
 
@@ -13,8 +14,11 @@ struct HealthDashboardView: View {
     @State private var isLoading = true
     @State private var loadErrorMessage: String?
     @State private var healthDataManager = HealthDataManager.shared
+    @Environment(\.scenePhase) private var scenePhase
 
-    @State private var todayMetrics: [MetricType: Double] = [:]
+    private var todayMetrics: [MetricType: Double] {
+        healthDataManager.currentMetrics
+    }
 
     var body: some View {
         ScrollView {
@@ -67,6 +71,18 @@ struct HealthDashboardView: View {
         }
         .refreshable {
             await loadHealthData()
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: .NSCalendarDayChanged)
+                .merge(with: NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange))
+                .receive(on: DispatchQueue.main)
+        ) { _ in
+            reloadIfDayChanged()
+        }
+        .onChange(of: scenePhase) { _, newValue in
+            if newValue == .active {
+                reloadIfDayChanged()
+            }
         }
     }
 
@@ -125,6 +141,15 @@ private extension HealthDashboardView {
 
 @MainActor
 private extension HealthDashboardView {
+    func reloadIfDayChanged() {
+        guard scenePhase == .active, !isLoading,
+              healthDataManager.lastUpdated != nil, !healthDataManager.hasValuesForToday else { return }
+        isLoading = true
+        Task {
+            await loadHealthData()
+        }
+    }
+
     func loadHealthData() async {
         isLoading = true
         loadErrorMessage = nil
@@ -151,9 +176,8 @@ private extension HealthDashboardView {
             return
         }
 
-        todayMetrics = healthDataManager.currentMetrics
-
         isLoading = false
+        reloadIfDayChanged()
     }
 }
 

@@ -25,7 +25,7 @@ struct SecurityRequestConfiguration: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Picker("Tools exposed to the model", selection: $toolAccess) {
+                MenuPicker("Tools exposed to the model", selection: $toolAccess, value: toolAccess.title) {
                     ForEach(SecurityToolAccess.allCases) { access in
                         Text(access.title).tag(access)
                     }

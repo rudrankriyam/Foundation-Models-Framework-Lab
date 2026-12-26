@@ -9,6 +9,7 @@ import SwiftUI
 
 struct LibraryTemplateRow: View {
     let template: ExperimentTemplate
+    @Environment(\.backgroundProminence) private var backgroundProminence
 
     var body: some View {
         Label {
@@ -18,15 +19,11 @@ struct LibraryTemplateRow: View {
 
                 Text(template.summary)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(backgroundProminence == .increased ? .primary : .secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         } icon: {
-            Image(systemName: template.systemImage)
-                .font(.title3)
-                .foregroundStyle(.tint)
-                .symbolRenderingMode(.hierarchical)
-                .accessibilityHidden(true)
+            LibraryRowIcon(systemImage: template.systemImage)
         }
         .padding(.vertical, Spacing.xSmall)
         .contentShape(.rect)

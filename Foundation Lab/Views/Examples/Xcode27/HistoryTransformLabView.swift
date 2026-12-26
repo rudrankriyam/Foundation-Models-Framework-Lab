@@ -22,14 +22,10 @@ struct HistoryTransformLabView: View {
             )
         ) {
             VStack(spacing: Spacing.medium) {
-                LabeledContent("Transform") {
-                    Picker("Transform", selection: $transform) {
-                        ForEach(HistoryTransformExample.allCases) { option in
-                            Text(option.title).tag(option)
-                        }
+                MenuPicker("Transform", selection: $transform, value: transform.title, showsTitle: true) {
+                    ForEach(HistoryTransformExample.allCases) { option in
+                        Text(option.title).tag(option)
                     }
-                    .labelsHidden()
-                    .pickerStyle(.menu)
                 }
 
                 Xcode27Section(transform.title) {

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SavedExperimentRow: View {
     let experiment: FoundationLabExperimentConfiguration
+    @Environment(\.backgroundProminence) private var backgroundProminence
 
     var body: some View {
         Label {
@@ -24,7 +25,7 @@ struct SavedExperimentRow: View {
                     }
                 }
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(backgroundProminence == .increased ? .primary : .secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
                 Label(
@@ -32,14 +33,10 @@ struct SavedExperimentRow: View {
                     systemImage: "clock"
                 )
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(backgroundProminence == .increased ? .primary : .secondary)
             }
         } icon: {
-            Image(systemName: experiment.kind.systemImage)
-                .font(.title3)
-                .foregroundStyle(.tint)
-                .symbolRenderingMode(.hierarchical)
-                .accessibilityHidden(true)
+            LibraryRowIcon(systemImage: experiment.kind.systemImage)
         }
         .padding(.vertical, Spacing.xSmall)
         .contentShape(.rect)

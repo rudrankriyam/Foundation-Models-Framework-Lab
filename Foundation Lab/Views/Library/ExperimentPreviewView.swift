@@ -28,11 +28,7 @@ struct ExperimentPreviewView: View {
                     Text(LocalizedStringKey(configuration.kind.displayName))
                 }
                 LabeledContent("Runtime") {
-                    Label {
-                        Text(LocalizedStringKey(configuration.modelRuntime.displayName))
-                    } icon: {
-                        Image(systemName: configuration.modelRuntime.systemImage)
-                    }
+                    RuntimeValue(runtime: configuration.modelRuntime)
                 }
             }
 
