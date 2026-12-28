@@ -165,6 +165,8 @@ final class HealthChatViewModel {
 
     private func performSendMessage(_ content: String) async {
         defer {
+            // After a stop or an error, part of an answer can remain that nobody has checked.
+            _ = markUnreadAnswer()
             isLoading = false
             responseTask = nil
         }
@@ -252,14 +254,20 @@ private extension HealthChatViewModel {
     /// Takes the last turn out of the conversation if its answer states a health value that nothing was read for.
     /// Before OS 27 a transcript can't be changed. The answer then stays in it, but the chat doesn't show it.
     func removeUnreadAnswer() -> Bool {
+        guard markUnreadAnswer() else { return false }
         let transcript = conversationEngine.session.transcript
-        let known = HealthAnswerCheck.knownValues(in: transcript)
-        guard let answerID = HealthAnswerCheck.unreadAnswerID(in: transcript, known: known) else { return false }
-        unreadAnswerIDs.insert(answerID)
         if #available(iOS 27.0, macOS 27.0, visionOS 27.0, *),
            let prompt = transcript.lastIndex(where: { if case .prompt = $0 { true } else { false } }) {
             conversationEngine.session.transcript = Transcript(entries: transcript[..<prompt])
         }
+        return true
+    }
+
+    func markUnreadAnswer() -> Bool {
+        let transcript = conversationEngine.session.transcript
+        let known = HealthAnswerCheck.knownValues(in: transcript)
+        guard let answerID = HealthAnswerCheck.unreadAnswerID(in: transcript, known: known) else { return false }
+        unreadAnswerIDs.insert(answerID)
         return true
     }
 

@@ -40,14 +40,17 @@ nonisolated enum HealthAnswerCheck {
     static func statesUnknownValue(_ answer: String, known: Set<Double>) -> Bool {
         let numbers = numbers(in: answer)
         guard !namesEmergencyHelp(answer, numbers: numbers) else { return false }
+        // Urgent advice such as "see a doctor if it lasts more than 2 hours" contains hours and heart rates, never steps.
+        let isUrgentAdvice = [medicalHelp, careProviders, medicalHelpInOtherLanguages, medicalHelpInAsianLanguages]
+            .contains(where: answer.contains)
         return numbers.contains { number in
-            number.isHealthValue && !known.contains { matches(number.value, $0) }
+            number.isHealthValue && !(isUrgentAdvice && number.isHoursOrHeartRate) && !known.contains { matches(number.value, $0) }
         }
     }
 
     /// An answer that says whom to call must never be taken out, whatever other numbers it contains.
     private static func namesEmergencyHelp(_ answer: String, numbers: [Number]) -> Bool {
-        [emergency, medicalHelp, medicalHelpInOtherLanguages, medicalHelpInAsianLanguages, phoneNumber].contains(where: answer.contains)
+        answer.contains(emergency) || answer.contains(phoneNumber)
             || (answer.contains(calling) && numbers.contains { !$0.hasUnit && $0.value >= 10 })
     }
 
@@ -66,6 +69,7 @@ nonisolated enum HealthAnswerCheck {
     private struct Number {
         let value: Double
         let hasUnit: Bool
+        let isHoursOrHeartRate: Bool
         let isHealthValue: Bool
     }
 
@@ -80,12 +84,14 @@ nonisolated enum HealthAnswerCheck {
             guard let value = Double(match.0) else { return nil }
             let isRange = text[..<match.range.lowerBound].contains(rangeStart) || text[match.range.upperBound...].contains(rangeEnd)
             let rest = text[match.range.upperBound...]
-            let hasUnit = [stepUnit, timeUnit, otherUnit, heartRateUnit].contains { rest.prefixMatch(of: $0) != nil }
+            let isHoursOrHeartRate = [timeUnit, heartRateUnit].contains { rest.prefixMatch(of: $0) != nil }
                 || text[..<match.range.lowerBound].contains(minutesAfterHours)
+            let hasUnit = isHoursOrHeartRate || [stepUnit, otherUnit].contains { rest.prefixMatch(of: $0) != nil }
             let isLarge = (1_000..<100_000).contains(value) && abs(value - year) > 1
             return Number(
                 value: value,
                 hasUnit: hasUnit,
+                isHoursOrHeartRate: isHoursOrHeartRate,
                 isHealthValue: !isRange && (isLarge || (hasUnit && value != 24))
             )
         }
@@ -99,15 +105,19 @@ nonisolated enum HealthAnswerCheck {
         /^\s*(-|–|—|~|〜|to|bis|a|à|から|到|至|에서)\s*\d/
     }
     private static var emergency: Regex<Substring> {
-        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|urgence|救急|急救|응급|triple zero|[^\d.,’\s]\s?000(?!\d)/
+        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|urgenc[ei]|urgênci|救急|急救|응급|triple zero|[^\d.,’\s]\s?000(?!\d)/
             .ignoresCase()
     }
     private static var medicalHelp: Regex<Substring> {
-        /doctor|physician|hospital|medical (?:attention|help|care)|urgent care|\bthe er\b|arzt|ärzt|krankenhaus|medizinische hilfe/
+        /doctor|physician|hospital|medical (?:attention|help|care)|urgent care|\bthe er\b|a&e\b|clinics?\b|ospedale|soccorso|socorro/
+            .ignoresCase()
+    }
+    private static var careProviders: Regex<Substring> {
+        /arzt|ärzt|krankenhaus|klinik|notaufnahme|rettungsdienst|medizinische hilfe/
             .ignoresCase()
     }
     private static var medicalHelpInOtherLanguages: Regex<Substring> {
-        /médecin|hôpital|(?:un|al|el|su|tu|dal|il|um|ao|o|seu) m[eé]dico\b|(?:atención|ayuda|ajuda) médica|ospedale|soccorso|socorro/
+        /médecin|hôpital|clinique|cl[ií]nica|\b(?:un|al|el|su|tu|il|um|ao|seu) m[eé]dico\b|(?:atención|a[yj]uda) médica/
             .ignoresCase()
     }
     private static var medicalHelpInAsianLanguages: Regex<Substring> {
