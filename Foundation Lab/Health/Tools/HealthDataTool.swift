@@ -182,7 +182,7 @@ private extension HealthDataTool {
     ) async -> GeneratedContent {
         let isCorrected = words != passedWords
         // Answers name the day of the model's own call, so a wrong "yesterday" has to be called again.
-        if isCorrected, passedWords.lowercased() == "yesterday", await question.shouldAskForDayAgain() {
+        if isCorrected, words.hasSuffix(" before last") || words.hasSuffix(" yesterday"), await question.shouldAskForDayAgain() {
             return createUnreadableDayOutput(
                 day: passedWords,
                 message: "The user asked about \(words). Call fetchHealthData again with day '\(words)'."

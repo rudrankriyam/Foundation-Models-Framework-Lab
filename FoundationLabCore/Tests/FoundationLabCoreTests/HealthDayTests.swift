@@ -48,11 +48,20 @@ struct HealthDayTests {
         ("Wie viele Schritte waren es vorgestern?", "the day before yesterday"),
         ("一昨日は何歩歩きましたか？", "the day before yesterday"),
         ("How long did I sleep the night before last?", "the night before last"),
+        ("Combien de pas ai-je faits avant hier ?", "the day before yesterday"),
+        ("Quantos passos eu dei antes de ontem?", "the day before yesterday"),
+        ("Quanti passi ho fatto l'altroieri?", "the day before yesterday"),
         ("How many steps yesterday and the day before yesterday?", "yesterday"),
         ("Combien de pas ai-je faits hier ?", "yesterday")
     ])
     func checksYesterdayAgainstTheQuestion(question: String, day: String) {
         #expect(HealthDay.words("yesterday", askedIn: question) == day)
+    }
+
+    @Test
+    func checksLastNightAgainstTheQuestion() {
+        #expect(HealthDay.words("last night", askedIn: "Sleep the night before last?") == "the night before last")
+        #expect(HealthDay.words("last night", askedIn: "Last night and the night before last?") == "last night")
     }
 
     @Test(arguments: [

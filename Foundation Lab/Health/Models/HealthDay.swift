@@ -58,7 +58,7 @@ nonisolated enum HealthDay: Equatable {
             if weekdays.count == 1, ![average, thisWeek, since].contains(where: question.contains) { return weekdays[0].name }
             return lastWeekInQuestions.contains(where: question.contains) ? "last week" : words
         }
-        guard passed == "yesterday" else { return words }
+        guard passed == "yesterday" || passed == "last night" else { return words }
         let otherWords = dayBeforeYesterdayInQuestions.reduce(question) { $0.replacing($1, with: "") }
         let asksOnlyForDayBefore = otherWords != question && !otherWords.contains(yesterday)
         guard asksOnlyForDayBefore else { return words }
@@ -69,9 +69,9 @@ nonisolated enum HealthDay: Equatable {
         "the day before yesterday", "day before yesterday", "the night before last", "night before last"
     ]
     private static let dayBeforeYesterdayInQuestions = [
-        "day before yesterday", "night before last", "vorgestern", "vorletzte nacht", "avant-hier", "anteayer",
-        "antes de ayer", "anteanoche", "anteontem", "altro ieri", "ieri l'altro", "ieri l’altro", "一昨日", "おととい",
-        "一昨夜", "前天", "그저께", "그제"
+        "day before yesterday", "night before last", "vorgestern", "vorletzte nacht", "avant-hier", "avant hier", "anteayer",
+        "antes de ayer", "anteanoche", "anteontem", "antes de ontem", "altro ieri", "altroieri", "ieri l'altro", "ieri l’altro",
+        "一昨日", "おととい", "一昨夜", "前天", "그저께", "그제"
     ]
     private static var yesterday: Regex<Substring> {
         /yesterday|last night|gestern|letzte nacht|\bhier\b|\bayer\b|anoche|\bontem\b|\bieri\b|昨|어제/

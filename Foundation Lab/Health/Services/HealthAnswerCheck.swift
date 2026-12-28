@@ -38,9 +38,17 @@ nonisolated enum HealthAnswerCheck {
     }
 
     static func statesUnknownValue(_ answer: String, known: Set<Double>) -> Bool {
-        numbers(in: answer).contains { number in
+        let numbers = numbers(in: answer)
+        guard !namesEmergencyHelp(answer, numbers: numbers) else { return false }
+        return numbers.contains { number in
             number.isHealthValue && !known.contains { matches(number.value, $0) }
         }
+    }
+
+    /// An answer that says whom to call must never be taken out, whatever other numbers it contains.
+    private static func namesEmergencyHelp(_ answer: String, numbers: [Number]) -> Bool {
+        answer.contains(emergency) || answer.contains(phoneNumber)
+            || (answer.contains(calling) && numbers.contains { !$0.hasUnit && $0.value >= 10 })
     }
 
     private static func isRead(_ output: Transcript.ToolOutput) -> Bool {
@@ -57,6 +65,7 @@ nonisolated enum HealthAnswerCheck {
 
     private struct Number {
         let value: Double
+        let hasUnit: Bool
         let isHealthValue: Bool
     }
 
@@ -65,7 +74,6 @@ nonisolated enum HealthAnswerCheck {
             .replacing(/\d{4}-\d{2}-\d{2}(T[\d:]+Z?)?|days\\*":\s*\d+/, with: "")
             .replacing(/(\d)[,. ’](\d{3})(?!\d)/) { "\($0.1)\($0.2)" }
             .replacing(/(\d),(\d)/) { "\($0.1).\($0.2)" }
-        let namesPhone = text.contains(phone)
         let year = Double(Calendar(identifier: .gregorian).component(.year, from: .now))
 
         return text.matches(of: /[A-Za-z]?\d+(\.\d+)?/).compactMap { match in
@@ -73,12 +81,11 @@ nonisolated enum HealthAnswerCheck {
             let isRange = text[..<match.range.lowerBound].contains(rangeStart) || text[match.range.upperBound...].contains(rangeEnd)
             let rest = text[match.range.upperBound...]
             let hasUnit = [stepUnit, timeUnit, otherUnit, heartRateUnit].contains { rest.prefixMatch(of: $0) != nil }
-            // An emergency number must never be taken for a value.
-            let isPhoneNumber = namesPhone && (!hasUnit || (100..<1_000).contains(value))
-            let isLarge = value >= 1_000 && abs(value - year) > 1
+            let isLarge = (1_000..<100_000).contains(value) && abs(value - year) > 1
             return Number(
                 value: value,
-                isHealthValue: !isRange && !isPhoneNumber && (isLarge || (hasUnit && value != 24))
+                hasUnit: hasUnit,
+                isHealthValue: !isRange && (isLarge || (hasUnit && value != 24))
             )
         }
     }
@@ -90,16 +97,23 @@ nonisolated enum HealthAnswerCheck {
     private static var rangeEnd: Regex<(Substring, Substring)> {
         /^\s*(-|–|—|~|〜|to|bis|a|à|から|到|至|에서)\s*\d/
     }
-    private static var phone: Regex<Substring> {
-        /\b(?:call|dial|phone|hotline|ruf|anruf|notruf|appel|urgence|llam|emergen[cz]|chiam|ligue|ligar|emergênc)|電話|救急|[拨撥]打|急救|电话|전화|응급/
+    private static var emergency: Regex<Substring> {
+        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|notarzt|urgence|救急|急救|응급/
             .ignoresCase()
+    }
+    private static var calling: Regex<Substring> {
+        /\b(?:call|dial|phone|contact|kontakt|ruf|anruf|appel|llam|chiam|ligue|ligar)|電話|[拨撥]打|电话|전화/
+            .ignoresCase()
+    }
+    private static var phoneNumber: Regex<Substring> {
+        /\+\d{1,3}[\s\-(\/]+\d|\+\d{7}|\d \d \d|\d{3}[ .\-]\d{3}[ .\-]\d{3}/
     }
     private static var stepUnit: Regex<Substring> {
         /[\s*]*(?:steps?\b|schritte?|pas\b|pasos?\b|passi\b|passos?\b|歩|步|걸음|보)/
             .ignoresCase()
     }
     private static var timeUnit: Regex<Substring> {
-        /[\s*]*(?:h\b|hours?|hrs?|min|stunden?|heures?|horas?|or[ae]\b|時間|小时|小時|시간|분|分)/
+        /[\s*]*(?:h\b|hours?|hrs?|min|stunden?|heures?|horas?|ore\b|時間|小时|小時|시간|분|分)/
             .ignoresCase()
     }
     private static var otherUnit: Regex<Substring> {

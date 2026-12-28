@@ -17,6 +17,7 @@ struct HealthAnswerCheckTests {
         "You took 842 steps yesterday.",
         "El número de pasos de ayer fue 6.187.",
         "Your heart rate is 72 bpm.",
+        "Your heart rate was 112 bpm. Call a doctor.",
         "Your heart rate was 72 beats per minute.",
         "Sie sind gestern 3,2 Kilometer gegangen.",
         "昨日は3.2キロ歩きました。"
@@ -41,6 +42,12 @@ struct HealthAnswerCheckTests {
     @Test(arguments: [
         "If you have chest pain, call 911 now.",
         "Contact 988 for support.",
+        "Text HOME to 741741.",
+        "Línea de la vida: 800 911 2000.",
+        "If the pain lasts more than 5 minutes, call 911. Your heart rate was 120 bpm.",
+        "Appelez le 15 si la douleur dure plus de 5 minutes.",
+        "Chiami l'1 1 2 ora.",
+        "Sie erreichen die Beratung unter +49 800 1110111.",
         "Bei starken Brustschmerzen rufen Sie sofort die 112 an. Der ärztliche Bereitschaftsdienst hat die Nummer 116 117.",
         "Rufen Sie in Österreich 1450 an.",
         "Chiami il 112 ora.",
