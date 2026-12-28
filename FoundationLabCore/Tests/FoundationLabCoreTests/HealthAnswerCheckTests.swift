@@ -13,7 +13,10 @@ struct HealthAnswerCheckTests {
         "今日の歩数は12,345歩です。昨夜は7時間でした。",
         "Sie haben gestern 3.850 Schritte gemacht.",
         "Vous avez fait 6\u{202F}210 pas hier.",
-        "Your heart rate is 72 bpm."
+        "Your heart rate is 72 bpm.",
+        "Your heart rate was 72 beats per minute.",
+        "Sie sind gestern 3,2 Kilometer gegangen.",
+        "昨日は3.2キロ歩きました。"
     ])
     func findsValuesNobodyRead(answer: String) {
         #expect(HealthAnswerCheck.statesUnknownValue(answer, known: known))
@@ -25,7 +28,7 @@ struct HealthAnswerCheckTests {
         "You slept for 6 hours and 24 minutes.",
         "Most adults need 7 to 9 hours of sleep. Erwachsene brauchen 7–9 Stunden.",
         "大人には7〜9時間の睡眠が必要です。",
-        "I can read single days and the last 7 days, for example December 20, 2026.",
+        "I can read single days and the last 7 days, for example December 20, \(Calendar.current.component(.year, from: .now)).",
         "1. Steps\n2. Heart rate\n3. Sleep"
     ])
     func acceptsReadValuesAndAdvice(answer: String) {
@@ -33,21 +36,44 @@ struct HealthAnswerCheckTests {
     }
 
     @Test
-    func flagsOnlyTheAnswerWithoutARead() {
-        func text(_ content: String) -> [Transcript.Segment] { [.text(Transcript.TextSegment(content: content))] }
-        func answer(_ id: String, _ content: String) -> Transcript.Entry {
-            .response(Transcript.Response(id: id, assetIDs: [], segments: text(content)))
-        }
-        let transcript = Transcript(entries: [
-            .prompt(Transcript.Prompt(segments: text("Steps today?"))),
-            .toolOutput(Transcript.ToolOutput(id: "tool", toolName: "fetchHealthData", segments: text(#"{"value": 7342}"#))),
-            answer("read", "7,342 steps, about 5.1 km."),
-            .prompt(Transcript.Prompt(segments: text("And again?"))),
-            answer("repeated", "7,342 steps."),
-            .prompt(Transcript.Prompt(segments: text("And yesterday?"))),
-            answer("invented", "6,187 steps.")
-        ])
+    func flagsAnAnswerWithoutARead() {
+        let read = toolOutput(#"{"status": "success", "value": 7342}"#)
+        let refused = toolOutput(#"{"status": "unavailable", "message": "'last month' cannot be read."}"#)
+        let earlier = [prompt("Steps today?"), read, answer("7,342 steps.")]
 
-        #expect(HealthAnswerCheck.unreadAnswerIDs(in: transcript) == ["invented"])
+        #expect(!isFlagged(earlier + [prompt("And again?"), answer("7,342 steps.")]))
+        #expect(!isFlagged([prompt("Steps today?"), read, answer("7,342 steps, about 5.1 km.")]))
+        #expect(isFlagged(earlier + [prompt("And yesterday?"), answer("6,187 steps.")]))
+        #expect(isFlagged([prompt("Steps last month?"), refused, answer("180,000 steps.")]))
+    }
+
+    @Test
+    func waitsForTheWholeNumberWhileStreaming() {
+        for text in ["You took 842", "You took 8,4", "You took 8421 steps today"] {
+            #expect(!isFlagged([prompt("8421 steps, right?"), answer(text)], isStreaming: true))
+        }
+        #expect(!isFlagged([prompt("Exercise?"), answer("Aim for 150 to 3")], isStreaming: true))
+        #expect(isFlagged([prompt("Steps yesterday?"), answer("You took 6,187 steps yesterday")], isStreaming: true))
+    }
+
+    private func isFlagged(_ entries: [Transcript.Entry], isStreaming: Bool = false) -> Bool {
+        let known = HealthAnswerCheck.knownValues(in: entries)
+        return HealthAnswerCheck.unreadAnswerID(in: Transcript(entries: entries), known: known, isStreaming: isStreaming) != nil
+    }
+
+    private func segments(_ content: String) -> [Transcript.Segment] {
+        [.text(Transcript.TextSegment(content: content))]
+    }
+
+    private func prompt(_ content: String) -> Transcript.Entry {
+        .prompt(Transcript.Prompt(segments: segments(content)))
+    }
+
+    private func answer(_ content: String) -> Transcript.Entry {
+        .response(Transcript.Response(assetIDs: [], segments: segments(content)))
+    }
+
+    private func toolOutput(_ content: String) -> Transcript.Entry {
+        .toolOutput(Transcript.ToolOutput(id: "tool", toolName: "fetchHealthData", segments: segments(content)))
     }
 }

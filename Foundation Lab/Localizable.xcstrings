@@ -2770,7 +2770,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La respuesta contenía valores de salud que no se leyeron de tus datos. Inténtalo de nuevo."
+            "value" : "La respuesta contenía valores de salud que no se leyeron de sus datos. Inténtelo de nuevo."
           }
         },
         "fr" : {
@@ -2806,13 +2806,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "回答中包含并非从你的数据中读取的健康数值。请重试。"
+            "value" : "回答中包含并非从您的数据中读取的健康数值。请重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "回答中包含並非從你的資料讀取的健康數值。請再試一次。"
+            "value" : "回答中包含並非從您的資料讀取的健康數值。請再試一次。"
           }
         }
       }

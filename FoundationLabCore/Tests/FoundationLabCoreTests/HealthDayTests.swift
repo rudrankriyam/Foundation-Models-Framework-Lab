@@ -59,6 +59,9 @@ struct HealthDayTests {
         ("我星期五走了多少步？", "Friday"),
         ("Quantos passos eu dei na sexta-feira?", "Friday"),
         ("我这周一共走了多少步？", "this week"),
+        ("How many steps this week, including Friday?", "this week"),
+        ("Wie viele Schritte seit Montag?", "this week"),
+        ("Quantos passos eu dei na segunda semana?", "this week"),
         ("Wie viele Schritte bin ich letzte Woche gegangen?", "last week"),
         ("How many steps in the last 7 days?", "this week"),
         ("How does Friday compare with my average this week?", "this week")

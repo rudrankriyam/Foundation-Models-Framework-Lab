@@ -161,10 +161,9 @@ struct HealthChatView: View {
     }
 
     private var transcriptDisplayEntries: [(id: String, entry: Transcript.Entry)] {
-        let transcript = viewModel.session.transcript
-        let unreadAnswerIDs = HealthAnswerCheck.unreadAnswerIDs(in: transcript)
-        return transcript.enumerated().compactMap { index, entry in
-            unreadAnswerIDs.contains(entry.id) ? nil : ("\(index)-\(entry.id)", entry)
+        let hiddenAnswerIDs = viewModel.hiddenAnswerIDs
+        return viewModel.session.transcript.enumerated().compactMap { index, entry in
+            hiddenAnswerIDs.contains(entry.id) ? nil : ("\(index)-\(entry.id)", entry)
         }
     }
 

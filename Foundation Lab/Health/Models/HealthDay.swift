@@ -55,7 +55,7 @@ nonisolated enum HealthDay: Equatable {
 
         if HealthDay(passed) == .lastSevenDays {
             let weekdays = weekdaysInQuestions.filter { question.contains($0.pattern) }
-            if weekdays.count == 1, !question.contains(average) { return weekdays[0].name }
+            if weekdays.count == 1, ![average, thisWeek, since].contains(where: question.contains) { return weekdays[0].name }
             return lastWeekInQuestions.contains(where: question.contains) ? "last week" : words
         }
         guard passed == "yesterday" else { return words }
@@ -88,13 +88,19 @@ nonisolated enum HealthDay: Equatable {
     private static var average: Regex<Substring> {
         /average|schnitt|moyenne|\bmedia\b|média|平均|평균/
     }
+    private static var thisWeek: Regex<Substring> {
+        /this week|diese[rn]? woche|cette semaine|esta semana|questa settimana|今週|本[周週]|[这這]个?個?(?:星期|周|週)(?![一二三四五六日天])|이번 ?주/
+    }
+    private static var since: Regex<Substring> {
+        /\b(?:since|from|seit|ab|depuis|desde|dal?)\b|から|以[来來]|[从從]|부터/
+    }
     private static var weekdaysInQuestions: [(name: String, pattern: Regex<Substring>)] {
         [
-            ("Monday", /monday|montag|lundi|lunes|lunedì|segunda|月曜|(?:星期|周|週)一(?!共|直|起)|월요일/),
-            ("Tuesday", /tuesday|dienstag|mardi|martes|martedì|terça|火曜|(?:星期|周|週)二|화요일/),
-            ("Wednesday", /wednesday|mittwoch|mercredi|miércoles|mercoledì|quarta|水曜|(?:星期|周|週)三|수요일/),
-            ("Thursday", /thursday|donnerstag|jeudi|jueves|giovedì|quinta|木曜|(?:星期|周|週)四|목요일/),
-            ("Friday", /friday|freitag|vendredi|viernes|venerdì|sexta|金曜|(?:星期|周|週)五|금요일/),
+            ("Monday", /monday|montag|lundi|lunes|lunedì|segunda-feira|\bna segunda(?=[?.!,]|$)|月曜|(?:星期|周|週)一(?!共|直|起)|월요일/),
+            ("Tuesday", /tuesday|dienstag|mardi|martes|martedì|terça-feira|\bna terça(?=[?.!,]|$)|火曜|(?:星期|周|週)二|화요일/),
+            ("Wednesday", /wednesday|mittwoch|mercredi|miércoles|mercoledì|quarta-feira|\bna quarta(?=[?.!,]|$)|水曜|(?:星期|周|週)三|수요일/),
+            ("Thursday", /thursday|donnerstag|jeudi|jueves|giovedì|quinta-feira|\bna quinta(?=[?.!,]|$)|木曜|(?:星期|周|週)四|목요일/),
+            ("Friday", /friday|freitag|vendredi|viernes|venerdì|sexta-feira|\bna sexta(?=[?.!,]|$)|金曜|(?:星期|周|週)五|금요일/),
             ("Saturday", /saturday|samstag|samedi|sábado|sabato|土曜|(?:星期|周|週)六|토요일/),
             ("Sunday", /sunday|sonntag|dimanche|domingo|domenica|日曜|星期[日天]|(?:周|週)日(?!均)|일요일/)
         ]

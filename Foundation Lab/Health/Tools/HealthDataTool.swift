@@ -192,7 +192,12 @@ private extension HealthDataTool {
         let healthManager = await MainActor.run { HealthDataManager.shared }
         return switch day {
         case .past(let date):
-            await fetchPastDay(date, name: isCorrected ? words : nil, dataType: dataType, healthManager: healthManager)
+            await fetchPastDay(
+                date,
+                name: isCorrected && words.contains(" ") ? words : nil,
+                dataType: dataType,
+                healthManager: healthManager
+            )
         case .lastSevenDays where ["heartrate", "distance"].contains(dataType.lowercased()):
             createUnreadableDayOutput(
                 day: words,

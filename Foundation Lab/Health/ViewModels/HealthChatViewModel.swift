@@ -85,6 +85,18 @@ final class HealthChatViewModel {
     /// Added to a message that is asked again. The chat doesn't show it.
     static let readFirstNote = "\n\nCall fetchHealthData before you answer."
 
+    private var unreadAnswerIDs: Set<String> = []
+    private var knownValues: Set<Double> = []
+
+    /// The answers that state a value nothing was read for, including the one being streamed.
+    var hiddenAnswerIDs: Set<String> {
+        guard isLoading,
+              let id = HealthAnswerCheck.unreadAnswerID(in: session.transcript, known: knownValues, isStreaming: true) else {
+            return unreadAnswerIDs
+        }
+        return unreadAnswerIDs.union([id])
+    }
+
     // MARK: - Tools
 
     private let question = HealthQuestion()
@@ -232,9 +244,9 @@ private extension HealthChatViewModel {
     /// Before OS 27 a transcript can't be changed. The answer then stays in it, but the chat doesn't show it.
     func removeUnreadAnswer() -> Bool {
         let transcript = conversationEngine.session.transcript
-        guard let last = transcript.last, HealthAnswerCheck.unreadAnswerIDs(in: transcript).contains(last.id) else {
-            return false
-        }
+        let known = HealthAnswerCheck.knownValues(in: transcript)
+        guard let answerID = HealthAnswerCheck.unreadAnswerID(in: transcript, known: known) else { return false }
+        unreadAnswerIDs.insert(answerID)
         if #available(iOS 27.0, macOS 27.0, visionOS 27.0, *),
            let prompt = transcript.lastIndex(where: { if case .prompt = $0 { true } else { false } }) {
             conversationEngine.session.transcript = Transcript(entries: transcript[..<prompt])
@@ -244,6 +256,7 @@ private extension HealthChatViewModel {
 
     func syncConversationState() {
         session = conversationEngine.session
+        knownValues = HealthAnswerCheck.knownValues(in: session.transcript)
         currentTokenCount = conversationEngine.currentTokenCount
         currentTokenUsage = conversationEngine.currentTokenUsage
         maxContextSize = conversationEngine.maxContextSize

@@ -6,38 +6,45 @@
 import Foundation
 import FoundationModels
 
-/// Finds answers that state a health value although nothing was read for them.
+/// Finds an answer that states a health value although nothing was read for it.
 nonisolated enum HealthAnswerCheck {
-    /// The responses that came without a tool call and contain a value that is neither in an earlier tool result
-    /// nor in a message from the person.
-    static func unreadAnswerIDs(in transcript: Transcript) -> Set<String> {
-        var known: Set<Double> = []
-        var hasReadInTurn = false
-        var unreadIDs: Set<String> = []
-
-        for entry in transcript {
+    /// The values in successful tool results and in messages from the person.
+    static func knownValues(in entries: some Sequence<Transcript.Entry>) -> Set<Double> {
+        entries.reduce(into: []) { known, entry in
             switch entry {
             case .prompt(let prompt):
-                hasReadInTurn = false
                 known.formUnion(numbers(in: text(of: prompt.segments)).map(\.value))
-            case .toolOutput(let output):
-                hasReadInTurn = true
+            case .toolOutput(let output) where isRead(output):
                 known.formUnion(numbers(in: text(of: output.segments)).map(\.value))
-            case .response(let response) where !hasReadInTurn:
-                if statesUnknownValue(text(of: response.segments), known: known) {
-                    unreadIDs.insert(entry.id)
-                }
             default:
                 break
             }
         }
-        return unreadIDs
+    }
+
+    /// The last turn's answer, if nothing was read in that turn and the answer contains a value that isn't known.
+    static func unreadAnswerID(in transcript: Transcript, known: Set<Double>, isStreaming: Bool = false) -> String? {
+        guard let start = transcript.lastIndex(where: { if case .prompt = $0 { true } else { false } }) else { return nil }
+        let turn = transcript[start...]
+        guard !turn.contains(where: { if case .toolOutput(let output) = $0 { isRead(output) } else { false } }),
+              let last = turn.last, case .response(let response) = last else {
+            return nil
+        }
+        var answer = text(of: response.segments)
+        if isStreaming {
+            answer = answer.replacing(unfinishedNumber, with: "")
+        }
+        return statesUnknownValue(answer, known: known.union(knownValues(in: turn))) ? last.id : nil
     }
 
     static func statesUnknownValue(_ answer: String, known: Set<Double>) -> Bool {
         numbers(in: answer).contains { number in
             number.isHealthValue && !known.contains { matches(number.value, $0) }
         }
+    }
+
+    private static func isRead(_ output: Transcript.ToolOutput) -> Bool {
+        text(of: output.segments).contains(/"status"\s*:\s*"(?:success|partial)"/)
     }
 
     /// Rounding, and hours written as hours and minutes, still count as the same value.
@@ -63,7 +70,8 @@ nonisolated enum HealthAnswerCheck {
         return text.matches(of: /[A-Za-z]?\d+(\.\d+)?/).compactMap { match in
             guard let value = Double(match.0) else { return nil }
             let isRange = text[..<match.range.lowerBound].contains(rangeStart) || text[match.range.upperBound...].contains(rangeEnd)
-            let hasUnit = text[match.range.upperBound...].prefixMatch(of: unit) != nil
+            let rest = text[match.range.upperBound...]
+            let hasUnit = [timeUnit, otherUnit, heartRateUnit].contains { rest.prefixMatch(of: $0) != nil }
             let isLarge = value >= 100 && abs(value - year) > 1
             return Number(value: value, isHealthValue: !isRange && (isLarge || (hasUnit && value != 24)))
         }
@@ -76,9 +84,21 @@ nonisolated enum HealthAnswerCheck {
     private static var rangeEnd: Regex<(Substring, Substring)> {
         /^\s*(-|–|—|~|〜|to|bis|a|à|から|到|至|에서)\s*\d/
     }
-    private static var unit: Regex<(Substring, Substring)> {
-        /[\s*]*(h\b|hours?|hrs?|min|stunden?|heures?|horas?|or[ae]\b|時間|小时|小時|시간|분|分|km|mi\b|miles?|bpm|kcal|cal|kal)/
+    private static var timeUnit: Regex<Substring> {
+        /[\s*]*(?:h\b|hours?|hrs?|min|stunden?|heures?|horas?|or[ae]\b|時間|小时|小時|시간|분|分)/
             .ignoresCase()
+    }
+    private static var otherUnit: Regex<Substring> {
+        /[\s*]*(?:km|(?:k|ch|qu)il[oóôò]m[eèéê]t|キロ|公里|千米|킬로|mi\b|miles?|k?cal|kal|カロリー|[千大]?卡|칼로리)/
+            .ignoresCase()
+    }
+    private static var heartRateUnit: Regex<Substring> {
+        /[\s*]*(?:bpm|beats|schl[aä]g|battements|latidos|battiti|batimentos|拍|[次回회]\/)/
+            .ignoresCase()
+    }
+    /// The end of a streamed answer that can still turn into a longer number or a range.
+    private static var unfinishedNumber: Regex<Substring> {
+        /\d[\d.,\s’]*(?:\p{L}+\s*|[-–—~〜]\s*)?(?:\d[\d.,\s’]*\p{L}*)?$/
     }
 
     private static func text(of segments: [Transcript.Segment]) -> String {
