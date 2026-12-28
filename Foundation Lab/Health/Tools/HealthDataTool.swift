@@ -25,6 +25,14 @@ struct HealthDataTool: Tool {
         )
         var dataType: String
 
+        @Guide(
+            description: """
+            The day or period the user asks about, in English: 'today', 'yesterday', 'this week', or their own words,
+            such as 'Friday', 'December 20' or 'last month'. Defaults to 'today'.
+            """
+        )
+        var day: String?
+
         @Guide(description: "Whether to refresh from HealthKit (true) or reuse values from the last refresh (false). Defaults to false.")
         var refreshFromHealthKit: Bool?
     }
@@ -37,6 +45,14 @@ struct HealthDataTool: Tool {
         }
 
         let healthManager = await MainActor.run { HealthDataManager.shared }
+
+        // For last night's sleep, the model often passes "yesterday".
+        let isLastNight = dataType.lowercased() == "sleep" && arguments.day?.lowercased() == "yesterday"
+        let day = isLastNight ? .today : HealthDay(arguments.day)
+        guard day == .today else {
+            return await fetchOtherDay(day, arguments: arguments, healthManager: healthManager)
+        }
+
         let hasValuesForToday = await healthManager.hasValuesForToday
         let refreshFlag = arguments.refreshFromHealthKit == true || !hasValuesForToday
 
@@ -142,6 +158,67 @@ private extension HealthDataTool {
         ])
     }
 
+    private func fetchOtherDay(
+        _ day: HealthDay,
+        arguments: Arguments,
+        healthManager: HealthDataManager
+    ) async -> GeneratedContent {
+        switch day {
+        case .past(let date):
+            await fetchPastDay(date, dataType: arguments.dataType, healthManager: healthManager)
+        case .today, .lastSevenDays:
+            await fetchWeeklyData(healthManager: healthManager)
+        case .unreadable:
+            createUnreadablePeriodOutput(period: arguments.day ?? "")
+        }
+    }
+
+    private func fetchPastDay(
+        _ date: Date,
+        dataType: String,
+        healthManager: HealthDataManager
+    ) async -> GeneratedContent {
+        let metrics: DailyHealthMetrics
+        do {
+            metrics = try await healthManager.fetchMetrics(on: date)
+        } catch {
+            return createErrorOutput(error: error.localizedDescription)
+        }
+
+        let values: [(type: MetricType, value: Double?)] = [
+            (.steps, metrics.steps),
+            (.activeEnergy, metrics.activeEnergy),
+            (.distance, metrics.distance),
+            (.heartRate, metrics.heartRate),
+            (.sleep, metrics.sleep)
+        ]
+        let requested = values.filter {
+            $0.type.rawValue.replacing(" ", with: "").lowercased() == dataType.lowercased()
+        }
+        let answered = requested.isEmpty ? values : requested
+        let results = answered.map { type, value in
+            "\(type.rawValue): \(value.map { formatValue($0, for: type) } ?? "no readable measurement")"
+        }
+
+        return GeneratedContent(properties: [
+            "status": answered.contains { $0.value != nil } ? "success" : "unavailable",
+            "day": dayInWords(date),
+            "message": results.joined(separator: ", ")
+        ])
+    }
+
+    private func createUnreadablePeriodOutput(period: String) -> GeneratedContent {
+        GeneratedContent(properties: [
+            "status": "unavailable",
+            "day": period,
+            "message": "Health data for '\(period)' cannot be read. Only single days and the last 7 days can be read."
+        ])
+    }
+
+    nonisolated private func dayInWords(_ date: Date) -> String {
+        date.formatted(.dateTime.weekday(.wide).month(.wide).day().year().locale(Locale(identifier: "en_US")))
+    }
+
     private func fetchWeeklyData(healthManager: HealthDataManager) async -> GeneratedContent {
         let weeklyData = await healthManager.fetchWeeklyData()
 
@@ -216,6 +293,11 @@ private extension HealthDataTool {
             ])
         }
 
+        let recentValues = await healthManager.fetchWeeklyData()[type]?.compactMap(\.value) ?? []
+        let average = recentValues.isEmpty ? "" : """
+            . Average of the last 7 days: \(formatValue(recentValues.reduce(0, +) / Double(recentValues.count), for: type))
+            """
+
         return GeneratedContent(properties: [
             "status": "success",
             "metric": type.rawValue,
@@ -223,7 +305,7 @@ private extension HealthDataTool {
             "unit": type.defaultUnit,
             "icon": type.icon,
             "timestamp": updatedAt,
-            "message": "\(type.rawValue): \(formatValue(value, for: type))"
+            "message": "\(type.rawValue) \(type == .sleep ? "last night" : "today"): \(formatValue(value, for: type))\(average)"
         ])
     }
 
