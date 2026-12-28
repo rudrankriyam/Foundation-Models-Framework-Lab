@@ -7792,7 +7792,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifique se o Apple Intelligence e o modelo no dispositivo estão prontos."
+            "value" : "Verifique se a Apple Intelligence e o modelo no dispositivo estão prontos."
           }
         },
         "zh-Hans" : {
@@ -7984,7 +7984,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Apple Intelligence está disponível e o modelo no dispositivo está pronto."
+            "value" : "A Apple Intelligence está disponível e o modelo no dispositivo está pronto."
           }
         },
         "zh-Hans" : {
@@ -8048,7 +8048,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Apple Intelligence não está disponível porque este dispositivo não é compatível. O Foundation Lab requer iOS 26.0+, macOS 26.0+ ou visionOS 26.0+ em um dispositivo compatível com o Apple Intelligence."
+            "value" : "A Apple Intelligence não está disponível porque este dispositivo não é compatível. O Foundation Lab requer iOS 26.0+, macOS 26.0+ ou visionOS 26.0+ em um dispositivo compatível com a Apple Intelligence."
           }
         },
         "zh-Hans" : {
@@ -8112,7 +8112,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Apple Intelligence não está ativado. Ative-o em Ajustes e tente novamente."
+            "value" : "A Apple Intelligence não está ativada. Ative-a em Ajustes e tente novamente."
           }
         },
         "zh-Hans" : {
@@ -8240,7 +8240,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Apple Intelligence não está disponível neste dispositivo no momento. Este recurso requer iOS 26.0+, macOS 26.0+ ou visionOS 26.0+ e um dispositivo Apple compatível com o Apple Intelligence ativado."
+            "value" : "A Apple Intelligence não está disponível neste dispositivo no momento. Este recurso requer iOS 26.0+, macOS 26.0+ ou visionOS 26.0+ e um dispositivo Apple compatível com a Apple Intelligence ativada."
           }
         },
         "zh-Hans" : {
@@ -8304,7 +8304,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um dispositivo compatível com o Apple Intelligence"
+            "value" : "Um dispositivo compatível com a Apple Intelligence"
           }
         },
         "zh-Hans" : {
@@ -22161,7 +22161,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este dispositivo não é compatível com o Apple Intelligence."
+            "value" : "Este dispositivo não é compatível com a Apple Intelligence."
           }
         },
         "zh-Hans" : {
@@ -22225,7 +22225,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ative o Apple Intelligence em Ajustes e tente novamente."
+            "value" : "Ative a Apple Intelligence em Ajustes e tente novamente."
           }
         },
         "zh-Hans" : {
@@ -22289,7 +22289,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O modelo no dispositivo ainda está sendo preparado. Tente novamente quando o Apple Intelligence estiver pronto."
+            "value" : "O modelo no dispositivo ainda está sendo preparado. Tente novamente quando a Apple Intelligence estiver pronta."
           }
         },
         "zh-Hans" : {
@@ -22417,7 +22417,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível iniciar o modelo no dispositivo. Verifique se o Apple Intelligence está ativado e pronto e tente novamente."
+            "value" : "Não foi possível iniciar o modelo no dispositivo. Verifique se a Apple Intelligence está ativada e pronta e tente novamente."
           }
         },
         "zh-Hans" : {
@@ -22481,7 +22481,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível executar o modelo no dispositivo aqui. Tente novamente em um dispositivo com o Apple Intelligence ativado."
+            "value" : "Não foi possível executar o modelo no dispositivo aqui. Tente novamente em um dispositivo com a Apple Intelligence ativada."
           }
         },
         "zh-Hans" : {
@@ -24322,7 +24322,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consentiti, obbligatori, non consentiti"
+            "value" : "Consentito, obbligatorio, non consentito"
           }
         },
         "ja" : {
@@ -44050,7 +44050,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 모델에서 보고한 값입니다."
+            "value" : "이 모델에서 보고합니다."
           }
         },
         "pt-BR" : {
@@ -47226,7 +47226,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sentimiento"
+            "value" : "Valoración"
           }
         },
         "fr" : {
@@ -48533,7 +48533,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "먼저 사용할 모델"
+            "value" : "시작점"
           }
         },
         "pt-BR" : {
@@ -48545,13 +48545,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "建议先用"
+            "value" : "建议起点"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "建議先用"
+            "value" : "建議起點"
           }
         }
       }
@@ -57057,7 +57057,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "alto"
+            "value" : "alta"
           }
         },
         "zh-Hans" : {
@@ -57185,7 +57185,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "médio"
+            "value" : "média"
           }
         },
         "zh-Hans" : {
@@ -60513,7 +60513,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As respostas citam as passagens das fontes mais relevantes."
+            "value" : "As respostas citam as passagens mais relevantes das fontes."
           }
         },
         "zh-Hans" : {
@@ -60641,7 +60641,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Apple Intelligence não está disponível"
+            "value" : "A Apple Intelligence não está disponível"
           }
         },
         "zh-Hans" : {
@@ -60769,7 +60769,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este dispositivo não é compatível com o Apple Intelligence, necessário para o Foundation Lab executar o modelo no dispositivo. Você ainda pode ver as receitas e as execuções salvas."
+            "value" : "Este dispositivo não é compatível com a Apple Intelligence, necessária para o Foundation Lab executar o modelo no dispositivo. Você ainda pode ver as receitas e as execuções salvas."
           }
         },
         "zh-Hans" : {
@@ -60833,7 +60833,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ative o Apple Intelligence em Ajustes, volte ao Foundation Lab e tente novamente."
+            "value" : "Ative a Apple Intelligence em Ajustes, volte ao Foundation Lab e tente novamente."
           }
         },
         "zh-Hans" : {
@@ -60961,7 +60961,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Apple Intelligence está temporariamente indisponível. Você pode ver as receitas e as execuções salvas e tentar usar o modelo mais tarde."
+            "value" : "A Apple Intelligence está temporariamente indisponível. Você pode ver as receitas e as execuções salvas e tentar usar o modelo mais tarde."
           }
         },
         "zh-Hans" : {
@@ -61025,7 +61025,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Apple Intelligence não está ativado."
+            "value" : "A Apple Intelligence não está ativada."
           }
         },
         "zh-Hans" : {
@@ -61979,7 +61979,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "첨부 파일 참조"
+            "value" : "첨부 파일 참고 자료"
           }
         },
         "pt-BR" : {
@@ -62421,7 +62421,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在利用可能"
+            "value" : "今日利用可能"
           }
         },
         "ko" : {
@@ -62485,7 +62485,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在利用可能"
+            "value" : "今日利用可能"
           }
         },
         "ko" : {
@@ -65181,7 +65181,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminé"
+            "value" : "Complet"
           }
         },
         "it" : {
@@ -79628,7 +79628,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ wird gelesen"
+            "value" : "%@ werden gelesen"
           }
         },
         "en" : {
@@ -79692,7 +79692,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ wird gelesen…"
+            "value" : "%@ werden gelesen…"
           }
         },
         "en" : {
@@ -88183,7 +88183,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O modelo não está pronto. Aguarde até que o Apple Intelligence termine o download e tente novamente."
+            "value" : "O modelo não está pronto. Aguarde até que a Apple Intelligence termine o download e tente novamente."
           }
         },
         "zh-Hans" : {
@@ -92151,7 +92151,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ative o Apple Intelligence em Ajustes e retorne para executar o laboratório."
+            "value" : "Ative a Apple Intelligence em Ajustes e retorne para executar o laboratório."
           }
         },
         "zh-Hans" : {
