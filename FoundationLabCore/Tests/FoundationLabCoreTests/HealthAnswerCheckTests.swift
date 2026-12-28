@@ -92,6 +92,16 @@ struct HealthAnswerCheckTests {
     }
 
     @Test
+    func keepsAnHonestAnswerWhenTheDayHasNoData() {
+        let question = prompt("How many steps did I take on December 1?")
+        let unavailable = toolOutput(#"{"status": "unavailable", "message": "No steps were recorded for that day."}"#)
+
+        #expect(!isFlagged([question, unavailable, answer("I found no steps for that day. A common goal is 10,000 steps a day.")]))
+        #expect(!isFlagged([question, unavailable, answer("No data. 1 km is about 1,300 steps.")]))
+        #expect(isFlagged([question, unavailable, answer("About 8,000 steps.")]))
+    }
+
+    @Test
     func flagsAnAnswerWithoutARead() {
         let read = toolOutput(#"{"status": "success", "value": 7342}"#)
         let refused = toolOutput(#"{"status": "unavailable", "message": "'last month' cannot be read."}"#)

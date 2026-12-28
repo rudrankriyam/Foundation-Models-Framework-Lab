@@ -87,8 +87,20 @@ nonisolated enum HealthAnswerWords {
             .ignoresCase()
     }
 
-    static var range: Regex<Substring> {
-        /\d\s?(?:to|bis|à|a|e|and|und|et|y|-|–|~|〜|から|到|至)\s?\d|normal|typi[ck]|正常|一般/
+    static var general: Regex<Substring> {
+        #/
+        \d\s?(?:to | bis | à | a | e | and | und | et | y | - | – | ~ | 〜 | から | 到 | 至)\s?\d | normal | typi[ck] | 正常 | 一般
+        | \bgoal | \bziel | objecti[fv] | objetivo | obiettivo | \bmeta\b | 目[標标] | 목표
+        | people | menschen | personnes | gente | persone | pessoas | 人は | 人々 | 사람
+        | \b(?:1 | a | one | ein | une? | un[ao]?)\s(?:km | kilom\w+ | miles? | mi | meile)\b
+        | \d(?:-minute | [\s\-]?minutes?\s(?:walk | run | of) | [\s\-]?minuten\s(?:gehen | spazier))
+        /#
+            .ignoresCase()
+    }
+
+    /// "Just under 7 hours" is a value, "under 7 hours" is a limit.
+    static var nearly: Regex<Substring> {
+        /\b(?:just|slightly|little|bit|knapp|etwas|kurz|juste|peu|poco|appena|pouco)(?:\s\p{L}+){1,2}[\s*]*$/
             .ignoresCase()
     }
 
@@ -205,7 +217,7 @@ nonisolated enum HealthAnswerWords {
     }
 
     static var heartRate: Regex<Substring> {
-        /heart ?rate|pulse|puls\b|pouls|pulso|polso|card[ií]a|battit|batiment|心拍|心率|脈|脉|심박|맥박/
+        /heart ?rate|\bhr\b|pulse|puls\b|pouls|pulso|polso|card[ií]a|battit|batiment|心拍|心率|脈|脉|심박|맥박/
             .ignoresCase()
     }
 

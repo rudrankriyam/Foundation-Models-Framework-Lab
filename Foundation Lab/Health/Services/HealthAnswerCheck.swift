@@ -127,13 +127,14 @@ nonisolated enum HealthAnswerCheck {
         let isStated = isMeasured || sentence.contains(Words.person) || days.contains { dated.contains($0) }
             || before.contains(Words.label) || (wordCount <= 2 && !before.contains(/\p{L}/))
 
-        // A range or a normal value is a general answer.
-        let isAsked = asked.contains(unit ?? .steps) && !sentence.contains(Words.range)
+        // A range, a goal or a conversion is a general answer.
+        let isAsked = asked.contains(unit ?? .steps) && !sentence.contains(Words.general)
 
         switch unit {
         case .hours, .heartRate:
             let topic = unit == .hours ? Words.sleep : Words.heart
-            let isAdvice = before.contains(Words.limit) || after.contains(Words.limitAfterUnit)
+            let isLimited = before.contains(Words.limit) && !(isAsked && before.contains(Words.nearly))
+            let isAdvice = isLimited || after.contains(Words.limitAfterUnit)
                 || (unit == .heartRate && sentence.contains(Words.tooMuch))
             return (isAsked || (isStated && sentence.contains(topic)))
                 && !isConditional(before) && (isMeasured || !isAdvice)
@@ -154,8 +155,11 @@ nonisolated enum HealthAnswerCheck {
         let clauses = question.split { ".,;:!?。、，！？¿¡\n".contains($0) }
             .filter { $0.count(where: \.isLetter) > 5 || $0.contains(/[^\x00-\u{2FF}]/) }
         guard !clauses.isEmpty, !question.contains(Words.advice) else { return [] }
-        guard clauses.allSatisfy({ $0.contains(Words.asking) })
-                || (clauses.count == 1 && question.contains(/[?？]/) && !question.contains(/\d/)) else { return [] }
+        // "Sleep last night" asks too. "Pulse racing today" doesn't.
+        let isKeywords = question.split { !$0.isLetter }.count <= 3 && !question.contains(/[^\x00-\u{2FF}]/)
+            && !question.contains(Words.heartRate)
+        let isPlain = clauses.count == 1 && !question.contains(/\d/) && (question.contains(/[?？]/) || isKeywords)
+        guard isPlain || clauses.allSatisfy({ $0.contains(Words.asking) }) else { return [] }
         let metrics: [(Unit, Regex<Substring>)] = [
             (.steps, Words.stepWord), (.steps, Words.distance), (.distance, Words.stepWord), (.distance, Words.distance),
             (.hours, Words.sleep), (.heartRate, Words.heartRate), (.energy, Words.energy)

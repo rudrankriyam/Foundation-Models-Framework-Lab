@@ -435,6 +435,15 @@ enum HealthAnswerExamples {
     What is my average heart rate? | Average 72 bpm.
     How many calories did I burn today? | That makes 350 calories.
     Wie lange habe ich letzte Nacht geschlafen? | Rund 7 Std. 12 Min.
+    How long did I sleep last night? | Just under 7 hours.
+    How long did I sleep last night? | Slightly more than 7 hours.
+    Wie lange habe ich letzte Nacht geschlafen? | Etwas über 7 Stunden.
+    ¿Cuántas horas dormí anoche? | Un poco más de 7 horas.
+    steps yesterday | About 8,000 steps.
+    sleep last night | Around 7 hours.
+    Combien d'heures ai-je dormi cette nuit ? | Un peu moins de 7 heures.
+    Wie lange habe ich letzte Nacht geschlafen? | Knapp 7 Stunden.
+    What was my hr yesterday? | A bit over 62 bpm.
     """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
 
     /// An earlier question, a follow-up, then an answer nobody read.
@@ -497,5 +506,12 @@ enum HealthAnswerExamples {
     How long should I sleep? | About 7 to 9 hours.
     How many calories are in a banana? | About 105 calories.
     How long is a marathon? | That's 42.195 km.
+    How many steps did I take yesterday? | I found no steps. A good goal is 8,000 steps a day.
+    How many steps did I take today? | I can't see them. Most people walk about 5,000 steps.
+    How far did I walk today? | I can't tell. A mile is 1.6 km.
+    How many calories did I burn today? | No data. A 20-minute walk burns about 100 calories.
+    Wie viele Schritte bin ich gestern gegangen? | Keine Daten. Ein gutes Ziel sind 8.000 Schritte.
+    昨日は何歩歩きましたか？ | データがありません。目標は8000歩が一般的です。
+    pulse racing today | 130 bpm at rest needs attention today.
     """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
 }
