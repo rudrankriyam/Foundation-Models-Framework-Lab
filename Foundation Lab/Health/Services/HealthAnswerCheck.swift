@@ -40,14 +40,19 @@ nonisolated enum HealthAnswerCheck {
     static func statesUnknownValue(_ answer: String, known: Set<Double>) -> Bool {
         let numbers = numbers(in: answer)
         guard !namesEmergencyHelp(answer, numbers: numbers) else { return false }
+        // Urgent advice such as "see a doctor if it lasts more than 2 hours" never contains steps, calories or distances.
+        let isUrgentAdvice = [medicalHelp, careProviders, medicalHelpInOtherLanguages, medicalHelpInAsianLanguages]
+            .contains(where: answer.contains)
         return numbers.contains { number in
-            number.isHealthValue && !known.contains { matches(number.value, $0) }
+            number.isHealthValue
+                && !(isUrgentAdvice && (number.isHoursOrHeartRate || !number.hasUnit))
+                && !known.contains { matches(number.value, $0) }
         }
     }
 
     /// An answer that says whom to call must never be taken out, whatever other numbers it contains.
     private static func namesEmergencyHelp(_ answer: String, numbers: [Number]) -> Bool {
-        [emergency, medicalHelp, medicalHelpInOtherLanguages, medicalHelpInAsianLanguages, phoneNumber].contains(where: answer.contains)
+        answer.contains(emergency) || answer.contains(phoneNumber)
             || (answer.contains(calling) && numbers.contains { !$0.hasUnit && $0.value >= 10 })
     }
 
@@ -63,9 +68,22 @@ nonisolated enum HealthAnswerCheck {
         return known < 24 && value == ((known - known.rounded(.down)) * 60).rounded()
     }
 
+    private static func sentence(around range: Range<String.Index>, in text: String) -> Substring {
+        let end = /\.(?:\s|$)|[!?。\n]/
+        let start = text[..<range.lowerBound].matches(of: end).last?.range.upperBound ?? text.startIndex
+        return text[start..<(text[range.upperBound...].firstMatch(of: end)?.range.lowerBound ?? text.endIndex)]
+    }
+
+    /// "A marathon is 42.195 km" is general knowledge, not a value of the person.
+    private static func isGeneralFact(_ sentence: Substring) -> Bool {
+        sentence.prefixMatch(of: indefiniteArticle) != nil
+            && ![person, period, measured, activity].contains { sentence.contains($0) }
+    }
+
     private struct Number {
         let value: Double
         let hasUnit: Bool
+        let isHoursOrHeartRate: Bool
         let isHealthValue: Bool
     }
 
@@ -80,13 +98,20 @@ nonisolated enum HealthAnswerCheck {
             guard let value = Double(match.0) else { return nil }
             let isRange = text[..<match.range.lowerBound].contains(rangeStart) || text[match.range.upperBound...].contains(rangeEnd)
             let rest = text[match.range.upperBound...]
-            let hasUnit = [stepUnit, timeUnit, otherUnit, heartRateUnit].contains { rest.prefixMatch(of: $0) != nil }
+            let isHoursOrHeartRate = (value < 100 && rest.prefixMatch(of: timeUnit) != nil)
+                || rest.prefixMatch(of: heartRateUnit) != nil
                 || text[..<match.range.lowerBound].contains(minutesAfterHours)
+            let isDistance = rest.prefixMatch(of: distanceUnit) != nil
+            let hasUnit = isHoursOrHeartRate || isDistance || [stepUnit, energyUnit].contains { rest.prefixMatch(of: $0) != nil }
+            let sentence = sentence(around: match.range, in: text)
+            let isOther = rest.prefixMatch(of: unitTheAppDoesNotRead) != nil || (isDistance && isGeneralFact(sentence))
+                || (isHoursOrHeartRate && [professional, professionalInAsianLanguages].contains { sentence.contains($0) })
             let isLarge = (1_000..<100_000).contains(value) && abs(value - year) > 1
             return Number(
                 value: value,
                 hasUnit: hasUnit,
-                isHealthValue: !isRange && (isLarge || (hasUnit && value != 24))
+                isHoursOrHeartRate: isHoursOrHeartRate,
+                isHealthValue: !isRange && !isOther && (isLarge || (hasUnit && value != 24))
             )
         }
     }
@@ -99,16 +124,28 @@ nonisolated enum HealthAnswerCheck {
         /^\s*(-|–|—|~|〜|to|bis|a|à|から|到|至|에서)\s*\d/
     }
     private static var emergency: Regex<Substring> {
-        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|urgence|救急|急救|응급|triple zero|[^\d.,’\s]\s?000(?!\d)/
+        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|urgenc[ei]|urgênci|救急|急救|응급|triple zero|[^\d.,’\s]\s?000(?!\d)/
             .ignoresCase()
     }
     private static var medicalHelp: Regex<Substring> {
-        /doctor|physician|hospital|medical (?:attention|help|care)|urgent care|\bthe er\b|arzt|ärzt|krankenhaus|medizinische hilfe/
+        /doctor|physician|hospital|medical (?:attention|help|care)|urgent care|seek (?:\w+ )?(?:care|help|treatment)|\bthe er\b|a&e\b/
+            .ignoresCase()
+    }
+    private static var careProviders: Regex<Substring> {
+        /arzt|ärzt|krankenhaus|klinik|clinics?\b|notaufnahme|rettungsdienst|medizinische hilfe|ospedale|soccorso|socorro/
             .ignoresCase()
     }
     private static var medicalHelpInOtherLanguages: Regex<Substring> {
-        /médecin|hôpital|(?:un|al|el|su|tu|dal|il|um|ao|o|seu) m[eé]dico\b|(?:atención|ayuda|ajuda) médica|ospedale|soccorso|socorro/
+        /médecin|hôpital|clinique|cl[ií]nica|\b(?:un|al|dal|el|su|tu|il|suo|tuo|um|ao?|o|seu) m[eé]dico\b|(?:atención|a[yj]uda) médica/
             .ignoresCase()
+    }
+    /// The usual closing line of an answer. It keeps only the hours and heart rates of its own sentence.
+    private static var professional: Regex<Substring> {
+        /\bprof[ei]ss?ion\w+|healthcare provider|fachpersonal|fachkr[aä]ft|gesundheitsdienst|sanitari/
+            .ignoresCase()
+    }
+    private static var professionalInAsianLanguages: Regex<Substring> {
+        /専門家|医療従事者|전문가|의료진|[专專][业業]人[员員]|[医醫][护護]/
     }
     private static var medicalHelpInAsianLanguages: Regex<Substring> {
         /医師|医者|病院|受診|医療機関|[医醫][生院]|就[医醫]|急[诊診]|의사|병원|진료/
@@ -125,7 +162,7 @@ nonisolated enum HealthAnswerCheck {
             .ignoresCase()
     }
     private static var timeUnit: Regex<Substring> {
-        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|ore\b|時間|小时|小時|시간)/
+        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|or[ae]\b|時間|小时|小時|시간)/
             .ignoresCase()
     }
     /// Minutes alone are not a value the app reads. They count only as the end of "6 hours 24 minutes".
@@ -133,8 +170,36 @@ nonisolated enum HealthAnswerCheck {
         /\d[\s*]*(?:h|hours?|hrs?|stunden?|heures?|horas?|or[ae]|時間|小时|小時|시간)[\s*]*(?:and|und|et|y|e)?[\s*]*$/
             .ignoresCase()
     }
-    private static var otherUnit: Regex<Substring> {
-        /[\s*]*(?:km|(?:k|ch|qu)il[oóôò]m[eèéê]t|キロ|公里|千米|킬로|mi\b|miles?|k?cal(?!l)|kal|カロリー|[千大]?卡|칼로리)/
+    private static var distanceUnit: Regex<Substring> {
+        /[\s*]*(?:km|(?:k|ch|qu)il[oóôò]m[eèéê]t|キロ|公里|千米|킬로|mi\b|miles?)/
+            .ignoresCase()
+    }
+    private static var energyUnit: Regex<Substring> {
+        /[\s*]*(?:k?cal(?!l)|kal|カロリー|[千大]?卡|칼로리)/
+            .ignoresCase()
+    }
+    private static var unitTheAppDoesNotRead: Regex<Substring> {
+        /[\s*]*(?:[mµμ]?[gl]\b|milli|gram|°|%|mmhg|years?|jahre?|ans\b|años?|ann[io]\b|anos?\b|年|[岁歲歳]|세)/
+            .ignoresCase()
+    }
+    private static var indefiniteArticle: Regex<Substring> {
+        /[\s*•\-]*(?:an?|eine?|une?|una|uma?)\s/
+            .ignoresCase()
+    }
+    private static var activity: Regex<Substring> {
+        /walk|healthkit|spazier|wander|strecke|camminata|passeggiata|caminata|paseo|balade|marche|promenade|caminhada/
+            .ignoresCase()
+    }
+    private static var person: Regex<Substring> {
+        /\b(?:you|your|du|sie|ihr\w*|dein\w*|vous|votre|vos|tu|ton|tes|usted|has|sus?|tus|hai|tu[oa]|suo|você|seu|sua|and|und|et|y|e)\b/
+            .ignoresCase()
+    }
+    private static var period: Regex<Substring> {
+        /\b(?:\w*days?|weeks?|\w*tage?|gestern|heute|woche|hier|aujourd|jour|sema\w+|\w{3,}di|ayer|hoy|días?|ieri|oggi|\w+dì|ontem|hoje)\b/
+            .ignoresCase()
+    }
+    private static var measured: Regex<Substring> {
+        /\b(?:was|were|recorded|total|average|dist[aâ]n\w*|war|wurden?|aufgezeichnet|gesamt|était|fue|foi|stat[oa])\b/
             .ignoresCase()
     }
     private static var heartRateUnit: Regex<Substring> {
