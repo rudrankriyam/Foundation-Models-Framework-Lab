@@ -93,13 +93,28 @@ nonisolated enum HealthAnswerWords {
             .ignoresCase()
     }
 
-    static var general: Regex<Substring> {
+    static var noData: Regex<Substring> {
         #/
-        \d\s?(?:to | bis | à | a | e | and | und | et | y | - | – | ~ | 〜 | から | 到 | 至)\s?\d | normal | typi[ck] | 正常 | 一般
-        | \bgoal | \bziel | objecti[fv] | objetivo | obiettivo | \bmeta\b | 目[標标] | 목표
-        | people | menschen | personnes | gente | persone | pessoas | 人は | 人々 | 사람
-        | \b(?:1 | a | one | ein | une? | un[ao]?)\s(?:km | kilom\w+ | miles? | mi | meile)\b
-        | \d(?:-minute | [\s\-]?minutes?\s(?:walk | run | of) | [\s\-]?minuten\s(?:gehen | spazier))
+        \b(?:(?:can(?:not | ['’]t | \snot) | could(?:n['’]t | \snot) | unable\sto)\s
+            (?:read | see | find | access | tell | say | provide | retrieve | show | get | give | determine)
+        | (?:do | did | does)(?:n['’]t | \snot)\s(?:have | find | see | know | show)
+        | (?:is | are | was | were)(?:n['’]t | \snot)\s(?:any | available | recorded | found | there | able)
+        | (?:no | any)\s(?:\w+\s){0,2}(?:data | steps? | sleep | record\w* | values? | readings? | entr\w+ | information | idea)
+        | nothing | unavailable | missing)\b
+        | \bkein\w*\s(?:\w+\s)?(?:daten | \w*schritt | schlaf | \w*wert | eintr | aufz | mess | angab | info) | \bnichts\b
+        | \bnicht\s(?:lesen | auslesen | sehen | finden | abrufen | sagen | ermitteln | verfügbar | vorhanden | erfasst | aufgez | vor\b)
+        | \bfinde\b.*\bnicht\b | \bfehl(?:en | t)\b
+        | \baucun | \bn['’](?:ai | est)\spas(?!\smal) | \bn['’]y\sa\b | \bne\s(?:peux | trouve | vois | dispose | sont)
+        | \bpas\s(?:de\s | d['’])donn | \brien\b
+        | \bno\s(?:hay | tengo | puedo | pude | encuentro | encontr | veo | dispongo | se\s | est[aá](?!\smal)) | \bning[uú]n
+        | \bnada\b(?!\sma[lu]) | \bsin\s(?:datos | regist)
+        | \bnon\s(?:ho | posso | riesco | trovo | vedo | ci\s | c['’]è | risult | (?:è | sono)(?!\smal)) | \bnessun
+        | \bniente\b(?!\smal) | \bnulla\b
+        | \bnão\s(?:há | tenho | posso | consig | conseg | encontr | vejo | (?:est[aá] | foram | foi)(?!\sma[lu])) | \bnenhum
+        | \bsem\s(?:dados | regist)
+        | (?:あり | でき | かり | れ | え | め | い)ません | できない | なし | なかった | 不明
+        | [没沒]有 | [无無]法 | 不能 | [找查看读讀取]不到 | 未[能找记記] | [暂暫][无無] | 不知
+        | 없 | 못 | 불가
         /#
             .ignoresCase()
     }
@@ -234,7 +249,7 @@ nonisolated enum HealthAnswerWords {
 
     static var distance: Regex<Substring> {
         #/
-        \bfar\b|\bwalk|weit|strecke|distan|kil[oóôò]m|\bkm\b|\bmiles\b|chilom|quil[oô]m|loin|lejos|lontano|strada
+        \bfar\b|\bwalk|camm?in|weit|strecke|distan|kil[oóôò]m|\bkm\b|\bmiles\b|chilom|quil[oô]m|loin|lejos|lontano|strada
         |歩[いき]|걸었|キロ|距|公里|多[远遠]|거리|멀리
         /#
             .ignoresCase()

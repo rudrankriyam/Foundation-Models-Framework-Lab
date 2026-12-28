@@ -93,12 +93,14 @@ nonisolated enum HealthAnswerCheck {
             var before = text[..<match.range.lowerBound]
             var after = text[match.range.upperBound...]
             let unit = unit(of: value, before: before, after: after)
+            // After "I found no data", the number doesn't answer the question.
+            let isAsked = asked.contains(unit ?? .steps) && !before.contains(Words.noData)
             before = before[(before.matches(of: sentenceEnd).last?.range.upperBound ?? before.startIndex)...]
             after = after[..<(after.firstMatch(of: sentenceEnd)?.range.upperBound ?? after.endIndex)]
             return Number(
                 value: value,
                 unit: unit,
-                isClaim: isClaim(value, unit: unit, before: before, after: after, asked: asked)
+                isClaim: isClaim(value, unit: unit, before: before, after: after, isAsked: isAsked)
             )
         }
     }
@@ -116,7 +118,7 @@ nonisolated enum HealthAnswerCheck {
 
     /// Only a sentence about the person or a day claims a value. Advice and general facts are always shown.
     private static func isClaim(
-        _ value: Double, unit: Unit?, before: Substring, after: Substring, asked: [Unit]
+        _ value: Double, unit: Unit?, before: Substring, after: Substring, isAsked: Bool
     ) -> Bool {
         let sentence = before + "0" + after
         // "A pulse of 150 bpm needs attention today" names a deadline.
@@ -126,9 +128,6 @@ nonisolated enum HealthAnswerCheck {
         let isMeasured = sentence.contains(Words.measured)
         let isStated = isMeasured || sentence.contains(Words.person) || days.contains { dated.contains($0) }
             || before.contains(Words.label) || (wordCount <= 2 && !before.contains(/\p{L}/))
-
-        // A range, a goal or a conversion is a general answer.
-        let isAsked = asked.contains(unit ?? .steps) && !sentence.contains(Words.general)
 
         switch unit {
         case .hours, .heartRate:

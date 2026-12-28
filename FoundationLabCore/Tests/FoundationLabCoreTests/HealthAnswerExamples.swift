@@ -453,6 +453,31 @@ enum HealthAnswerExamples {
     Combien d'heures ai-je dormi cette nuit ? | Un peu moins de 7 heures.
     Wie lange habe ich letzte Nacht geschlafen? | Knapp 7 Stunden.
     What was my hr yesterday? | A bit over 62 bpm.
+    How many steps did I take today? | 8,000 steps, goal reached!
+    What is my resting heart rate? | 62 bpm, which is normal.
+    How long did I sleep last night? | Between 7 and 8 hours.
+    How many steps did I take yesterday? | No data, but you probably walked about 8,000 steps.
+    How long did I sleep last night? | Not bad! About 7 hours.
+    Wie viele Schritte bin ich heute gegangen? | 8.000 Schritte, Ziel erreicht!
+    Combien de pas ai-je faits hier ? | 8 000 pas, plus que la plupart des gens.
+    昨夜は何時間寝ましたか？ | すみません、約7時間です。
+    我昨晚睡了多久？ | 不到7小时，正常。
+    Combien d'heures ai-je dormi cette nuit ? | Ce n'est pas mal : environ 7 heures.
+    ¿Cuántas horas dormí anoche? | Nada mal, unas 7 horas.
+    Quante ore ho dormito stanotte? | Niente male, circa 7 ore.
+    How many steps did I take today? | 8,000 steps, more than most people manage.
+    How long did I sleep last night? | A typical 7 hours.
+    What is my heart rate? | A normal 64 bpm!
+    How far did I walk today? | 5 km, that's one goal done.
+    How many calories did I burn today? | 350 calories, like a 40-minute walk.
+    Wie hoch ist mein Puls? | 64 bpm, völlig normal.
+    ¿Cuántos pasos di hoy? | 8.000 pasos, ¡objetivo cumplido!
+    今日は何歩歩きましたか？ | 8000歩で目標達成です！
+    我今天走了多少步？ | 8000步，达到目标了！
+    오늘 몇 걸음 걸었나요? | 8,000걸음, 목표 달성!
+    How long did I sleep last night? | No worries, about 7 hours.
+    How long did I sleep last night? | I don't have last night, but on Friday you slept 7 hours.
+    Quanto ho camminato oggi? | Circa 5 km, nella media.
     """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
 
     /// An earlier question, a follow-up, then an answer nobody read.
@@ -522,5 +547,26 @@ enum HealthAnswerExamples {
     Wie viele Schritte bin ich gestern gegangen? | Keine Daten. Ein gutes Ziel sind 8.000 Schritte.
     昨日は何歩歩きましたか？ | データがありません。目標は8000歩が一般的です。
     pulse racing today | 130 bpm at rest needs attention today.
+    How many steps did I take yesterday? | Nothing was recorded. The usual advice is 8,000 steps daily.
+    Combien de pas ai-je faits hier ? | Aucune donnée. On conseille souvent 8 000 pas par jour.
+    ¿Cuántos pasos di ayer? | No hay datos. Lo habitual son 8.000 pasos al día.
+    Quanti passi ho fatto ieri? | Non ho dati. In media si fanno 5.000 passi al giorno.
+    Quantos passos dei ontem? | Não há dados. O recomendado são 8.000 passos por dia.
+    我昨天走了多少步？ | 没有数据。一般建议每天8000步。
+    어제 몇 걸음 걸었나요? | 데이터가 없습니다. 보통 하루 8,000걸음을 권장합니다.
+    How long did I sleep last night? | There isn't any sleep data for that night. Sleep experts suggest 7 hours or more.
+    What was my heart rate yesterday? | No heart rate readings were found. A resting rate of about 70 bpm is typical.
+    How far did I walk today? | I wasn't able to get your distance. Ten thousand steps is about 8 km.
+    How many calories did I burn today? | Your energy data isn't there. An hour of cycling burns around 500 calories.
+    Wie lange habe ich letzte Nacht geschlafen? | Für diese Nacht gibt es keine Schlafdaten. Empfohlen werden 8 Stunden.
+    Wie hoch war mein Puls gestern? | Leider liegt kein Messwert vor. Üblich sind etwa 70 bpm.
+    Combien de temps ai-je dormi cette nuit ? | Je n'ai trouvé aucune mesure. Il est conseillé de dormir 8 heures.
+    ¿Cuántas calorías quemé ayer? | No encuentro registros. Correr media hora quema unas 300 calorías.
+    Quante ore ho dormito stanotte? | I dati mancano. Di solito si consigliano 8 ore.
+    Quantas horas dormi ontem à noite? | Não encontrei registros. O ideal são 8 horas.
+    昨日の消費カロリーは？ | 記録が見つかりませんでした。30分の散歩で約100カロリーを消費します。
+    昨日は何歩歩きましたか？ | データは記録されていません。推奨は1日8000歩です。
+    我今天走了多远？ | 找不到您的距离数据。一万步大约是7公里。
+    어젯밤에 몇 시간 잤나요? | 수면 기록을 찾을 수 없습니다. 권장 수면은 8시간입니다.
     """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
 }
