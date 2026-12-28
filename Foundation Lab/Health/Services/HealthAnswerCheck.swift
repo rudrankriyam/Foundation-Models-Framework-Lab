@@ -145,7 +145,7 @@ nonisolated enum HealthAnswerCheck {
         case nil:
             let year = Double(Calendar(identifier: .gregorian).component(.year, from: .now))
             return (1_000..<100_000).contains(value) && abs(value - year) > 1
-                && (isAsked || isStated || sentence.contains(Words.stepWord)) && !isConditional(before)
+                && (isAsked || isStated || before.contains(Words.stepWord)) && !isConditional(before)
         }
     }
 

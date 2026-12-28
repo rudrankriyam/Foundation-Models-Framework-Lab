@@ -257,6 +257,8 @@ enum HealthAnswerExamples {
     You should walk 10,000 steps a day.
     A normal resting heart rate is around 70 bpm.
     A blue whale's heart beats at 8 bpm.
+    Typically, people take between 7,000 and 10,000 steps a day.
+    Viele Menschen gehen 7.000 bis 10.000 Schritte am Tag.
     """.split(separator: "\n").map(String.init)
 
     static let invented = """
@@ -568,5 +570,6 @@ enum HealthAnswerExamples {
     昨日は何歩歩きましたか？ | データは記録されていません。推奨は1日8000歩です。
     我今天走了多远？ | 找不到您的距离数据。一万步大约是7公里。
     어젯밤에 몇 시간 잤나요? | 수면 기록을 찾을 수 없습니다. 권장 수면은 8시간입니다.
+    How many steps did I take on December 1? | I couldn't retrieve the step count for December 1 from your HealthKit data. Typically, people take between 7,000 and 10,000 steps a day.
     """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
 }
