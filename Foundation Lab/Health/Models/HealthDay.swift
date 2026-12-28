@@ -101,7 +101,7 @@ nonisolated enum HealthDay: Equatable {
         [
             ("Monday", /monday|montag|lundi|lunes|lunedì|segunda[- ](?:feira|passada)|na segunda(?![ \w])|月曜|[期周週拜]一(?!共|直|起)|월요일/),
             ("Tuesday", /tuesday|dienstag|mardi|martes|martedì|terça[- ](?:feira|passada)|na terça(?![ \w])|火曜|[期周週拜]二|화요일/),
-            ("Wednesday", /wednesday|mittwoch|mercredi|miércoles|mercoledì|quarta[- ](?:feira|passada)|na quarta(?![ \w])|水曜|[期周週]三|수요일/),
+            ("Wednesday", /wednesday|mittwoch|mercredi|miércoles|mercoledì|quarta[- ](?:feira|passada)|na quarta(?![ \w])|水曜|[期周週拜]三|수요일/),
             ("Thursday", /thursday|donnerstag|jeudi|jueves|giovedì|quinta[- ](?:feira|passada)|na quinta(?![ \w])|木曜|[期周週拜]四|목요일/),
             ("Friday", /friday|freitag|vendredi|viernes|venerdì|sexta[- ](?:feira|passada)|na sexta(?![ \w])|金曜|[期周週拜]五|금요일/),
             ("Saturday", /saturday|samstag|samedi|sábado|sabato|土曜|[期周週拜]六|토요일/),
