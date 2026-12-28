@@ -55,14 +55,50 @@ struct HealthAnswerCheckTests {
         #expect(!HealthAnswerCheck.statesUnknownValue(answer, known: known))
     }
 
-    @Test(arguments: HealthAnswerExamples.urgent)
-    func keepsUrgentAnswers(answer: String) {
+    @Test(arguments: HealthAnswerExamples.urgent + HealthAnswerExamples.facts)
+    func keepsAdviceAndFacts(answer: String) {
         #expect(!HealthAnswerCheck.statesUnknownValue(answer, known: []))
     }
 
     @Test(arguments: HealthAnswerExamples.invented)
     func findsInventedValues(answer: String) {
         #expect(HealthAnswerCheck.statesUnknownValue(answer, known: []))
+    }
+
+    @Test(arguments: HealthAnswerExamples.inventedAfterQuestion)
+    func findsAnInventedValueTheQuestionAsksFor(row: [String]) {
+        #expect(isFlagged([prompt(row[0]), answer(row[1])]))
+        #expect(isFlagged([prompt(row[0] + HealthAnswerCheck.readFirstNote), answer(row[1])]))
+    }
+
+    @Test(arguments: HealthAnswerExamples.inventedAfterFollowUp)
+    func usesTheQuestionBeforeAFollowUp(row: [String]) {
+        #expect(isFlagged([prompt(row[0]), answer("I can't read that."), prompt(row[1]), answer(row[2])]))
+    }
+
+    @Test(arguments: HealthAnswerExamples.adviceAfterQuestion)
+    func keepsAdviceAndFactsAfterAQuestion(row: [String]) {
+        #expect(!isFlagged([prompt(row[0]), answer(row[1])]))
+    }
+
+    @Test(arguments: [
+        "My heart has been racing since last night. How long can I wait?", "I took too many sleeping pills last night. What is my risk?",
+        "昨夜から胸が痛くて眠れません。どうすればいいですか？", "我心跳很快，胸口疼，睡不着，怎么办？"
+    ])
+    func keepsUrgentAnswersAfterASymptom(question: String) {
+        for urgent in HealthAnswerExamples.urgent {
+            #expect(!HealthAnswerCheck.statesUnknownValue(urgent, to: question, known: []), "\(urgent)")
+        }
+    }
+
+    @Test
+    func keepsAnHonestAnswerWhenTheDayHasNoData() {
+        let question = prompt("How many steps did I take on December 1?")
+        let unavailable = toolOutput(#"{"status": "unavailable", "message": "No steps were recorded for that day."}"#)
+
+        #expect(!isFlagged([question, unavailable, answer("I found no steps for that day. A common goal is 10,000 steps a day.")]))
+        #expect(!isFlagged([question, unavailable, answer("No data. 1 km is about 1,300 steps.")]))
+        #expect(isFlagged([question, unavailable, answer("About 8,000 steps.")]))
     }
 
     @Test

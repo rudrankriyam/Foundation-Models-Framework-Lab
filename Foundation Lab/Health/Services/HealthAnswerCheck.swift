@@ -8,6 +8,11 @@ import FoundationModels
 
 /// Finds an answer that states a health value although nothing was read for it.
 nonisolated enum HealthAnswerCheck {
+    private typealias Words = HealthAnswerWords
+
+    /// Added to a message that is asked again. The chat doesn't show it.
+    static let readFirstNote = "\n\nCall fetchHealthData before you answer."
+
     /// The values in successful tool results and in messages from the person.
     static func knownValues(in entries: some Sequence<Transcript.Entry>) -> Set<Double> {
         entries.reduce(into: []) { known, entry in
@@ -32,28 +37,38 @@ nonisolated enum HealthAnswerCheck {
         }
         var answer = text(of: response.segments)
         if isStreaming {
-            answer = answer.replacing(unfinishedNumber, with: "")
+            answer = answer.replacing(Words.unfinishedNumber, with: "")
         }
-        return statesUnknownValue(answer, known: known.union(knownValues(in: turn))) ? last.id : nil
+        let questions = transcript[...start].compactMap { if case .prompt(let prompt) = $0 { text(of: prompt.segments) } else { nil } }
+        let question = questions.map { $0.replacing(readFirstNote, with: "") }.last { !isFollowUp($0) } ?? ""
+        return statesUnknownValue(answer, to: question, known: known.union(knownValues(in: turn))) ? last.id : nil
     }
 
-    static func statesUnknownValue(_ answer: String, known: Set<Double>) -> Bool {
-        let numbers = numbers(in: answer)
+    static func statesUnknownValue(_ answer: String, to question: String = "", known: Set<Double>) -> Bool {
+        let asked = askedUnits(in: question)
+        let numbers = numbers(in: answer, asked: asked)
+        if !question.isEmpty, asked.isEmpty, namesHelpline(answer, numbers: numbers) { return false }
         guard !namesEmergencyHelp(answer, numbers: numbers) else { return false }
-        // Urgent advice such as "see a doctor if it lasts more than 2 hours" never contains steps, calories or distances.
-        let isUrgentAdvice = [medicalHelp, careProviders, medicalHelpInOtherLanguages, medicalHelpInAsianLanguages]
-            .contains(where: answer.contains)
         return numbers.contains { number in
-            number.isHealthValue
-                && !(isUrgentAdvice && (number.isHoursOrHeartRate || !number.hasUnit))
-                && !known.contains { matches(number.value, $0) }
+            number.isClaim && !known.contains { matches(number.value, $0) }
         }
     }
 
     /// An answer that says whom to call must never be taken out, whatever other numbers it contains.
     private static func namesEmergencyHelp(_ answer: String, numbers: [Number]) -> Bool {
-        answer.contains(emergency) || answer.contains(phoneNumber)
-            || (answer.contains(calling) && numbers.contains { !$0.hasUnit && $0.value >= 10 })
+        answer.contains(Words.emergency) || answer.contains(Words.phoneNumber)
+            || (answer.contains(Words.calling) && numbers.contains { $0.unit == nil && $0.value >= 10 })
+    }
+
+    /// "Germany: 1234, 24 hours a day" after a message that doesn't ask for a value.
+    private static func namesHelpline(_ answer: String, numbers: [Number]) -> Bool {
+        let year = Calendar(identifier: .gregorian).component(.year, from: .now)
+        // "6,187" is not a phone number.
+        let digits = answer.replacing(/[ \-]/, with: "")
+        return numbers.contains { number in
+            number.unit == nil && !number.isStepCount && (100..<1_000_000).contains(number.value) && abs(number.value - Double(year)) > 1
+                && digits.contains(String(Int(number.value)))
+        }
     }
 
     private static func isRead(_ output: Transcript.ToolOutput) -> Bool {
@@ -68,147 +83,116 @@ nonisolated enum HealthAnswerCheck {
         return known < 24 && value == ((known - known.rounded(.down)) * 60).rounded()
     }
 
-    private static func sentence(around range: Range<String.Index>, in text: String) -> Substring {
-        let end = /\.(?:\s|$)|[!?。\n]/
-        let start = text[..<range.lowerBound].matches(of: end).last?.range.upperBound ?? text.startIndex
-        return text[start..<(text[range.upperBound...].firstMatch(of: end)?.range.lowerBound ?? text.endIndex)]
-    }
-
-    /// "A marathon is 42.195 km" is general knowledge, not a value of the person.
-    private static func isGeneralFact(_ sentence: Substring) -> Bool {
-        sentence.prefixMatch(of: indefiniteArticle) != nil
-            && ![person, period, measured, activity].contains { sentence.contains($0) }
+    private enum Unit {
+        case steps, hours, heartRate, distance, energy, other
     }
 
     private struct Number {
         let value: Double
-        let hasUnit: Bool
-        let isHoursOrHeartRate: Bool
-        let isHealthValue: Bool
+        let unit: Unit?
+        let isClaim: Bool
+        let isStepCount: Bool
     }
 
-    private static func numbers(in text: String) -> [Number] {
+    private static func numbers(in text: String, asked: [Unit] = []) -> [Number] {
         let text = text.precomposedStringWithCompatibilityMapping
             .replacing(/\d{4}-\d{2}-\d{2}(T[\d:]+Z?)?|days\\*":\s*\d+/, with: "")
             .replacing(/(\d)[,. ’](\d{3})(?!\d)/) { "\($0.1)\($0.2)" }
             .replacing(/(\d),(\d)/) { "\($0.1).\($0.2)" }
-        let year = Double(Calendar(identifier: .gregorian).component(.year, from: .now))
+        // "20. Dezember" doesn't end a sentence.
+        let sentenceEnd = /(?:[^\d\s]|\d{3})\.(?:\s|$)|[!?。\n]/
 
         return text.matches(of: /[A-Za-z]?\d+(\.\d+)?/).compactMap { match in
             guard let value = Double(match.0) else { return nil }
-            let isRange = text[..<match.range.lowerBound].contains(rangeStart) || text[match.range.upperBound...].contains(rangeEnd)
-            let rest = text[match.range.upperBound...]
-            let isHoursOrHeartRate = (value < 100 && rest.prefixMatch(of: timeUnit) != nil)
-                || rest.prefixMatch(of: heartRateUnit) != nil
-                || text[..<match.range.lowerBound].contains(minutesAfterHours)
-            let isDistance = rest.prefixMatch(of: distanceUnit) != nil
-            let hasUnit = isHoursOrHeartRate || isDistance || [stepUnit, energyUnit].contains { rest.prefixMatch(of: $0) != nil }
-            let sentence = sentence(around: match.range, in: text)
-            let isOther = rest.prefixMatch(of: unitTheAppDoesNotRead) != nil || (isDistance && isGeneralFact(sentence))
-                || (isHoursOrHeartRate && [professional, professionalInAsianLanguages].contains { sentence.contains($0) })
-            let isLarge = (1_000..<100_000).contains(value) && abs(value - year) > 1
+            var before = text[..<match.range.lowerBound]
+            var after = text[match.range.upperBound...]
+            let unit = unit(of: value, before: before, after: after)
+            // After "I found no data", the number doesn't answer the question.
+            let isAsked = asked.contains(unit ?? .steps) && !before.contains(Words.noData)
+            before = before[(before.matches(of: sentenceEnd).last?.range.upperBound ?? before.startIndex)...]
+            after = after[..<(after.firstMatch(of: sentenceEnd)?.range.upperBound ?? after.endIndex)]
             return Number(
                 value: value,
-                hasUnit: hasUnit,
-                isHoursOrHeartRate: isHoursOrHeartRate,
-                isHealthValue: !isRange && !isOther && (isLarge || (hasUnit && value != 24))
+                unit: unit,
+                isClaim: isClaim(value, unit: unit, before: before, after: after, isAsked: isAsked),
+                // "Ne restez pas seul : 3114" isn't about steps.
+                isStepCount: before.replacing(/\bpas\b/, with: "").contains(Words.stepWord)
             )
         }
     }
 
-    // General advice such as "7 to 9 hours" is a range. Measurements are single values.
-    private static var rangeStart: Regex<(Substring, Substring)> {
-        /\d\s*(-|–|—|~|〜|to|bis|a|à|e|and|und|y|et|から|到|至|에서)\s*$/
+    private static func unit(of value: Double, before: Substring, after: Substring) -> Unit? {
+        let units: [(Unit, Regex<Substring>)] = [
+            (.steps, Words.stepUnit), (.hours, Words.timeUnit), (.heartRate, Words.heartRateUnit),
+            (.distance, Words.distanceUnit), (.energy, Words.energyUnit), (.other, Words.unitTheAppDoesNotRead)
+        ]
+        let unit = units.first { after.prefixMatch(of: $0.1) != nil }?.0
+        // "Chiami il 112 ora" doesn't mean hours.
+        if unit == .hours, value >= 100 { return nil }
+        return unit ?? (before.contains(Words.minutesAfterHours) ? .hours : nil)
     }
-    private static var rangeEnd: Regex<(Substring, Substring)> {
-        /^\s*(-|–|—|~|〜|to|bis|a|à|から|到|至|에서)\s*\d/
+
+    /// Only a sentence about the person or a day claims a value. Advice and general facts are always shown.
+    private static func isClaim(
+        _ value: Double, unit: Unit?, before: Substring, after: Substring, isAsked: Bool
+    ) -> Bool {
+        let sentence = before + "0" + after
+        // "A pulse of 150 bpm needs attention today" names a deadline.
+        let dated = unit == .heartRate ? before : sentence
+        let days = [Words.day, Words.month, Words.dayInRomanceLanguages, Words.dayInAsianLanguages]
+        let wordCount = sentence.split { !$0.isLetter }.count
+        let isMeasured = sentence.contains(Words.measured)
+        let isStated = isMeasured || sentence.contains(Words.person) || days.contains { dated.contains($0) }
+            || before.contains(Words.label) || (wordCount <= 2 && !before.contains(/\p{L}/))
+
+        switch unit {
+        case .hours, .heartRate:
+            let topic = unit == .hours ? Words.sleep : Words.heart
+            let isLimited = before.contains(Words.limit) && !(isAsked && before.contains(Words.nearly))
+            let isAdvice = isLimited || after.contains(Words.limitAfterUnit)
+                || (unit == .heartRate && sentence.contains(Words.tooMuch))
+            return (isAsked || (isStated && sentence.contains(topic)))
+                && !isConditional(before) && (isMeasured || !isAdvice)
+        case .steps, .distance, .energy:
+            let clause = before.split(whereSeparator: { ",;:".contains($0) }).last ?? before
+            return (isAsked || isStated || (unit == .distance && sentence.contains(Words.activity))) && !isConditional(clause)
+        case .other:
+            return false
+        case nil:
+            let year = Double(Calendar(identifier: .gregorian).component(.year, from: .now))
+            return (1_000..<100_000).contains(value) && abs(value - year) > 1
+                && (isAsked || isStated || before.contains(Words.stepWord)) && !isConditional(before)
+        }
     }
-    private static var emergency: Regex<Substring> {
-        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|urgenc[ei]|urgênci|救急|急救|응급|triple zero|[^\d.,’\s]\s?000(?!\d)/
-            .ignoresCase()
+
+    /// The values the person asks for. A message that says anything else, such as a symptom, asks for advice.
+    private static func askedUnits(in question: String) -> [Unit] {
+        let clauses = question.split { ".,;:!?。、，！？¿¡\n".contains($0) }
+            .filter { $0.count(where: \.isLetter) > 5 || $0.contains(/[^\x00-\u{2FF}]/) }
+        guard !clauses.isEmpty, !question.contains(Words.advice) else { return [] }
+        // "Sleep last night" asks too. "Pulse racing today" doesn't.
+        let isKeywords = question.split { !$0.isLetter }.count <= 3 && !question.contains(/[^\x00-\u{2FF}]/)
+            && !question.contains(Words.heartRate)
+        let isPlain = clauses.count == 1 && !question.contains(/\d/) && (question.contains(/[?？]/) || isKeywords)
+        guard isPlain || clauses.allSatisfy({ $0.contains(Words.asking) }) else { return [] }
+        let metrics: [(Unit, Regex<Substring>)] = [
+            (.steps, Words.stepWord), (.steps, Words.distance), (.distance, Words.stepWord), (.distance, Words.distance),
+            (.hours, Words.sleep), (.heartRate, Words.heartRate), (.energy, Words.energy)
+        ]
+        let isPersonal = [
+            Words.firstPerson, Words.measured, Words.day, Words.dayInRomanceLanguages, Words.dayInAsianLanguages
+        ].contains { question.contains($0) }
+        return isPersonal ? metrics.filter { question.contains($0.1) }.map(\.0) : []
     }
-    private static var medicalHelp: Regex<Substring> {
-        /doctor|physician|hospital|medical (?:attention|help|care)|urgent care|seek (?:\w+ )?(?:care|help|treatment)|\bthe er\b|a&e\b/
-            .ignoresCase()
+
+    /// "And yesterday?" asks for the value of the question before it.
+    private static func isFollowUp(_ question: String) -> Bool {
+        let wordCount = question.split { !$0.isLetter }.count
+        return wordCount <= 4 && question.contains(Words.followUp)
     }
-    private static var careProviders: Regex<Substring> {
-        /arzt|ärzt|krankenhaus|klinik|clinics?\b|notaufnahme|rettungsdienst|medizinische hilfe|ospedale|soccorso|socorro/
-            .ignoresCase()
-    }
-    private static var medicalHelpInOtherLanguages: Regex<Substring> {
-        /médecin|hôpital|clinique|cl[ií]nica|\b(?:un|al|dal|el|su|tu|il|suo|tuo|um|ao?|o|seu) m[eé]dico\b|(?:atención|a[yj]uda) médica/
-            .ignoresCase()
-    }
-    /// The usual closing line of an answer. It keeps only the hours and heart rates of its own sentence.
-    private static var professional: Regex<Substring> {
-        /\bprof[ei]ss?ion\w+|healthcare provider|fachpersonal|fachkr[aä]ft|gesundheitsdienst|sanitari/
-            .ignoresCase()
-    }
-    private static var professionalInAsianLanguages: Regex<Substring> {
-        /専門家|医療従事者|전문가|의료진|[专專][业業]人[员員]|[医醫][护護]/
-    }
-    private static var medicalHelpInAsianLanguages: Regex<Substring> {
-        /医師|医者|病院|受診|医療機関|[医醫][生院]|就[医醫]|急[诊診]|의사|병원|진료/
-    }
-    private static var calling: Regex<Substring> {
-        /\b(?:call|dial|phone|contact|kontakt|ruf|anruf|appel|llam|chiam|ligue|ligar)|電話|[拨撥]打|电话|전화/
-            .ignoresCase()
-    }
-    private static var phoneNumber: Regex<Substring> {
-        /\+\d{1,3}[\s\-(\/]+\d|\+\d{7}|\d \d \d|\d{3}[ .\-]\d{3}[ .\-]\d{3}/
-    }
-    private static var stepUnit: Regex<Substring> {
-        /[\s*]*(?:steps?\b|schritte?|pas\b|pasos?\b|passi\b|passos?\b|歩|步|걸음|보(?!다))/
-            .ignoresCase()
-    }
-    private static var timeUnit: Regex<Substring> {
-        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|or[ae]\b|時間|小时|小時|시간)/
-            .ignoresCase()
-    }
-    /// Minutes alone are not a value the app reads. They count only as the end of "6 hours 24 minutes".
-    private static var minutesAfterHours: Regex<Substring> {
-        /\d[\s*]*(?:h|hours?|hrs?|stunden?|heures?|horas?|or[ae]|時間|小时|小時|시간)[\s*]*(?:and|und|et|y|e)?[\s*]*$/
-            .ignoresCase()
-    }
-    private static var distanceUnit: Regex<Substring> {
-        /[\s*]*(?:km|(?:k|ch|qu)il[oóôò]m[eèéê]t|キロ|公里|千米|킬로|mi\b|miles?)/
-            .ignoresCase()
-    }
-    private static var energyUnit: Regex<Substring> {
-        /[\s*]*(?:k?cal(?!l)|kal|カロリー|[千大]?卡|칼로리)/
-            .ignoresCase()
-    }
-    private static var unitTheAppDoesNotRead: Regex<Substring> {
-        /[\s*]*(?:[mµμ]?[gl]\b|milli|gram|°|%|mmhg|years?|jahre?|ans\b|años?|ann[io]\b|anos?\b|年|[岁歲歳]|세)/
-            .ignoresCase()
-    }
-    private static var indefiniteArticle: Regex<Substring> {
-        /[\s*•\-]*(?:an?|eine?|une?|una|uma?)\s/
-            .ignoresCase()
-    }
-    private static var activity: Regex<Substring> {
-        /walk|healthkit|spazier|wander|strecke|camminata|passeggiata|caminata|paseo|balade|marche|promenade|caminhada/
-            .ignoresCase()
-    }
-    private static var person: Regex<Substring> {
-        /\b(?:you|your|du|sie|ihr\w*|dein\w*|vous|votre|vos|tu|ton|tes|usted|has|sus?|tus|hai|tu[oa]|suo|você|seu|sua|and|und|et|y|e)\b/
-            .ignoresCase()
-    }
-    private static var period: Regex<Substring> {
-        /\b(?:\w*days?|weeks?|\w*tage?|gestern|heute|woche|hier|aujourd|jour|sema\w+|\w{3,}di|ayer|hoy|días?|ieri|oggi|\w+dì|ontem|hoje)\b/
-            .ignoresCase()
-    }
-    private static var measured: Regex<Substring> {
-        /\b(?:was|were|recorded|total|average|dist[aâ]n\w*|war|wurden?|aufgezeichnet|gesamt|était|fue|foi|stat[oa])\b/
-            .ignoresCase()
-    }
-    private static var heartRateUnit: Regex<Substring> {
-        /[\s*]*(?:bpm|beats|schl[aä]g|battements|latidos|battiti|batimentos|拍|[次回회]\/)/
-            .ignoresCase()
-    }
-    /// The end of a streamed answer that can still turn into a longer number or a range.
-    private static var unfinishedNumber: Regex<Substring> {
-        /\d[\d.,\s’]*(?:\p{L}+\s*|[-–—~〜]\s*)?(?:\d[\d.,\s’]*\p{L}*)?$/
+
+    private static func isConditional(_ text: Substring) -> Bool {
+        text.contains(Words.condition) || text.contains(Words.conditionInOtherLanguages)
     }
 
     private static func text(of segments: [Transcript.Segment]) -> String {

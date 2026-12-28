@@ -47,16 +47,21 @@ nonisolated enum HealthDay: Equatable {
         }
     }
 
-    /// Corrects the day the model passes when the person's own words name another one: "yesterday" for the day before
-    /// yesterday, and "this week" for a weekday or last week.
+    /// Corrects the day the model passes when the person's own words name another one: exactly one weekday, the day before
+    /// yesterday, or last week.
     static func words(_ words: String, askedIn question: String) -> String {
         let question = question.lowercased()
         let passed = words.lowercased()
 
+        let namesLastWeek = lastWeekInQuestions.contains(where: question.contains)
+        let weekdays = weekdaysInQuestions.filter { question.contains($0.pattern) }
+        if weekdays.count == 1, !passed.contains(weekdays[0].name.lowercased()), !passed.contains(/\d/),
+           !(namesLastWeek && passed == "last week"),
+           ![average, thisWeek, since, fromWeekday, otherDay].contains(where: question.contains) {
+            return weekdays[0].name
+        }
         if HealthDay(passed) == .lastSevenDays {
-            let weekdays = weekdaysInQuestions.filter { question.contains($0.pattern) }
-            if weekdays.count == 1, ![average, thisWeek, since, fromWeekday].contains(where: question.contains) { return weekdays[0].name }
-            return lastWeekInQuestions.contains(where: question.contains) ? "last week" : words
+            return namesLastWeek ? "last week" : words
         }
         guard passed == "yesterday" || passed == "last night" else { return words }
         let otherWords = dayBeforeYesterdayInQuestions.reduce(question) { $0.replacing($1, with: "") }
@@ -96,6 +101,18 @@ nonisolated enum HealthDay: Equatable {
     }
     private static var fromWeekday: Regex<Substring> {
         /\b(?:from (?:last )?(?:mon|tues|wednes|thurs|fri|satur|sun)day|ab \w+(?:tag|woch)\b|dal?(?:la)? (?:\w+dì\b|sabato|domenica))/
+    }
+    /// Words that name a second day or a range next to a weekday. "Freitag morgen" and "por la mañana" are the morning of a
+    /// day, not tomorrow.
+    private static var otherDay: Regex<Substring> {
+        #/
+        \b(?:today | yesterday | last\snight | this\s(?:morning | afternoon | evening) | tonight | tomorrow | between | until
+        | weekend | heute | gestern | letzte\snacht | zwischen | bis | aujourd | hier | cette\snuit | nuit\sdernière
+        | ce\s(?:matin | soir) | demain | entre | hoy | ayer | anoche | noche\spasada | esta\s(?:mañana | tarde | noche | manhã | noite)
+        | oggi | ieri | stanotte | notte\sscorsa | stamattina | stasera | domani | hoje | ontem | noite\spassada | amanhã)\b
+        | (?:^ | (?:[^gh] | ich)\s)morgen\b | (?:^ | [^a]\s)mañana\b
+        | 今[日天朝夜晩晚早] | 昨 | 明[日天] | まで | [一二三四五六日天]到 | 오늘 | 어제 | 어젯밤 | 지난밤 | 간밤 | 내일 | 까지
+        /#
     }
     private static var weekdaysInQuestions: [(name: String, pattern: Regex<Substring>)] {
         [
