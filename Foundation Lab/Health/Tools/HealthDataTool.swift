@@ -168,8 +168,13 @@ private extension HealthDataTool {
             await fetchPastDay(date, dataType: arguments.dataType, healthManager: healthManager)
         case .today, .lastSevenDays:
             await fetchWeeklyData(healthManager: healthManager)
-        case .unreadable:
-            createUnreadablePeriodOutput(period: arguments.day ?? "")
+        case .unreadablePeriod:
+            createUnreadableDayOutput(
+                day: arguments.day ?? "",
+                message: "cannot be read. Only single days and the last 7 days can be read."
+            )
+        case .notUnderstood:
+            createUnreadableDayOutput(day: arguments.day ?? "", message: "was not understood as a day in the past.")
         }
     }
 
@@ -208,11 +213,11 @@ private extension HealthDataTool {
         ])
     }
 
-    private func createUnreadablePeriodOutput(period: String) -> GeneratedContent {
+    private func createUnreadableDayOutput(day: String, message: String) -> GeneratedContent {
         GeneratedContent(properties: [
             "status": "unavailable",
-            "day": period,
-            "message": "Health data for '\(period)' cannot be read. Only single days and the last 7 days can be read."
+            "day": day,
+            "message": "'\(day)' \(message)"
         ])
     }
 
@@ -294,20 +299,28 @@ private extension HealthDataTool {
             ])
         }
 
-        let recentValues = await healthManager.fetchWeeklyData()[type]?.compactMap(\.value) ?? []
-        let average = recentValues.isEmpty ? nil : recentValues.reduce(0, +) / Double(recentValues.count)
-
-        return GeneratedContent(properties: [
-            "status": "success",
-            "metric": type.rawValue,
-            "value": value,
-            "unit": type.defaultUnit,
-            "icon": type.icon,
-            "goal": "unknown",
-            "averageOfLast7Days": average.map { formatValue($0, for: type) } ?? "unavailable",
-            "timestamp": updatedAt,
-            "message": "\(type.rawValue): \(formatValue(value, for: type))"
-        ])
+        var properties: [(String, any ConvertibleToGeneratedContent)] = [
+            ("status", "success"),
+            ("metric", type.rawValue),
+            ("value", value),
+            ("unit", type.defaultUnit),
+            ("icon", type.icon),
+            ("goal", "unknown"),
+            ("timestamp", updatedAt),
+            ("message", "\(type.rawValue): \(formatValue(value, for: type))")
+        ]
+        if type == .sleep {
+            let day = Date.ISO8601FormatStyle(timeZone: .current).year().month().day()
+            properties.append(("nightEndedOn", (lastUpdated ?? .now).formatted(day)))
+        }
+        if [.steps, .activeEnergy, .sleep].contains(type) {
+            let recentValues = await healthManager.fetchWeeklyData()[type]?.compactMap(\.value) ?? []
+            if !recentValues.isEmpty {
+                let average = recentValues.reduce(0, +) / Double(recentValues.count)
+                properties.append(("averageOfLast7Days", formatValue(average, for: type)))
+            }
+        }
+        return GeneratedContent(properties: properties) { first, _ in first }
     }
 
     nonisolated private func formatValue(_ value: Double, for type: MetricType) -> String {
