@@ -68,6 +68,7 @@ struct HealthAnswerCheckTests {
     @Test(arguments: HealthAnswerExamples.inventedAfterQuestion)
     func findsAnInventedValueTheQuestionAsksFor(row: [String]) {
         #expect(isFlagged([prompt(row[0]), answer(row[1])]))
+        #expect(isFlagged([prompt(row[0] + HealthAnswerCheck.readFirstNote), answer(row[1])]))
     }
 
     @Test(arguments: HealthAnswerExamples.inventedAfterFollowUp)

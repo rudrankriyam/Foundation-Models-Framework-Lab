@@ -10,6 +10,9 @@ import FoundationModels
 nonisolated enum HealthAnswerCheck {
     private typealias Words = HealthAnswerWords
 
+    /// Added to a message that is asked again. The chat doesn't show it.
+    static let readFirstNote = "\n\nCall fetchHealthData before you answer."
+
     /// The values in successful tool results and in messages from the person.
     static func knownValues(in entries: some Sequence<Transcript.Entry>) -> Set<Double> {
         entries.reduce(into: []) { known, entry in
@@ -37,7 +40,7 @@ nonisolated enum HealthAnswerCheck {
             answer = answer.replacing(Words.unfinishedNumber, with: "")
         }
         let questions = transcript[...start].compactMap { if case .prompt(let prompt) = $0 { text(of: prompt.segments) } else { nil } }
-        let question = questions.last { !isFollowUp($0) } ?? ""
+        let question = questions.map { $0.replacing(readFirstNote, with: "") }.last { !isFollowUp($0) } ?? ""
         return statesUnknownValue(answer, to: question, known: known.union(knownValues(in: turn))) ? last.id : nil
     }
 

@@ -82,9 +82,6 @@ final class HealthChatViewModel {
     private let languageModel = SystemLanguageModel.default
     private let conversationEngine: FoundationModelConversationEngine
 
-    /// Added to a message that is asked again. The chat doesn't show it.
-    static let readFirstNote = "\n\nCall fetchHealthData before you answer."
-
     private var unreadAnswerIDs: Set<String> = []
     private var knownValues: Set<Double> = []
 
@@ -175,7 +172,7 @@ final class HealthChatViewModel {
         do {
             _ = try await conversationEngine.sendStreamingMessage(content)
             if removeUnreadAnswer() {
-                _ = try await conversationEngine.sendStreamingMessage(content + Self.readFirstNote)
+                _ = try await conversationEngine.sendStreamingMessage(content + HealthAnswerCheck.readFirstNote)
                 if removeUnreadAnswer() {
                     presentError(
                         Self.withHelpLine(
