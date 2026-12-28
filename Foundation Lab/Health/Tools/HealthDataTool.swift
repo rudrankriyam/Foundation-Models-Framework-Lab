@@ -11,19 +11,43 @@ import FoundationModelsKit
 import SwiftData
 import SwiftUI
 
+/// The message being answered, so that the tool can check the day the model passes.
+@MainActor
+final class HealthQuestion {
+    var text = "" {
+        didSet { hasAskedForDay = false }
+    }
+    private var hasAskedForDay = false
+
+    func shouldAskForDayAgain() -> Bool {
+        defer { hasAskedForDay = true }
+        return !hasAskedForDay
+    }
+}
+
 struct HealthDataTool: Tool {
     let name = "fetchHealthData"
     let description = "Read authorized HealthKit measurements for today, this week, or a specific metric"
+
+    let question: HealthQuestion
 
     @Generable
     struct Arguments: RuntimeCompatibleGenerable {
         @Guide(
             description: """
             The type of health data to fetch: 'today', 'weekly', or specific metric like 'steps', 'heartRate',
-            'sleep', 'activeEnergy', 'distance'
+            'sleep', 'activeEnergy' (calories burned), 'distance'
             """
         )
         var dataType: String
+
+        @Guide(
+            description: """
+            The day or period the user asks about, in English: 'today', 'yesterday', 'this week', or their own words,
+            such as 'Friday', 'December 20' or 'last month'. Defaults to 'today'.
+            """
+        )
+        var day: String?
 
         @Guide(description: "Whether to refresh from HealthKit (true) or reuse values from the last refresh (false). Defaults to false.")
         var refreshFromHealthKit: Bool?
@@ -37,6 +61,14 @@ struct HealthDataTool: Tool {
         }
 
         let healthManager = await MainActor.run { HealthDataManager.shared }
+
+        let passedWords = (arguments.day ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let dayWords = HealthDay.words(passedWords, askedIn: await question.text)
+        let day = dataType.lowercased() == "sleep" ? HealthDay(night: dayWords) : HealthDay(dayWords)
+        guard day == .today else {
+            return await fetchOtherDay(day, words: dayWords, passedWords: passedWords, dataType: dataType)
+        }
+
         let hasValuesForToday = await healthManager.hasValuesForToday
         let refreshFlag = arguments.refreshFromHealthKit == true || !hasValuesForToday
 
@@ -142,6 +174,96 @@ private extension HealthDataTool {
         ])
     }
 
+    private func fetchOtherDay(
+        _ day: HealthDay,
+        words: String,
+        passedWords: String,
+        dataType: String
+    ) async -> GeneratedContent {
+        let isCorrected = words != passedWords
+        // Answers name the day of the model's own call, so a wrong "yesterday" has to be called again.
+        if isCorrected, words.hasSuffix(" before last") || words.hasSuffix(" yesterday"), await question.shouldAskForDayAgain() {
+            return createUnreadableDayOutput(
+                day: passedWords,
+                message: "The user asked about \(words). Call fetchHealthData again with day '\(words)'."
+            )
+        }
+
+        let healthManager = await MainActor.run { HealthDataManager.shared }
+        return switch day {
+        case .past(let date):
+            await fetchPastDay(
+                date,
+                name: isCorrected && words.contains(" ") ? words : nil,
+                dataType: dataType,
+                healthManager: healthManager
+            )
+        case .lastSevenDays where ["heartrate", "distance"].contains(dataType.lowercased()):
+            createUnreadableDayOutput(
+                day: words,
+                message: "Weekly values exist only for steps, active energy and sleep."
+            )
+        case .today, .lastSevenDays:
+            await fetchWeeklyData(healthManager: healthManager)
+        case .unreadablePeriod:
+            createUnreadableDayOutput(
+                day: words,
+                message: "'\(words)' cannot be read. Only single days and the last 7 days can be read."
+            )
+        case .notUnderstood:
+            createUnreadableDayOutput(day: words, message: "'\(words)' was not understood as a day in the past.")
+        }
+    }
+
+    private func fetchPastDay(
+        _ date: Date,
+        name: String?,
+        dataType: String,
+        healthManager: HealthDataManager
+    ) async -> GeneratedContent {
+        let metrics: DailyHealthMetrics
+        do {
+            metrics = try await healthManager.fetchMetrics(on: date)
+        } catch {
+            return createErrorOutput(error: error.localizedDescription)
+        }
+
+        let values: [(type: MetricType, value: Double?)] = [
+            (.steps, metrics.steps),
+            (.activeEnergy, metrics.activeEnergy),
+            (.distance, metrics.distance),
+            (.heartRate, metrics.heartRate),
+            (.sleep, metrics.sleep)
+        ]
+        let requested = values.filter {
+            $0.type.rawValue.replacing(" ", with: "").lowercased() == dataType.lowercased()
+        }
+        // Without its night, the sleep value of a whole day is later repeated as last night's.
+        let answered = requested.isEmpty ? values.filter { $0.type != .sleep } : requested
+        let results = answered.map { type, value in
+            "\(type.rawValue): \(value.map { formatValue($0, for: type) } ?? "no readable measurement")"
+        }
+
+        return GeneratedContent(properties: [
+            "status": answered.contains { $0.value != nil } ? "success" : "unavailable",
+            "day": [name, dayInWords(date)].compactMap { $0 }.joined(separator: ", "),
+            "goal": "unknown",
+            "message": results.joined(separator: ", ")
+        ])
+    }
+
+    private func createUnreadableDayOutput(day: String, message: String) -> GeneratedContent {
+        GeneratedContent(properties: [
+            "status": "unavailable",
+            "day": day,
+            "message": message
+        ])
+    }
+
+    nonisolated private func dayInWords(_ date: Date) -> String {
+        date.formatted(.dateTime.weekday(.wide).month(.wide).day().year().locale(Locale(identifier: "en_US")))
+    }
+
     private func fetchWeeklyData(healthManager: HealthDataManager) async -> GeneratedContent {
         let weeklyData = await healthManager.fetchWeeklyData()
 
@@ -216,15 +338,26 @@ private extension HealthDataTool {
             ])
         }
 
-        return GeneratedContent(properties: [
-            "status": "success",
-            "metric": type.rawValue,
-            "value": value,
-            "unit": type.defaultUnit,
-            "icon": type.icon,
-            "timestamp": updatedAt,
-            "message": "\(type.rawValue): \(formatValue(value, for: type))"
-        ])
+        var properties: [(String, any ConvertibleToGeneratedContent)] = [
+            ("status", "success"),
+            ("metric", type.rawValue),
+            ("value", value),
+            ("unit", type.defaultUnit),
+            ("icon", type.icon),
+            ("goal", "unknown")
+        ]
+        if [.steps, .activeEnergy, .sleep].contains(type) {
+            let recentValues = await healthManager.fetchWeeklyData()[type]?.compactMap(\.value) ?? []
+            if !recentValues.isEmpty {
+                let average = recentValues.reduce(0, +) / Double(recentValues.count)
+                properties.append(("averageOfLast7Days", formatValue(average, for: type)))
+            }
+        }
+        properties += [
+            ("timestamp", updatedAt),
+            ("message", "\(type.rawValue): \(formatValue(value, for: type))")
+        ]
+        return GeneratedContent(properties: properties) { first, _ in first }
     }
 
     nonisolated private func formatValue(_ value: Double, for type: MetricType) -> String {

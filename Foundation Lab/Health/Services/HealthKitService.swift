@@ -61,18 +61,19 @@ actor HealthKitService {
         isAuthorized = true
     }
 
-    func fetchAllTodayMetrics() async throws -> TodayHealthMetrics {
+    func fetchMetrics(on day: Date) async throws -> DailyHealthMetrics {
         let calendar = Calendar.current
-        let startOfDay = calendar.startOfDay(for: Date())
-        let endOfDay = Date()
+        let startOfDay = calendar.startOfDay(for: day)
+        let nextDay = calendar.date(byAdding: .day, value: 1, to: startOfDay) ?? .now
+        let endOfDay = min(nextDay, .now)
 
         async let steps = fetchSteps(from: startOfDay, to: endOfDay)
         async let activeEnergy = fetchActiveEnergy(from: startOfDay, to: endOfDay)
         async let distance = fetchDistance(from: startOfDay, to: endOfDay)
         async let heartRate = fetchLatestHeartRate(from: startOfDay, to: endOfDay)
-        async let sleep = fetchLastNightSleep()
+        async let sleep = fetchSleepHours(forNightEndingOn: day)
 
-        return try await TodayHealthMetrics(
+        return try await DailyHealthMetrics(
             steps: steps,
             activeEnergy: activeEnergy,
             distance: distance,
@@ -153,10 +154,6 @@ actor HealthKitService {
         }
 
         return nil
-    }
-
-    func fetchLastNightSleep() async throws -> Double? {
-        try await fetchSleepHours(forNightEndingOn: Date())
     }
 
     private func fetchQuantityData(
@@ -311,7 +308,7 @@ actor HealthKitService {
 
 // MARK: - Supporting Types
 
-struct TodayHealthMetrics {
+struct DailyHealthMetrics {
     let steps: Double?
     let activeEnergy: Double?
     let distance: Double?

@@ -161,8 +161,9 @@ struct HealthChatView: View {
     }
 
     private var transcriptDisplayEntries: [(id: String, entry: Transcript.Entry)] {
-        viewModel.session.transcript.enumerated().map { index, entry in
-            ("\(index)-\(entry.id)", entry)
+        let hiddenAnswerIDs = viewModel.hiddenAnswerIDs
+        return viewModel.session.transcript.enumerated().compactMap { index, entry in
+            hiddenAnswerIDs.contains(entry.id) ? nil : ("\(index)-\(entry.id)", entry)
         }
     }
 
@@ -185,7 +186,7 @@ struct HealthTranscriptEntryView: View {
         case .prompt(let prompt):
             if let text = extractText(from: prompt.segments), !text.isEmpty {
                 HealthMessageBubbleView(
-                    content: text,
+                    content: text.replacing(HealthChatViewModel.readFirstNote, with: ""),
                     isFromUser: true
                 )
             }

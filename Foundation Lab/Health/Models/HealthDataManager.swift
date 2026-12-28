@@ -68,7 +68,7 @@ final class HealthDataManager {
         let read = startedReads
         let fetchDate = Date()
         let startOfDay = Calendar.current.startOfDay(for: fetchDate)
-        let metrics = try await healthKitService.fetchAllTodayMetrics()
+        let metrics = try await healthKitService.fetchMetrics(on: fetchDate)
         guard read > newestFinishedRead else { return }
         newestFinishedRead = read
 
@@ -79,6 +79,15 @@ final class HealthDataManager {
         lastNightSleep = metrics.sleep
         lastUpdated = fetchDate
         startOfMeasuredDay = startOfDay
+    }
+
+    // MARK: - Fetch Other Days
+
+    func fetchMetrics(on day: Date) async throws -> DailyHealthMetrics {
+        guard isAuthorized else {
+            throw HealthDataManagerError.notAuthorized
+        }
+        return try await healthKitService.fetchMetrics(on: day)
     }
 
     // MARK: - Fetch Weekly Data

@@ -2753,6 +2753,70 @@
         }
       }
     },
+    "The answer contained health values that weren’t read from your data. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Antwort enthielt Gesundheitswerte, die nicht aus Ihren Daten gelesen wurden. Versuchen Sie es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The answer contained health values that weren’t read from your data. Try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La respuesta contenía valores de salud que no se leyeron de sus datos. Inténtelo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse contenait des valeurs de santé qui n’ont pas été lues dans vos données. Réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La risposta conteneva valori sulla salute non letti dai tuoi dati. Riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回答に、あなたのデータから読み取られていない健康の数値が含まれていました。もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답변에 사용자의 데이터에서 읽지 않은 건강 수치가 포함되어 있었습니다. 다시 시도해 주세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A resposta continha valores de saúde que não foram lidos dos seus dados. Tente novamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回答中包含并非从您的数据中读取的健康数值。请重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回答中包含並非從您的資料讀取的健康數值。請再試一次。"
+          }
+        }
+      }
+    },
     "The app chooses the stage and model. DynamicProfile re-evaluates before each request, while LanguageModelSession keeps one transcript. The tool reads labeled sample text; it does not inspect this repository, GitHub, or a real build." : {
       "localizations" : {
         "de" : {
