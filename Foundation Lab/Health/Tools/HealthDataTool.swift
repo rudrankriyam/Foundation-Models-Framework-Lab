@@ -203,6 +203,7 @@ private extension HealthDataTool {
         return GeneratedContent(properties: [
             "status": answered.contains { $0.value != nil } ? "success" : "unavailable",
             "day": dayInWords(date),
+            "goal": "unknown",
             "message": results.joined(separator: ", ")
         ])
     }
@@ -294,9 +295,7 @@ private extension HealthDataTool {
         }
 
         let recentValues = await healthManager.fetchWeeklyData()[type]?.compactMap(\.value) ?? []
-        let average = recentValues.isEmpty ? "" : """
-            . Average of the last 7 days: \(formatValue(recentValues.reduce(0, +) / Double(recentValues.count), for: type))
-            """
+        let average = recentValues.isEmpty ? nil : recentValues.reduce(0, +) / Double(recentValues.count)
 
         return GeneratedContent(properties: [
             "status": "success",
@@ -304,8 +303,10 @@ private extension HealthDataTool {
             "value": value,
             "unit": type.defaultUnit,
             "icon": type.icon,
+            "goal": "unknown",
+            "averageOfLast7Days": average.map { formatValue($0, for: type) } ?? "unavailable",
             "timestamp": updatedAt,
-            "message": "\(type.rawValue) \(type == .sleep ? "last night" : "today"): \(formatValue(value, for: type))\(average)"
+            "message": "\(type.rawValue): \(formatValue(value, for: type))"
         ])
     }
 
