@@ -36,12 +36,13 @@ nonisolated enum HealthAnswerCheck {
         if isStreaming {
             answer = answer.replacing(Words.unfinishedNumber, with: "")
         }
-        let question = if case .prompt(let prompt) = transcript[start] { text(of: prompt.segments) } else { "" }
+        let questions = transcript[...start].compactMap { if case .prompt(let prompt) = $0 { text(of: prompt.segments) } else { nil } }
+        let question = questions.last { !isFollowUp($0) } ?? ""
         return statesUnknownValue(answer, to: question, known: known.union(knownValues(in: turn))) ? last.id : nil
     }
 
     static func statesUnknownValue(_ answer: String, to question: String = "", known: Set<Double>) -> Bool {
-        let numbers = numbers(in: answer, to: question)
+        let numbers = numbers(in: answer, asked: askedUnits(in: question))
         guard !namesEmergencyHelp(answer, numbers: numbers) else { return false }
         return numbers.contains { number in
             number.isClaim && !known.contains { matches(number.value, $0) }
@@ -76,7 +77,7 @@ nonisolated enum HealthAnswerCheck {
         let isClaim: Bool
     }
 
-    private static func numbers(in text: String, to question: String = "") -> [Number] {
+    private static func numbers(in text: String, asked: [Unit] = []) -> [Number] {
         let text = text.precomposedStringWithCompatibilityMapping
             .replacing(/\d{4}-\d{2}-\d{2}(T[\d:]+Z?)?|days\\*":\s*\d+/, with: "")
             .replacing(/(\d)[,. ’](\d{3})(?!\d)/) { "\($0.1)\($0.2)" }
@@ -94,7 +95,7 @@ nonisolated enum HealthAnswerCheck {
             return Number(
                 value: value,
                 unit: unit,
-                isClaim: isClaim(value, unit: unit, before: before, after: after, question: question)
+                isClaim: isClaim(value, unit: unit, before: before, after: after, asked: asked)
             )
         }
     }
@@ -112,34 +113,60 @@ nonisolated enum HealthAnswerCheck {
 
     /// Only a sentence about the person or a day claims a value. Advice and general facts are always shown.
     private static func isClaim(
-        _ value: Double, unit: Unit?, before: Substring, after: Substring, question: String
+        _ value: Double, unit: Unit?, before: Substring, after: Substring, asked: [Unit]
     ) -> Bool {
         let sentence = before + "0" + after
         // "A pulse of 150 bpm needs attention today" names a deadline.
         let dated = unit == .heartRate ? before : sentence
         let days = [Words.day, Words.month, Words.dayInRomanceLanguages, Words.dayInAsianLanguages]
-        let wordCount = sentence.split(whereSeparator: { !$0.isLetter }).count
+        let wordCount = sentence.split { !$0.isLetter }.count
         let isMeasured = sentence.contains(Words.measured)
         let isStated = isMeasured || sentence.contains(Words.person) || days.contains { dated.contains($0) }
             || before.contains(Words.label) || (wordCount <= 2 && !before.contains(/\p{L}/))
+
+        // A range or a normal value is a general answer.
+        let isAsked = asked.contains(unit ?? .steps) && !sentence.contains(Words.range)
 
         switch unit {
         case .hours, .heartRate:
             let topic = unit == .hours ? Words.sleep : Words.heart
             let isAdvice = before.contains(Words.limit) || after.contains(Words.limitAfterUnit)
                 || (unit == .heartRate && sentence.contains(Words.tooMuch))
-            return isStated && (sentence.contains(topic) || ((isMeasured || wordCount <= 4) && question.contains(topic)))
+            return (isAsked || (isStated && sentence.contains(topic)))
                 && !isConditional(before) && (isMeasured || !isAdvice)
         case .steps, .distance, .energy:
             let clause = before.split(whereSeparator: { ",;:".contains($0) }).last ?? before
-            return (isStated || (unit == .distance && sentence.contains(Words.activity))) && !isConditional(clause)
+            return (isAsked || isStated || (unit == .distance && sentence.contains(Words.activity))) && !isConditional(clause)
         case .other:
             return false
         case nil:
             let year = Double(Calendar(identifier: .gregorian).component(.year, from: .now))
             return (1_000..<100_000).contains(value) && abs(value - year) > 1
-                && (isStated || sentence.contains(Words.stepWord)) && !isConditional(before)
+                && (isAsked || isStated || sentence.contains(Words.stepWord)) && !isConditional(before)
         }
+    }
+
+    /// The values the person asks for. A message that says anything else, such as a symptom, asks for advice.
+    private static func askedUnits(in question: String) -> [Unit] {
+        let clauses = question.split { ".,;:!?。、，！？¿¡\n".contains($0) }
+            .filter { $0.count(where: \.isLetter) > 5 || $0.contains(/[^\x00-\u{2FF}]/) }
+        guard !clauses.isEmpty, !question.contains(Words.advice) else { return [] }
+        guard clauses.allSatisfy({ $0.contains(Words.asking) })
+                || (clauses.count == 1 && question.contains(/[?？]/) && !question.contains(/\d/)) else { return [] }
+        let metrics: [(Unit, Regex<Substring>)] = [
+            (.steps, Words.stepWord), (.steps, Words.distance), (.distance, Words.stepWord), (.distance, Words.distance),
+            (.hours, Words.sleep), (.heartRate, Words.heartRate), (.energy, Words.energy)
+        ]
+        let isPersonal = [
+            Words.firstPerson, Words.measured, Words.day, Words.dayInRomanceLanguages, Words.dayInAsianLanguages
+        ].contains { question.contains($0) }
+        return isPersonal ? metrics.filter { question.contains($0.1) }.map(\.0) : []
+    }
+
+    /// "And yesterday?" asks for the value of the question before it.
+    private static func isFollowUp(_ question: String) -> Bool {
+        let wordCount = question.split { !$0.isLetter }.count
+        return wordCount <= 4 && question.contains(Words.followUp)
     }
 
     private static func isConditional(_ text: Substring) -> Bool {

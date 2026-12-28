@@ -25,7 +25,7 @@ nonisolated enum HealthAnswerWords {
     }
 
     static var timeUnit: Regex<Substring> {
-        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|or[ae]\b|時間|[个個]?小[时時]|시간)/
+        /[\s*]*(?:h(?!\p{L})|std\b|hours?|hrs?|stunden?|heures?|horas?|or[ae]\b|時間|[个個]?小[时時]|시간)/
             .ignoresCase()
     }
 
@@ -59,6 +59,48 @@ nonisolated enum HealthAnswerWords {
             .ignoresCase()
     }
 
+    static var firstPerson: Regex<Substring> {
+        /\b(?:i|my|ich|mein\w*|je|j['’]ai|mon|ma|mes|mi|mis|ho|mi[oa]|eu|meu|minha)\b|我|私|내|제/
+            .ignoresCase()
+    }
+
+    static var asking: Regex<Substring> {
+        #/
+        \b(?:how\s(?:many | much | long | far | high | fast | did | is | was) | what(?:['’]s | \sis | \swas)\s(?:my | the) | show
+        | did\si\ssleep | (?:tell | give)\sme | kannst\sdu | können\ssie | qu[eé]\sdistan
+        | wie\s(?:viel | lange | weit | hoch | schnell | war | ist | habe) | zeig | combien | quel | montre | cu[aá]nt | cu[aá]l
+        | muestra | quant | qual | mostra)
+        | は\s*$ | 何 | いくつ | いくら | どのくらい | どれくらい | 教えて | 多少 | 多久 | 多[长長远遠] | [几幾] | 몇 | 얼마 | 알려
+        /#
+            .ignoresCase()
+    }
+
+    /// "How long should I sleep?" doesn't ask for a value of the person.
+    static var advice: Regex<Substring> {
+        #/
+        \b(?:(?:can | could)(?!\syou) | what\sto | should | must | need | kann | darf | soll\w* | muss | brauche | puis | peux
+        | dois | devrais | faut | puedo | debo | deber[ií]a | necesito | posso | devo | dovrei | preciso)\b
+        | べき | 必要 | 应该 | 應該 | 可以 | 需要 | 해야 | 필요
+        | \b(?:why | warum | pourquoi | por\sque | por\squé | perch[eé] | danger | gef[aä]hr | grave | peligro | pericol | perig)
+        | なぜ | 为什么 | 為什麼 | 왜 | 危 | 위험
+        /#
+            .ignoresCase()
+    }
+
+    static var range: Regex<Substring> {
+        /\d\s?(?:to|bis|à|a|e|and|und|et|y|-|–|~|〜|から|到|至)\s?\d|normal|typi[ck]|正常|一般/
+            .ignoresCase()
+    }
+
+    static var followUp: Regex<Substring> {
+        #/
+        ^[\s¿¡]*(?:(?:and | und | et | y | e | what\sabout | how\sabout | was\sist\smit)\s | では | じゃあ | [那그])
+        | ^\p{L}{2,5}[?？]
+        | ^(?:yesterday | today | last\snight | gestern | heute | aujourd['’]hui | \p{L}+day)[\s?]*$
+        /#
+            .ignoresCase()
+    }
+
     static var day: Regex<Substring> {
         #/
         \b(?:yester | to | mon | tues | wednes | thurs | fri | satur | sun)day
@@ -86,8 +128,8 @@ nonisolated enum HealthAnswerWords {
 
     static var dayInAsianLanguages: Regex<Substring> {
         #/
-        今日 | 昨 | 曜日 | [先今]週 | 今天 | 前天 | [这這上本][周週] | (?:星期 | 周 | 週 | 禮拜 | 礼拜)[一二三四五六日天]
-        | [0-9]+月 | [0-9]+월 | 오늘 | 어제 | 어젯밤 | 그저께 | 그제 | 요일 | 이번\s주 | 지난주
+        今日 | 今の | 昨 | 曜日 | [先今]週 | 今天 | 前天 | [这這上本][周週] | (?:星期 | 周 | 週 | 禮拜 | 礼拜)[一二三四五六日天]
+        | [0-9]+月 | [0-9]+월 | 오늘 | 어제 | 어젯밤 | 지난밤 | 그저께 | 그제 | 요일 | 이번\s주 | 지난주
         /#
     }
 
@@ -120,8 +162,8 @@ nonisolated enum HealthAnswerWords {
 
     static var conditionInOtherLanguages: Regex<Substring> {
         #/
-        \b(?:si | quand | cuando | se | quando | chaque | cada | ogni | soll\w* | devriez | debe\w* | dovrebbe | deve)\b
-        | もし | 如果 | 若 | 应该 | 應該 | 만약
+        \b(?:si | quand | cuando | se | quando | chaque | cada | ogni | soll\w* | devriez | debe\w* | dovrebbe | deve
+        | erwachsene | adultes | adultos | adulti)\b | 大人 | 成人 | 성인 | もし | 如果 | 若 | 应该 | 應該 | 만약
         /#
             .ignoresCase()
     }
@@ -156,14 +198,32 @@ nonisolated enum HealthAnswerWords {
 
     static var heart: Regex<Substring> {
         #/
-        heart | pulse | herz | puls | cœur | coeur | card[ií]a | pouls | coraz[oó]n | cuore | coração | polso | 心 | 脈 | 脉
-        | 심박 | 맥박
+        heart | pulse | herz | puls | cœur | coeur | card[ií]a | pouls | coraz[oó]n | cuore | coração | polso | battit | batiment
+        | 心 | 脈 | 脉 | 심박 | 맥박
         /#
+            .ignoresCase()
+    }
+
+    static var heartRate: Regex<Substring> {
+        /heart ?rate|pulse|puls\b|pouls|pulso|polso|card[ií]a|battit|batiment|心拍|心率|脈|脉|심박|맥박/
             .ignoresCase()
     }
 
     static var stepWord: Regex<Substring> {
         /\bsteps?\b|schritt|\bpas\b|\bpaso|\bpass[io]|歩|步|걸음/
+            .ignoresCase()
+    }
+
+    static var distance: Regex<Substring> {
+        #/
+        \bfar\b|\bwalk|weit|strecke|distan|kil[oóôò]m|\bkm\b|\bmiles\b|chilom|quil[oô]m|loin|lejos|lontano|strada
+        |歩[いき]|걸었|キロ|距|公里|多[远遠]|거리|멀리
+        /#
+            .ignoresCase()
+    }
+
+    static var energy: Regex<Substring> {
+        /calor|kalor|energ|énerg|カロリー|卡|[热熱]量|칼로리/
             .ignoresCase()
     }
 

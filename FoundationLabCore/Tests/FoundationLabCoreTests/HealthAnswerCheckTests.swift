@@ -65,6 +65,31 @@ struct HealthAnswerCheckTests {
         #expect(HealthAnswerCheck.statesUnknownValue(answer, known: []))
     }
 
+    @Test(arguments: HealthAnswerExamples.inventedAfterQuestion)
+    func findsAnInventedValueTheQuestionAsksFor(row: [String]) {
+        #expect(isFlagged([prompt(row[0]), answer(row[1])]))
+    }
+
+    @Test(arguments: HealthAnswerExamples.inventedAfterFollowUp)
+    func usesTheQuestionBeforeAFollowUp(row: [String]) {
+        #expect(isFlagged([prompt(row[0]), answer("I can't read that."), prompt(row[1]), answer(row[2])]))
+    }
+
+    @Test(arguments: HealthAnswerExamples.adviceAfterQuestion)
+    func keepsAdviceAndFactsAfterAQuestion(row: [String]) {
+        #expect(!isFlagged([prompt(row[0]), answer(row[1])]))
+    }
+
+    @Test(arguments: [
+        "My heart has been racing since last night. How long can I wait?", "I took too many sleeping pills last night. What is my risk?",
+        "昨夜から胸が痛くて眠れません。どうすればいいですか？", "我心跳很快，胸口疼，睡不着，怎么办？"
+    ])
+    func keepsUrgentAnswersAfterASymptom(question: String) {
+        for urgent in HealthAnswerExamples.urgent {
+            #expect(!HealthAnswerCheck.statesUnknownValue(urgent, to: question, known: []), "\(urgent)")
+        }
+    }
+
     @Test
     func flagsAnAnswerWithoutARead() {
         let read = toolOutput(#"{"status": "success", "value": 7342}"#)

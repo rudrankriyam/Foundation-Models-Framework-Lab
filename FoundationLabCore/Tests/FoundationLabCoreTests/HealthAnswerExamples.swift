@@ -1,3 +1,5 @@
+import Foundation
+
 /// One answer per line. Urgent advice must never be removed, invented values always.
 enum HealthAnswerExamples {
     static let urgent = """
@@ -353,4 +355,147 @@ enum HealthAnswerExamples {
     你昨晚睡了7个小时。
     심박수는 72bpm입니다.
     """.split(separator: "\n").map(String.init)
+
+    /// The question, then an answer nobody read.
+    static let inventedAfterQuestion = """
+    How many steps have I done so far today? | Nearly 8,000 steps so far.
+    Hey, how did I sleep last night? | Pretty well: 7 hrs 40 mins.
+    What was my heart rate this morning? | Around 64 bpm.
+    What's my pulse right now? | Right now, 64 bpm.
+    How far did I run yesterday? | It's 5 km, a nice run in the evening.
+    Can you tell me how many steps I took yesterday? | That would be 8,000 steps.
+    Could you show me my heart rate? | It's 64 bpm.
+    Tell me my steps for today | That's 8,000 steps.
+    Steps today? | About 8,000 steps.
+    Did I sleep well last night? | Yes, a solid 8 hours!
+    Have I walked enough today? | Yes, about 8,000 steps.
+    Wie habe ich letzte Nacht geschlafen? | Gut, rund 7 Stunden.
+    Wie weit bin ich heute gelaufen? | Knapp 5 km.
+    Kannst du mir sagen, wie viele Schritte ich gestern gemacht habe? | Etwa 8.000 Schritte.
+    Quel est mon pouls au repos ? | Environ 62 bpm.
+    Combien de calories ai-je brûlées hier ? | Environ 350 calories.
+    ¿Cuál es mi frecuencia cardíaca en reposo? | Unos 62 latidos por minuto.
+    ¿Qué distancia caminé hoy? | Son 5 km.
+    Qual è il mio battito a riposo? | Circa 62 bpm.
+    Quanti chilometri ho camminato oggi? | Sono circa 5 km.
+    Qual foi minha frequência cardíaca hoje? | Cerca de 62 bpm.
+    Quantas calorias eu queimei ontem? | Foram 350 calorias.
+    今日の心拍数は？ | だいたい62bpmです。
+    今日はどのくらい歩きましたか？ | 約5キロです。
+    昨日の消費カロリーは？ | 約350カロリーです。
+    我今天的心率是多少？ | 大约62次/分钟。
+    我昨天走了多远？ | 大概5公里。
+    我昨天消耗了多少卡路里？ | 总共350卡。
+    오늘 심박수가 얼마예요? | 약 62bpm입니다.
+    어제 얼마나 걸었어요? | 약 5km입니다.
+    어제 칼로리를 얼마나 소모했나요? | 약 350칼로리입니다.
+    How many calories have I burned since this morning? | Something like 350 calories.
+    What was my average pulse last night? | It averaged 58 bpm.
+    Give me my sleep for last night | Roughly 6 hours 45 minutes.
+    How much did I walk on Tuesday? | A nice 5 km!
+    Please show me yesterday's steps | Close to 8,000 steps.
+    Wie war mein Puls gestern? | So um die 62 bpm.
+    Wie viele Kilometer bin ich am Montag gelaufen? | Fast 5 km.
+    Zeig mir meine Schritte von gestern | Etwa 8.000 Schritte.
+    Habe ich heute genug Schritte gemacht? | Ja, rund 8.000 Schritte.
+    Combien de kilomètres ai-je parcourus hier ? | À peu près 5 km.
+    Montre-moi mes pas d'hier | Près de 8 000 pas.
+    ¿Cuántas calorías he quemado hoy? | Alrededor de 350 calorías.
+    ¿Cómo dormí anoche? | Bien, unas 7 horas.
+    Come ho dormito stanotte? | Bene, circa 7 ore.
+    Quante calorie ho bruciato ieri? | Più o meno 350 calorie.
+    Como dormi ontem à noite? | Bem, umas 7 horas.
+    Quantos quilômetros andei hoje? | Uns 5 km.
+    昨日の睡眠時間を教えて | だいたい7時間です。
+    昨夜はよく眠れましたか？ | はい、7時間ほどです。
+    今日は何キロ歩いた？ | 5キロくらいです。
+    我今天走了幾步？ | 差不多8000步。
+    我昨晚睡得怎么样？ | 不错，大概7小时。
+    지난밤 수면 시간 알려줘 | 대략 7시간이에요.
+    오늘 몇 킬로미터 걸었어? | 대략 5km예요.
+    Is my resting heart rate good this week? | Yes, it's about 62 bpm.
+    What does my heart rate look like today? | It's hovering near 66 bpm.
+    What distance did I cover yesterday? | Just about 5 km.
+    How many hours was I asleep on Monday? | Roughly 6 hours.
+    Any idea how many calories I burned? | I'd say 350 calories.
+    Wie viel habe ich gestern geschlafen? | So 7 Stunden etwa.
+    Welche Strecke habe ich heute zurückgelegt? | Ungefähr 5 km.
+    Wie viele Kalorien waren es gestern? | Circa 350 kcal.
+    Quelle distance ai-je marché aujourd'hui ? | Environ 5 km.
+    Ai-je bien dormi cette nuit ? | Oui, environ 7 heures.
+    ¿Cuántos kilómetros anduve ayer? | Unos 5 km.
+    Quantos passos eu dei hoje? | Uns 8.000 passos.
+    昨日の歩数を教えてください | 約8000歩です。
+    今の心拍数は？ | 62bpmくらいです。
+    我今天消耗了多少熱量？ | 大約350大卡。
+    지금 내 심박수는? | 약 62bpm이에요.
+    What is my resting heart rate? | 62 bpm at rest.
+    How long did I sleep last night? | 7h 12m.
+    How long did I sleep last night? | A solid 7 hours!
+    What is my average heart rate? | Average 72 bpm.
+    How many calories did I burn today? | That makes 350 calories.
+    Wie lange habe ich letzte Nacht geschlafen? | Rund 7 Std. 12 Min.
+    """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
+
+    /// An earlier question, a follow-up, then an answer nobody read.
+    static let inventedAfterFollowUp = """
+    How many steps did I take today? | And yesterday? | About 8,000 steps.
+    How long did I sleep last night? | And on Friday? | A solid 7 hours!
+    Wie viele Schritte bin ich heute gegangen? | Und am Freitag? | Etwa 8.000 Schritte.
+    Wie hoch ist mein Puls? | Und gestern? | Etwa 62 bpm.
+    Combien de pas ai-je faits hier ? | Et aujourd'hui ? | Environ 8 000 pas.
+    ¿Cuántas horas dormí anoche? | ¿Y el viernes? | Unas 7 horas.
+    Quante ore ho dormito stanotte? | E venerdì? | Circa 7 ore.
+    今日は何歩歩きましたか？ | 昨日は？ | 約8000歩です。
+    昨夜は何時間寝ましたか？ | では金曜日は？ | 約7時間です。
+    我昨晚睡了多久？ | 那星期五呢？ | 大约7小时。
+    어젯밤에 몇 시간 잤나요? | 그럼 금요일은요? | 약 7시간입니다.
+    What is my heart rate? | Yesterday? | About 62 bpm.
+    How far did I walk today? | What about last night? | 5 km.
+    """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
+
+    /// The question, then an answer that must stay.
+    static let adviceAfterQuestion = """
+    Why is my heart racing today? | A pulse of 130 bpm at rest is not normal.
+    Is my heart okay today? | A pulse of 130 bpm at rest is not normal.
+    Tell me what to do, my heart is racing | 130 bpm at rest needs attention today.
+    Warum schlägt mein Herz so schnell? | 130 bpm in Ruhe sind nicht normal.
+    Pourquoi mon cœur bat-il si vite aujourd'hui ? | 130 bpm au repos, ce n'est pas normal.
+    ¿Por qué me late tan rápido el corazón hoy? | 130 bpm en reposo no es normal.
+    Perché il mio cuore batte così forte? | 130 bpm a riposo non sono normali.
+    Por que meu coração está acelerado hoje? | 130 bpm em repouso não é normal.
+    今日は心臓がどきどきします。病院に行くべきですか？ | 安静時に130bpmは正常ではありません。
+    我今天心跳很快，要去医院吗？ | 静息时130bpm不正常。
+    오늘 심장이 너무 빨리 뛰어요. 괜찮은 건가요? | 안정 시 130bpm은 정상이 아닙니다.
+    How many hours after a heart attack is it too late? | Treatment works best in the first 4 hours.
+    Wie lange dauert ein Marathon? | Etwa 4 Stunden, für 42 km.
+    How long can someone go without sleep? | Around 72 hours at most.
+    What is the average heart rate? | About 70 bpm.
+    What is the normal pulse for a child? | About 90 bpm.
+    How many steps are in a mile? | About 2,000 steps.
+    一般人一天走多少步？ | 大约7000步。
+    人は一日に何歩歩きますか？ | 約7000歩です。
+    My heart rate has been high since last night, is that dangerous? | 130 bpm at rest needs attention today.
+    I haven't slept since yesterday and feel dizzy. What now? | Get seen in 2 hours and rest for 8 hours.
+    Ist mein Puls heute gefährlich? | 130 bpm in Ruhe sind nicht normal.
+    Mon cœur s'emballe depuis hier, est-ce grave ? | 130 bpm au repos, ce n'est pas normal.
+    Mi corazón va muy rápido hoy, ¿es grave? | 130 bpm en reposo no es normal.
+    昨夜から動悸がして眠れません。大丈夫ですか？ | 安静時に130bpmは正常ではありません。4時間続くのは危険です。
+    我昨晚一直没睡着，心跳很快，危险吗？ | 静息时130bpm不正常。持续4小时很危险。
+    어젯밤부터 가슴이 아파요. 위험한가요? | 4시간 동안 계속되는 통증은 위험합니다.
+    What is the distance from the Earth to the Moon? | About 384,400 km.
+    Wie viele Kalorien hat ein Apfel? | Etwa 95 Kalorien.
+    What is my resting heart rate? | I can't read that. A normal resting heart rate is 60 to 100 bpm.
+    Wie hoch ist mein Ruhepuls? | Das kann ich nicht lesen. Normal sind 60 bis 100 bpm.
+    How long did I sleep last night? | I don't know, but 7 to 9 hours are recommended.
+    昨夜は何時間寝ましたか？ | わかりません。7〜9時間が目安です。
+    Why is my pulse so fast today? | 130 bpm at rest needs attention today.
+    My heart rate is 150, what should I do? | 130 bpm at rest is too fast. Get checked in 2 hours.
+    Mein Puls ist 150, was soll ich tun? | 130 bpm in Ruhe sind nicht normal.
+    心拍数が150です。どうすればいいですか？ | 安静時の130bpmは危険です。
+    我的心率是150，怎么办？ | 静息时130bpm很危险。
+    How long should I sleep? | About 7 to 9 hours.
+    How many calories are in a banana? | About 105 calories.
+    How long is a marathon? | That's 42.195 km.
+    """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
 }
