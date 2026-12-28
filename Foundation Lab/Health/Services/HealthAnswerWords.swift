@@ -22,7 +22,7 @@ nonisolated enum HealthAnswerWords {
     }
 
     static var phoneNumber: Regex<Substring> {
-        /\+\d{1,3}[\s\-(\/]+\d|\+\d{7}|\d \d \d|\d{3}[ .\-]\d{3}[ .\-]\d{3}|\d{4}[ \-]\d{2,3}[ \-]\d{3,4}/
+        /\+\d{1,3}[\s\-(\/]+\d|\+\d{7}|\d \d \d|\d\d \d\d \d\d|\d{3}[ .\-]\d{3}[ .\-]\d{3}|\d{4}[ \-]\d{2,3}[ \-]\d{3,4}/
     }
 
     static var stepUnit: Regex<Substring> {
@@ -100,21 +100,25 @@ nonisolated enum HealthAnswerWords {
         | (?:do | did | does)(?:n['’]t | \snot)\s(?:have | find | see | know | show)
         | (?:is | are | was | were)(?:n['’]t | \snot)\s(?:any | available | recorded | found | there | able)
         | (?:no | any)\s(?:\w+\s){0,2}(?:data | steps? | sleep | record\w* | values? | readings? | entr\w+ | information | idea)
-        | nothing | unavailable | missing)\b
-        | \bkein\w*\s(?:\w+\s)?(?:daten | \w*schritt | schlaf | \w*wert | eintr | aufz | mess | angab | info) | \bnichts\b
+        | nothing\s(?:\w+\s){0,2}(?:recorded | found | available | saved | logged) | unavailable | missing)\b
+        | \bkein\w*\s(?:\w+\s)?(?:daten | \w*schritt | schlaf | \w*wert | eintr | aufz | mess | angab | info)
+        | \bnichts\s(?:\w+\s)?(?:aufgez | gefunden | erfasst | vorhanden | gespeichert)
         | \bnicht\s(?:lesen | auslesen | sehen | finden | abrufen | sagen | ermitteln | verfügbar | vorhanden | erfasst | aufgez | vor\b)
-        | \bfinde\b.*\bnicht\b | \bfehl(?:en | t)\b
-        | \baucun | \bn['’](?:ai | est)\spas(?!\smal) | \bn['’]y\sa\b | \bne\s(?:peux | trouve | vois | dispose | sont)
-        | \bpas\s(?:de\s | d['’])donn | \brien\b
-        | \bno\s(?:hay | tengo | puedo | pude | encuentro | encontr | veo | dispongo | se\s | est[aá](?!\smal)) | \bning[uú]n
-        | \bnada\b(?!\sma[lu]) | \bsin\s(?:datos | regist)
-        | \bnon\s(?:ho | posso | riesco | trovo | vedo | ci\s | c['’]è | risult | (?:è | sono)(?!\smal)) | \bnessun
-        | \bniente\b(?!\smal) | \bnulla\b
-        | \bnão\s(?:há | tenho | posso | consig | conseg | encontr | vejo | (?:est[aá] | foram | foi)(?!\sma[lu])) | \bnenhum
+        | \bfinde\b.*\bnicht\b
+        | (?:daten | wert\w* | eintr\w* | angaben)\s(?:\w+\s)?fehl | \bfehl(?:en | t)\s(?:\w+\s)?(?:daten | \w*wert | eintr | angaben)
+        | \baucun(?!\w*\sprobl) | \bn['’](?:ai | est)\spas(?!\smal) | \bn['’]y\sa\b | \bne\s(?:peux | trouve | vois | dispose | sont)
+        | \bpas\s(?:de\s | d['’])donn
+        | \b(?:rien | nada | niente | nulla)\s(?:\S+\s){0,2}(?:enregistr | trouv | registr | encontr | trovat | disponib | guardad | salvat)
+        | \bno\s(?:hay(?!\sprobl) | tengo | puedo | pude | encuentro | encontr | veo | dispongo | se\s | est[aá](?!\smal))
+        | \bning[uú]n(?!\w*\sprobl)
+        | \bsin\s(?:datos | regist)
+        | \bnon\s(?:ho | posso | riesco | trovo | vedo | ci\s | c['’]è(?!\sprobl) | risult | (?:è | sono)(?!\smal)) | \bnessun(?!\w*\sprobl)
+        | \bnão\s(?:há(?!\sprobl) | tenho | posso | consig | conseg | encontr | vejo | (?:est[aá] | foram | foi)(?!\sma[lu]))
+        | \bnenhum(?!\w*\sprobl)
         | \bsem\s(?:dados | regist)
-        | (?:あり | でき | かり | れ | え | め | い)ません | できない | なし | なかった | 不明
-        | [没沒]有 | [无無]法 | 不能 | [找查看读讀取]不到 | 未[能找记記] | [暂暫][无無] | 不知
-        | 없 | 못 | 불가
+        | (?:データ | 記録 | 情報 | 歩数)[^。]{0,12}(?:ありません | いません | なし | ない) | (?:でき | かり | れ | え | め)ません | できない | なかった | 不明
+        | [没沒]有[^，。]{0,10}(?:[数數][据據] | [记記][录錄] | [资資]料 | [信资資][息讯訊] | 找到) | [无無]法 | 不能 | [找查看读讀取]不到 | 未[能找记記]
+        | [暂暫][无無] | 不知 | (?:데이터 | 기록 | 정보)[^.]{0,8}없 | 수\s?없 | 못\s?(?:찾 | 읽) | 찾지 | 불가
         /#
             .ignoresCase()
     }

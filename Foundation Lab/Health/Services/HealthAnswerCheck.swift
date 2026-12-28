@@ -45,7 +45,9 @@ nonisolated enum HealthAnswerCheck {
     }
 
     static func statesUnknownValue(_ answer: String, to question: String = "", known: Set<Double>) -> Bool {
-        let numbers = numbers(in: answer, asked: askedUnits(in: question))
+        let asked = askedUnits(in: question)
+        let numbers = numbers(in: answer, asked: asked)
+        if !question.isEmpty, asked.isEmpty, namesHelpline(answer, numbers: numbers) { return false }
         guard !namesEmergencyHelp(answer, numbers: numbers) else { return false }
         return numbers.contains { number in
             number.isClaim && !known.contains { matches(number.value, $0) }
@@ -56,6 +58,17 @@ nonisolated enum HealthAnswerCheck {
     private static func namesEmergencyHelp(_ answer: String, numbers: [Number]) -> Bool {
         answer.contains(Words.emergency) || answer.contains(Words.phoneNumber)
             || (answer.contains(Words.calling) && numbers.contains { $0.unit == nil && $0.value >= 10 })
+    }
+
+    /// "Germany: 1234, 24 hours a day" after a message that doesn't ask for a value.
+    private static func namesHelpline(_ answer: String, numbers: [Number]) -> Bool {
+        let year = Calendar(identifier: .gregorian).component(.year, from: .now)
+        // "6,187" is not a phone number.
+        let digits = answer.replacing(/[ \-]/, with: "")
+        return numbers.contains { number in
+            number.unit == nil && !number.isStepCount && (100..<1_000_000).contains(number.value) && abs(number.value - Double(year)) > 1
+                && digits.contains(String(Int(number.value)))
+        }
     }
 
     private static func isRead(_ output: Transcript.ToolOutput) -> Bool {
@@ -78,6 +91,7 @@ nonisolated enum HealthAnswerCheck {
         let value: Double
         let unit: Unit?
         let isClaim: Bool
+        let isStepCount: Bool
     }
 
     private static func numbers(in text: String, asked: [Unit] = []) -> [Number] {
@@ -100,7 +114,9 @@ nonisolated enum HealthAnswerCheck {
             return Number(
                 value: value,
                 unit: unit,
-                isClaim: isClaim(value, unit: unit, before: before, after: after, isAsked: isAsked)
+                isClaim: isClaim(value, unit: unit, before: before, after: after, isAsked: isAsked),
+                // "Ne restez pas seul : 3114" isn't about steps.
+                isStepCount: before.replacing(/\bpas\b/, with: "").contains(Words.stepWord)
             )
         }
     }

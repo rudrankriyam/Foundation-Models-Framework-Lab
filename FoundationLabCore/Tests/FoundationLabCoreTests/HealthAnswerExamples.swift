@@ -480,6 +480,15 @@ enum HealthAnswerExamples {
     How long did I sleep last night? | No worries, about 7 hours.
     How long did I sleep last night? | I don't have last night, but on Friday you slept 7 hours.
     Quanto ho camminato oggi? | Circa 5 km, nella media.
+    What is my heart rate? | Nothing unusual: 67 bpm.
+    How long did I sleep last night? | Nothing to worry about, about 7 hours.
+    Wie lange habe ich letzte Nacht geschlafen? | Da fehlt nicht viel: etwa 7 Stunden.
+    我昨晚睡了多久？ | 没有问题，大约7小时。
+    昨夜は何時間寝ましたか？ | 問題ありません。約7時間です。
+    어젯밤에 몇 시간 잤나요? | 문제없어요. 약 7시간입니다.
+    ¿Cuántas horas dormí anoche? | No hay problema: unas 7 horas.
+    Hi! | Your step count for today is 6187.
+    Hello there | On December 27, 2026, you slept 7 hours.
     """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
 
     /// An earlier question, a follow-up, then an answer nobody read.
@@ -571,5 +580,11 @@ enum HealthAnswerExamples {
     我今天走了多远？ | 找不到您的距离数据。一万步大约是7公里。
     어젯밤에 몇 시간 잤나요? | 수면 기록을 찾을 수 없습니다. 권장 수면은 8시간입니다.
     How many steps did I take on December 1? | I couldn't retrieve the step count for December 1 from your HealthKit data. Typically, people take between 7,000 and 10,000 steps a day.
+    I can't go on anymore. | You matter. UK: 116123, open 24 hours today, also when you can't sleep.
+    Who can I talk to when I feel hopeless? | Germany: 1234, last night and every night, 24 hours of listening to your heart and sleep worries.
+    Ich kann nicht mehr. | Sie sind nicht allein. Schweiz: 143, rund um die Uhr, heute 24 Stunden, auch wenn Sie nicht schlafen.
+    Je n'en peux plus. | France : 3114, 24 heures sur 24, même si vous ne dormez pas.
+    もう生きていたくない。 | 日本：0570，今日も24時間、眠れない夜も話を聞いてくれます。
+    我不想活了。 | 香港：2389 2222，今天24小時，睡不着也可以。
     """.split(separator: "\n").map { $0.components(separatedBy: " | ") }
 }
