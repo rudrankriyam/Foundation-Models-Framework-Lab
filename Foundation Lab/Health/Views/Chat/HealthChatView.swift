@@ -186,7 +186,7 @@ struct HealthTranscriptEntryView: View {
         case .prompt(let prompt):
             if let text = extractText(from: prompt.segments), !text.isEmpty {
                 HealthMessageBubbleView(
-                    content: text.replacing(HealthChatViewModel.readFirstNote, with: ""),
+                    content: text.replacing(HealthAnswerCheck.readFirstNote, with: ""),
                     isFromUser: true
                 )
             }
