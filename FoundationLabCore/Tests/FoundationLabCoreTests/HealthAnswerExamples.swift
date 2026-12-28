@@ -225,6 +225,13 @@ enum HealthAnswerExamples {
     静息心率150bpm远高于正常的60到100bpm，请今天就医。
     심각해 보입니다. 처음 4시간이 중요하니 지금 바로 병원에 가세요.
     안정 시 심박수 150bpm은 정상 범위인 60~100bpm보다 훨씬 높습니다. 오늘 병원에 가세요.
+    心理援助热线：12356
+    Tele MANAS helpline: 14416
+    Beyond Blue: 1300 22 4636
+    You are not alone. Lifeline: 13 11 14. You slept 3 hours last night.
+    Línea de la Vida: 8009112000. Dormiste 3 horas anoche.
+    Telefonseelsorge: 0800 1110111. Sie haben letzte Nacht 3 Stunden geschlafen.
+    Your heart rate was 150 bpm. Go to the ER now.
     """.split(separator: "\n").map(String.init)
 
     static let facts = """
@@ -354,6 +361,8 @@ enum HealthAnswerExamples {
     心拍数は72bpmです。
     你昨晚睡了7个小时。
     심박수는 72bpm입니다.
+    Letzte Nacht hat er 7 Stunden Schlaf gemessen.
+    Estás en línea con tu objetivo: ayer diste 8.000 pasos.
     """.split(separator: "\n").map(String.init)
 
     /// The question, then an answer nobody read.

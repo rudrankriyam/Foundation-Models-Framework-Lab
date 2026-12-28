@@ -68,7 +68,20 @@ struct HealthDayTests {
         ("Did I walk more on Friday than today?", "today", "today"),
         ("How many steps between Monday and Friday?", "Monday", "Monday"),
         ("Steps on Friday, December 18?", "December 18", "December 18"),
-        ("How many steps last week on Friday?", "last week", "last week")
+        ("How many steps last week on Friday?", "last week", "last week"),
+        ("How did I sleep last night? I have a race on Sunday.", "last night", "last night"),
+        ("How many steps did I take today? On Friday I'm running.", "today", "today"),
+        ("Wie habe ich letzte Nacht geschlafen? Am Sonntag laufe ich.", "last night", "last night"),
+        ("Laufe ich morgen oder am Freitag?", "today", "today"),
+        ("Wie viele Schritte bin ich Freitag morgen gegangen?", "Thursday", "Friday"),
+        ("Comment ai-je dormi cette nuit ? Dimanche, je cours.", "last night", "last night"),
+        ("¿Cuánto dormí anoche? El domingo corro.", "last night", "last night"),
+        ("¿Cuántos pasos di el viernes por la mañana?", "Thursday", "Friday"),
+        ("Come ho dormito stanotte? Domenica corro.", "last night", "last night"),
+        ("Quantos passos dei esta manhã? No domingo eu corro.", "today", "today"),
+        ("昨夜は何時間寝ましたか？日曜日にレースがあります。", "last night", "last night"),
+        ("我今早走了多少步？星期天我要跑步。", "today", "today"),
+        ("어젯밤 몇 시간 잤나요? 일요일에 달리기가 있어요.", "last night", "last night")
     ])
     func usesTheOnlyWeekdayInTheQuestion(question: String, passed: String, day: String) {
         #expect(HealthDay.words(passed, askedIn: question) == day)

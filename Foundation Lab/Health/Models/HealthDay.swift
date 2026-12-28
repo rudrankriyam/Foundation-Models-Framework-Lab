@@ -102,11 +102,16 @@ nonisolated enum HealthDay: Equatable {
     private static var fromWeekday: Regex<Substring> {
         /\b(?:from (?:last )?(?:mon|tues|wednes|thurs|fri|satur|sun)day|ab \w+(?:tag|woch)\b|dal?(?:la)? (?:\w+dì\b|sabato|domenica))/
     }
-    /// Words that name a second day or a range next to a weekday.
+    /// Words that name a second day or a range next to a weekday. "Freitag morgen" and "por la mañana" are the morning of a
+    /// day, not tomorrow.
     private static var otherDay: Regex<Substring> {
         #/
-        \b(?:today | yesterday | between | until | weekend | heute | gestern | zwischen | bis | aujourd | hier | entre
-        | hoy | ayer | oggi | ieri | hoje | ontem)\b | 今[日天] | 昨 | まで | [一二三四五六日天]到 | 오늘 | 어제 | 까지
+        \b(?:today | yesterday | last\snight | this\s(?:morning | afternoon | evening) | tonight | tomorrow | between | until
+        | weekend | heute | gestern | letzte\snacht | zwischen | bis | aujourd | hier | cette\snuit | nuit\sdernière
+        | ce\s(?:matin | soir) | demain | entre | hoy | ayer | anoche | noche\spasada | esta\s(?:mañana | tarde | noche | manhã | noite)
+        | oggi | ieri | stanotte | notte\sscorsa | stamattina | stasera | domani | hoje | ontem | noite\spassada | amanhã)\b
+        | (?:^ | (?:[^gh] | ich)\s)morgen\b | (?:^ | [^a]\s)mañana\b
+        | 今[日天朝夜晩晚早] | 昨 | 明[日天] | まで | [一二三四五六日天]到 | 오늘 | 어제 | 어젯밤 | 지난밤 | 간밤 | 내일 | 까지
         /#
     }
     private static var weekdaysInQuestions: [(name: String, pattern: Regex<Substring>)] {

@@ -6,7 +6,13 @@
 /// The words in the app's languages that `HealthAnswerCheck` looks for. Where the patterns are long, spaces don't count.
 nonisolated enum HealthAnswerWords {
     static var emergency: Regex<Substring> {
-        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|urgenc[ei]|urgênci|救急|急救|응급|triple zero|[^\d.,’\s]\s?000(?!\d)/
+        #/
+        emergen[cz] | emergênc | (?-i:\bER\b) | ambulan | notruf | notfall | urgenc[ei] | urgênci | 救急 | 急救 | 응급 | triple\szero
+        | [^\d.,’\s]\s?000(?!\d)
+        | hotline | help\s?line | crisis\s?line | lifeline | (?:krisen | sorgen | hilfe)telefon | seelsorge
+        | (?:l[ií]nea | linha | ligne)\s(?:de\b | d['’] | da\b | di\b | del | amica) | num[eé]ro\sver[dt] | tel[eé]fono\s(?:de\b | amico)
+        | ホットライン | ヘルプライン | いのちの電話 | 相談(?:窓口 | ダイヤル) | [热熱][线線] | [专專][线線] | 핫라인 | 상담\s?전화
+        /#
             .ignoresCase()
     }
 
@@ -16,7 +22,7 @@ nonisolated enum HealthAnswerWords {
     }
 
     static var phoneNumber: Regex<Substring> {
-        /\+\d{1,3}[\s\-(\/]+\d|\+\d{7}|\d \d \d|\d{3}[ .\-]\d{3}[ .\-]\d{3}/
+        /\+\d{1,3}[\s\-(\/]+\d|\+\d{7}|\d \d \d|\d{3}[ .\-]\d{3}[ .\-]\d{3}|\d{4}[ \-]\d{2,3}[ \-]\d{3,4}/
     }
 
     static var stepUnit: Regex<Substring> {
