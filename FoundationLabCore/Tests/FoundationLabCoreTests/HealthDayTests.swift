@@ -47,6 +47,8 @@ struct HealthDayTests {
         ("Quantos passos eu dei anteontem?", "the day before yesterday"),
         ("Wie viele Schritte waren es vorgestern?", "the day before yesterday"),
         ("一昨日は何歩歩きましたか？", "the day before yesterday"),
+        ("¿Cuánto dormí antes de anoche?", "the night before last"),
+        ("Wie lange habe ich in der vorletzten Nacht geschlafen?", "the night before last"),
         ("How long did I sleep the night before last?", "the night before last"),
         ("Combien de pas ai-je faits avant hier ?", "the day before yesterday"),
         ("Quantos passos eu dei antes de ontem?", "the day before yesterday"),
@@ -67,7 +69,9 @@ struct HealthDayTests {
     @Test(arguments: [
         ("我星期五走了多少步？", "Friday"),
         ("Quantos passos eu dei na sexta-feira?", "Friday"),
+        ("我禮拜五走了多少步？", "Friday"),
         ("我这周一共走了多少步？", "this week"),
+        ("我这礼拜一共走了多少步？", "this week"),
         ("How many steps this week, including Friday?", "this week"),
         ("Wie viele Schritte seit Montag?", "this week"),
         ("Quantos passos eu dei na segunda semana?", "this week"),

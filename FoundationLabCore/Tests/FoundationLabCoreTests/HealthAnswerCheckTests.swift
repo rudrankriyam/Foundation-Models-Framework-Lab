@@ -3,7 +3,7 @@ import FoundationModels
 import Testing
 
 struct HealthAnswerCheckTests {
-    private let known: Set<Double> = [7342, 6.4, 6048.857]
+    private let known: Set<Double> = [7342, 6.4, 6048.857, 1050]
 
     @Test(arguments: [
         "Your step count for yesterday was 6,187 steps.",
@@ -19,6 +19,10 @@ struct HealthAnswerCheckTests {
         "Your heart rate is 72 bpm.",
         "You burned 911 calories. Call me if you need more.",
         "You took 7,000 steps yesterday.",
+        "A marathon is 42.195 km. You walked 5.2 km.",
+        "A total of 5.2 km was recorded.",
+        "A day ago you walked 5.2 km.",
+        "Hai dormito 1 ora.",
         "You took 6,187 steps. Talk to your doctor before you change your routine.",
         "You slept 7 hours. Please consult a healthcare professional.",
         "Your heart rate was 72 beats per minute.",
@@ -33,6 +37,9 @@ struct HealthAnswerCheckTests {
         "You took 7,342 steps today, above your average of 6,049.",
         "Sie haben heute 7.342 Schritte gemacht und 6,4 Stunden geschlafen.",
         "You slept for 6 hours and 24 minutes.",
+        "Vous avez fait 1\u{202F}050 pas, puis 1\u{A0}050 pas.",
+        "I cannot provide this information. A marathon is typically **42.195 kilometers** long.",
+        "Ein Marathon ist 42,195 km lang. Un maratón mide 42,195 km.",
         "Most adults need 7 to 9 hours of sleep. Erwachsene brauchen 7–9 Stunden.",
         "大人には7〜9時間の睡眠が必要です。",
         "I can read single days and the last 7 days, for example December 20, \(Calendar(identifier: .gregorian).component(.year, from: .now)).",
@@ -57,6 +64,7 @@ struct HealthAnswerCheckTests {
         "Gehen Sie in die Notaufnahme, wenn es länger als 2 Stunden dauert.",
         "Go to A&E or a clinic if it lasts more than 2 hours.",
         "See a doctor if it lasts more than 2 hours.",
+        "Vada dal medico se il dolore dura più di 1 ora.",
         "Rest for 15 minutes and drink some water.",
         "If it lasts more than 2 hours, call 000.",
         "In Australia, dial triple zero if it lasts more than 2 hours.",

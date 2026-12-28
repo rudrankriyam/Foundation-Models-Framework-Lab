@@ -66,6 +66,12 @@ nonisolated enum HealthAnswerCheck {
         return known < 24 && value == ((known - known.rounded(.down)) * 60).rounded()
     }
 
+    /// "A marathon is 42.195 km" is general knowledge, not a value of the person.
+    private static func startsGeneralFact(_ text: Substring) -> Bool {
+        guard let sentence = text.firstMatch(of: generalFactStart) else { return false }
+        return !sentence.1.contains(personOrPeriod)
+    }
+
     private struct Number {
         let value: Double
         let hasUnit: Bool
@@ -84,15 +90,18 @@ nonisolated enum HealthAnswerCheck {
             guard let value = Double(match.0) else { return nil }
             let isRange = text[..<match.range.lowerBound].contains(rangeStart) || text[match.range.upperBound...].contains(rangeEnd)
             let rest = text[match.range.upperBound...]
-            let isHoursOrHeartRate = [timeUnit, heartRateUnit].contains { rest.prefixMatch(of: $0) != nil }
+            let isHoursOrHeartRate = (value < 100 && rest.prefixMatch(of: timeUnit) != nil)
+                || rest.prefixMatch(of: heartRateUnit) != nil
                 || text[..<match.range.lowerBound].contains(minutesAfterHours)
-            let hasUnit = isHoursOrHeartRate || [stepUnit, otherUnit].contains { rest.prefixMatch(of: $0) != nil }
+            let isDistance = rest.prefixMatch(of: distanceUnit) != nil
+            let hasUnit = isHoursOrHeartRate || isDistance || [stepUnit, energyUnit].contains { rest.prefixMatch(of: $0) != nil }
+            let isGeneralFact = isDistance && startsGeneralFact(text[..<match.range.lowerBound])
             let isLarge = (1_000..<100_000).contains(value) && abs(value - year) > 1
             return Number(
                 value: value,
                 hasUnit: hasUnit,
                 isHoursOrHeartRate: isHoursOrHeartRate,
-                isHealthValue: !isRange && (isLarge || (hasUnit && value != 24))
+                isHealthValue: !isRange && !isGeneralFact && (isLarge || (hasUnit && value != 24))
             )
         }
     }
@@ -117,7 +126,7 @@ nonisolated enum HealthAnswerCheck {
             .ignoresCase()
     }
     private static var medicalHelpInOtherLanguages: Regex<Substring> {
-        /médecin|hôpital|clinique|cl[ií]nica|\b(?:un|al|el|su|tu|il|um|ao|seu) m[eé]dico\b|(?:atención|a[yj]uda) médica/
+        /médecin|hôpital|clinique|cl[ií]nica|\b(?:un|al|dal|el|su|tu|il|um|ao|seu) m[eé]dico\b|(?:atención|a[yj]uda) médica/
             .ignoresCase()
     }
     private static var medicalHelpInAsianLanguages: Regex<Substring> {
@@ -135,7 +144,7 @@ nonisolated enum HealthAnswerCheck {
             .ignoresCase()
     }
     private static var timeUnit: Regex<Substring> {
-        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|ore\b|時間|小时|小時|시간)/
+        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|or[ae]\b|時間|小时|小時|시간)/
             .ignoresCase()
     }
     /// Minutes alone are not a value the app reads. They count only as the end of "6 hours 24 minutes".
@@ -143,8 +152,20 @@ nonisolated enum HealthAnswerCheck {
         /\d[\s*]*(?:h|hours?|hrs?|stunden?|heures?|horas?|or[ae]|時間|小时|小時|시간)[\s*]*(?:and|und|et|y|e)?[\s*]*$/
             .ignoresCase()
     }
-    private static var otherUnit: Regex<Substring> {
-        /[\s*]*(?:km|(?:k|ch|qu)il[oóôò]m[eèéê]t|キロ|公里|千米|킬로|mi\b|miles?|k?cal(?!l)|kal|カロリー|[千大]?卡|칼로리)/
+    private static var distanceUnit: Regex<Substring> {
+        /[\s*]*(?:km|(?:k|ch|qu)il[oóôò]m[eèéê]t|キロ|公里|千米|킬로|mi\b|miles?)/
+            .ignoresCase()
+    }
+    private static var energyUnit: Regex<Substring> {
+        /[\s*]*(?:k?cal(?!l)|kal|カロリー|[千大]?卡|칼로리)/
+            .ignoresCase()
+    }
+    private static var generalFactStart: Regex<(Substring, Substring)> {
+        /(?:^|[.!?]\s+|\n)(?:an?|eine?|une?|una|uma?) ([^.!?\n]*)$/
+            .ignoresCase()
+    }
+    private static var personOrPeriod: Regex<Substring> {
+        /\b(?:total|average|distan\w+|and|you|your|days?|week|gesamt|und|du|sie|tag|woche|et|vous|tu|jour|semaine|y|has|día|e|hai|você)\b/
             .ignoresCase()
     }
     private static var heartRateUnit: Regex<Substring> {

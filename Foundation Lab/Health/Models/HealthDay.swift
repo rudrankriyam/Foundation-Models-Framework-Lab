@@ -69,9 +69,9 @@ nonisolated enum HealthDay: Equatable {
         "the day before yesterday", "day before yesterday", "the night before last", "night before last"
     ]
     private static let dayBeforeYesterdayInQuestions = [
-        "day before yesterday", "night before last", "vorgestern", "vorletzte nacht", "avant-hier", "avant hier", "anteayer",
-        "antes de ayer", "anteanoche", "anteontem", "antes de ontem", "altro ieri", "altroieri", "ieri l'altro", "ieri l’altro",
-        "一昨日", "おととい", "一昨夜", "前天", "그저께", "그제"
+        "day before yesterday", "night before last", "vorgestern", "vorletzte nacht", "vorletzten nacht", "avant-hier",
+        "avant hier", "anteayer", "antes de ayer", "anteanoche", "antes de anoche", "anteontem", "antes de ontem",
+        "altro ieri", "altroieri", "ieri l'altro", "ieri l’altro", "一昨日", "おととい", "一昨夜", "前天", "그저께", "그제"
     ]
     private static var yesterday: Regex<Substring> {
         /yesterday|last night|gestern|letzte nacht|\bhier\b|\bayer\b|anoche|\bontem\b|\bieri\b|昨|어제/
@@ -83,29 +83,29 @@ nonisolated enum HealthDay: Equatable {
 
     private static let lastWeekInQuestions = [
         "last week", "letzte woche", "letzten woche", "vorige woche", "semaine dernière", "semana pasada", "semana passada",
-        "settimana scorsa", "先週", "上周", "上週", "上星期", "上个星期", "上個星期", "지난주"
+        "settimana scorsa", "先週", "上周", "上週", "上星期", "上个星期", "上個星期", "上礼拜", "上禮拜", "上个礼拜", "上個禮拜", "지난주"
     ]
     private static var average: Regex<Substring> {
         /average|schnitt|moyenne|\bmedia\b|média|平均|평균/
     }
     private static var thisWeek: Regex<Substring> {
-        /this week|diese[rn]? woche|cette semaine|esta semana|questa settimana|今週|本[周週]|[这這]个?個?(?:星期|周|週)(?![一二三四五六日天])|이번 ?주/
+        /this week|diese[rn]? woche|cette semaine|esta semana|questa settimana|今週|本[周週]|[这這]个?個?(?:星期|周|週|礼拜|禮拜)(?![一二三四五六日天])|이번 ?주/
     }
     private static var since: Regex<Substring> {
-        /\b(?:since|seit|depuis|desde)\b|曜日?から|以[来來]|[从從][上这這]?[个個]?(?:星期|周|週)|부터/
+        /\b(?:since|seit|depuis|desde)\b|曜日?から|以[来來]|[从從][上这這]?[个個]?(?:星期|周|週|礼拜|禮拜)|부터/
     }
     private static var fromWeekday: Regex<Substring> {
         /\b(?:from (?:last )?(?:mon|tues|wednes|thurs|fri|satur|sun)day|ab \w+(?:tag|woch)\b|dal?(?:la)? (?:\w+dì\b|sabato|domenica))/
     }
     private static var weekdaysInQuestions: [(name: String, pattern: Regex<Substring>)] {
         [
-            ("Monday", /monday|montag|lundi|lunes|lunedì|segunda[- ](?:feira|passada)|na segunda(?![ \w])|月曜|(?:星期|周|週)一(?!共|直|起)|월요일/),
-            ("Tuesday", /tuesday|dienstag|mardi|martes|martedì|terça[- ](?:feira|passada)|na terça(?![ \w])|火曜|(?:星期|周|週)二|화요일/),
+            ("Monday", /monday|montag|lundi|lunes|lunedì|segunda[- ](?:feira|passada)|na segunda(?![ \w])|月曜|[期周週拜]一(?!共|直|起)|월요일/),
+            ("Tuesday", /tuesday|dienstag|mardi|martes|martedì|terça[- ](?:feira|passada)|na terça(?![ \w])|火曜|[期周週拜]二|화요일/),
             ("Wednesday", /wednesday|mittwoch|mercredi|miércoles|mercoledì|quarta[- ](?:feira|passada)|na quarta(?![ \w])|水曜|[期周週]三|수요일/),
-            ("Thursday", /thursday|donnerstag|jeudi|jueves|giovedì|quinta[- ](?:feira|passada)|na quinta(?![ \w])|木曜|(?:星期|周|週)四|목요일/),
-            ("Friday", /friday|freitag|vendredi|viernes|venerdì|sexta[- ](?:feira|passada)|na sexta(?![ \w])|金曜|(?:星期|周|週)五|금요일/),
-            ("Saturday", /saturday|samstag|samedi|sábado|sabato|土曜|(?:星期|周|週)六|토요일/),
-            ("Sunday", /sunday|sonntag|dimanche|domingo|domenica|日曜|星期[日天]|(?:周|週)日(?!均)|일요일/)
+            ("Thursday", /thursday|donnerstag|jeudi|jueves|giovedì|quinta[- ](?:feira|passada)|na quinta(?![ \w])|木曜|[期周週拜]四|목요일/),
+            ("Friday", /friday|freitag|vendredi|viernes|venerdì|sexta[- ](?:feira|passada)|na sexta(?![ \w])|金曜|[期周週拜]五|금요일/),
+            ("Saturday", /saturday|samstag|samedi|sábado|sabato|土曜|[期周週拜]六|토요일/),
+            ("Sunday", /sunday|sonntag|dimanche|domingo|domenica|日曜|[期拜][日天]|(?:周|週)日(?!均)|일요일/)
         ]
     }
 
