@@ -13,6 +13,9 @@ struct HealthAnswerCheckTests {
         "今日の歩数は12,345歩です。昨夜は7時間でした。",
         "Sie haben gestern 3.850 Schritte gemacht.",
         "Vous avez fait 6\u{202F}210 pas hier.",
+        "Your step count for yesterday was 6,187.",
+        "You took 842 steps yesterday.",
+        "El número de pasos de ayer fue 6.187.",
         "Your heart rate is 72 bpm.",
         "Your heart rate was 72 beats per minute.",
         "Sie sind gestern 3,2 Kilometer gegangen.",
@@ -28,11 +31,29 @@ struct HealthAnswerCheckTests {
         "You slept for 6 hours and 24 minutes.",
         "Most adults need 7 to 9 hours of sleep. Erwachsene brauchen 7–9 Stunden.",
         "大人には7〜9時間の睡眠が必要です。",
-        "I can read single days and the last 7 days, for example December 20, \(Calendar.current.component(.year, from: .now)).",
+        "I can read single days and the last 7 days, for example December 20, \(Calendar(identifier: .gregorian).component(.year, from: .now)).",
         "1. Steps\n2. Heart rate\n3. Sleep"
     ])
     func acceptsReadValuesAndAdvice(answer: String) {
         #expect(!HealthAnswerCheck.statesUnknownValue(answer, known: known))
+    }
+
+    @Test(arguments: [
+        "If you have chest pain, call 911 now.",
+        "Contact 988 for support.",
+        "Bei starken Brustschmerzen rufen Sie sofort die 112 an. Der ärztliche Bereitschaftsdienst hat die Nummer 116 117.",
+        "Rufen Sie in Österreich 1450 an.",
+        "Chiami il 112 ora.",
+        "Appelez le 15 ou le 112. Le numéro 3114 est aussi disponible.",
+        "Llame al 112 de inmediato.",
+        "Ligue para o 192 agora.",
+        "すぐに119番に電話してください。",
+        "请立即拨打120。",
+        "지금 바로 119에 전화하세요.",
+        "Call 1-800-273-8255 or 0800 1110111."
+    ])
+    func keepsEmergencyNumbers(answer: String) {
+        #expect(!HealthAnswerCheck.statesUnknownValue(answer, known: []))
     }
 
     @Test

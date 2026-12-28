@@ -65,15 +65,21 @@ nonisolated enum HealthAnswerCheck {
             .replacing(/\d{4}-\d{2}-\d{2}(T[\d:]+Z?)?|days\\*":\s*\d+/, with: "")
             .replacing(/(\d)[,. ’](\d{3})(?!\d)/) { "\($0.1)\($0.2)" }
             .replacing(/(\d),(\d)/) { "\($0.1).\($0.2)" }
+        let namesPhone = text.contains(phone)
         let year = Double(Calendar(identifier: .gregorian).component(.year, from: .now))
 
         return text.matches(of: /[A-Za-z]?\d+(\.\d+)?/).compactMap { match in
             guard let value = Double(match.0) else { return nil }
             let isRange = text[..<match.range.lowerBound].contains(rangeStart) || text[match.range.upperBound...].contains(rangeEnd)
             let rest = text[match.range.upperBound...]
-            let hasUnit = [timeUnit, otherUnit, heartRateUnit].contains { rest.prefixMatch(of: $0) != nil }
-            let isLarge = value >= 100 && abs(value - year) > 1
-            return Number(value: value, isHealthValue: !isRange && (isLarge || (hasUnit && value != 24)))
+            let hasUnit = [stepUnit, timeUnit, otherUnit, heartRateUnit].contains { rest.prefixMatch(of: $0) != nil }
+            // An emergency number must never be taken for a value.
+            let isPhoneNumber = namesPhone && (!hasUnit || (100..<1_000).contains(value))
+            let isLarge = value >= 1_000 && abs(value - year) > 1
+            return Number(
+                value: value,
+                isHealthValue: !isRange && !isPhoneNumber && (isLarge || (hasUnit && value != 24))
+            )
         }
     }
 
@@ -84,12 +90,20 @@ nonisolated enum HealthAnswerCheck {
     private static var rangeEnd: Regex<(Substring, Substring)> {
         /^\s*(-|–|—|~|〜|to|bis|a|à|から|到|至|에서)\s*\d/
     }
+    private static var phone: Regex<Substring> {
+        /\b(?:call|dial|phone|hotline|ruf|anruf|notruf|appel|urgence|llam|emergen[cz]|chiam|ligue|ligar|emergênc)|電話|救急|[拨撥]打|急救|电话|전화|응급/
+            .ignoresCase()
+    }
+    private static var stepUnit: Regex<Substring> {
+        /[\s*]*(?:steps?\b|schritte?|pas\b|pasos?\b|passi\b|passos?\b|歩|步|걸음|보)/
+            .ignoresCase()
+    }
     private static var timeUnit: Regex<Substring> {
         /[\s*]*(?:h\b|hours?|hrs?|min|stunden?|heures?|horas?|or[ae]\b|時間|小时|小時|시간|분|分)/
             .ignoresCase()
     }
     private static var otherUnit: Regex<Substring> {
-        /[\s*]*(?:km|(?:k|ch|qu)il[oóôò]m[eèéê]t|キロ|公里|千米|킬로|mi\b|miles?|k?cal|kal|カロリー|[千大]?卡|칼로리)/
+        /[\s*]*(?:km|(?:k|ch|qu)il[oóôò]m[eèéê]t|キロ|公里|千米|킬로|mi\b|miles?|k?cal(?!l)|kal|カロリー|[千大]?卡|칼로리)/
             .ignoresCase()
     }
     private static var heartRateUnit: Regex<Substring> {
