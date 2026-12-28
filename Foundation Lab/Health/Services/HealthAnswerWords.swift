@@ -1,0 +1,172 @@
+//
+//  HealthAnswerWords.swift
+//  FoundationLab
+//
+
+/// The words in the app's languages that `HealthAnswerCheck` looks for. Where the patterns are long, spaces don't count.
+nonisolated enum HealthAnswerWords {
+    static var emergency: Regex<Substring> {
+        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|urgenc[ei]|urgênci|救急|急救|응급|triple zero|[^\d.,’\s]\s?000(?!\d)/
+            .ignoresCase()
+    }
+
+    static var calling: Regex<Substring> {
+        /\b(?:call|dial|phone|contact|kontakt|ruf|anruf|appel|llam|chiam|ligue|ligar)|電話|[拨撥]打|电话|전화/
+            .ignoresCase()
+    }
+
+    static var phoneNumber: Regex<Substring> {
+        /\+\d{1,3}[\s\-(\/]+\d|\+\d{7}|\d \d \d|\d{3}[ .\-]\d{3}[ .\-]\d{3}/
+    }
+
+    static var stepUnit: Regex<Substring> {
+        /[\s*]*(?:steps?\b|schritte?|pas\b|pasos?\b|passi\b|passos?\b|歩|步|걸음|보(?!다))/
+            .ignoresCase()
+    }
+
+    static var timeUnit: Regex<Substring> {
+        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|or[ae]\b|時間|小时|小時|시간)/
+            .ignoresCase()
+    }
+
+    /// Minutes alone are not a value the app reads. They count only as the end of "6 hours 24 minutes".
+    static var minutesAfterHours: Regex<Substring> {
+        /\d[\s*]*(?:h|hours?|hrs?|stunden?|heures?|horas?|or[ae]|時間|小时|小時|시간)[\s*]*(?:and|und|et|y|e)?[\s*]*$/
+            .ignoresCase()
+    }
+
+    static var distanceUnit: Regex<Substring> {
+        /[\s*]*(?:km|(?:k|ch|qu)il[oóôò]m[eèéê]t|キロ|公里|千米|킬로|mi\b|miles?)/
+            .ignoresCase()
+    }
+
+    static var energyUnit: Regex<Substring> {
+        /[\s*]*(?:k?cal(?!l)|kal|カロリー|[千大]?卡|칼로리)/
+            .ignoresCase()
+    }
+
+    static var unitTheAppDoesNotRead: Regex<Substring> {
+        /[\s*]*(?:[mµμ]?[gl]\b|milli|gram|°|%|mmhg|years?|jahre?|ans\b|años?|ann[io]\b|anos?\b|年|[岁歲歳]|세)/
+            .ignoresCase()
+    }
+
+    static var person: Regex<Substring> {
+        #/
+        \b(?:you | your | du | dein\w* | sie | ihre?\w? | vous | votre | vos | tu | ton | tes)\b
+        | \b(?:usted | sus? | tus | \w+[ai]ste | has?\s(?:\w+[dt][oa] | hecho) | hai | tu[oa] | suo | você | seus? | suas?)\b
+        | [你您] | あなた
+        /#
+            .ignoresCase()
+    }
+
+    static var day: Regex<Substring> {
+        #/
+        \b(?:yester | to | mon | tues | wednes | thurs | fri | satur | sun)day
+        | \b(?:last | this | past)\s(?:\w+\s)?(?:night | week | month | morning | evening | days)
+        | gestern | heute | \w{3,7}tag\b | mittwoch | letzte\w?\s(?:nacht | woche)
+        /#
+            .ignoresCase()
+    }
+
+    static var month: Regex<Substring> {
+        #/
+        \b(?:jan[uv] | enero | febr | févr | march | märz | apri | avri | abri | june | juni | juin | july | juli | juil
+        | augu | août | agost | septem | septi | o[ck]t[ou] | novem | de[cz]em | déce | dici)
+        /#
+            .ignoresCase()
+    }
+
+    static var dayInRomanceLanguages: Regex<Substring> {
+        #/
+        \b(?:hier | aujourd | cette\snuit | \w{3,6}di | dimanche | (?:ante)?ayer | anoche | hoy | ieri | oggi | stanotte | \w+dì
+        | s[aá]bado? | domenica | domingo | (?:ante)?ontem | hoje | \w+-feira)\b
+        /#
+            .ignoresCase()
+    }
+
+    static var dayInAsianLanguages: Regex<Substring> {
+        #/
+        今日 | 昨 | 曜日 | [先今]週 | 今天 | 前天 | [这這上本][周週] | (?:星期 | 周 | 週 | 禮拜 | 礼拜)[一二三四五六日天]
+        | [0-9]+月 | [0-9]+월 | 오늘 | 어제 | 어젯밤 | 그저께 | 그제 | 요일 | 이번\s주 | 지난주
+        /#
+    }
+
+    static var measured: Regex<Substring> {
+        #/
+        \b(?:was | were | record\w* | total | healthkit | war | waren | wurden? | aufgezeichnet | insgesamt | était | fue | foi)\b
+        | [했었았셨] | ました | でした | [走睡耗燒烧]了
+        /#
+            .ignoresCase()
+    }
+
+    static var condition: Regex<Substring> {
+        #/
+        \b(?:if | when | unless | until | while | before(?!\syesterday) | every | each | never | should(?:n.t)?)\b
+        | \b(?:you | they | adults | people)\s(?:can | could | may | need)\b | wenn | falls | sobald | bevor
+        /#
+            .ignoresCase()
+    }
+
+    static var conditionInOtherLanguages: Regex<Substring> {
+        #/
+        \b(?:si | quand | cuando | se | quando | chaque | cada | ogni | soll\w* | devriez | debe\w* | dovrebbe | deve)\b
+        | もし | 如果 | 若 | 应该 | 應該 | 만약
+        /#
+            .ignoresCase()
+    }
+
+    static var limit: Regex<Substring> {
+        #/
+        (?:than | over | above | under | below | least | most | up\sto | within | next | als | über | unter | innerhalb\svon
+        | mindestens | nächsten | spätestens(?:\sin)? | alle | toutes\sles | prochaines | próximas | prossime
+        | (?:plus | moins | m[aá]i?s | menos | più | meno)\sd[ei] | 超[过過])[\s*]*$
+        /#
+            .ignoresCase()
+    }
+
+    static var limitAfterUnit: Regex<Substring> {
+        /[内內]|以[上下]|超|未満|이상|이내|이하|넘/
+    }
+
+    /// "Your pulse of 140 bpm is too fast" repeats what the person described.
+    static var tooMuch: Regex<Substring> {
+        /\btoo\b|\bzu (?:hoch|schnell)|\btrop\b|demasiad|tropp[oa]|muito|すぎ|太|너무/
+            .ignoresCase()
+    }
+
+    static var sleep: Regex<Substring> {
+        #/
+        sleep | slept | asleep | last\snight | schl[aäi]e?f | letzte\snacht | dorm | durm | sommeil | sueño | anoche | sonno
+        | stanotte | \bsono\b | noite\spassada | 寝 | 眠 | 睡 | 昨夜 | 昨晚 | 잠 | 잤 | 수면 | 어젯밤
+        /#
+            .ignoresCase()
+    }
+
+    static var heart: Regex<Substring> {
+        #/
+        heart | pulse | herz | puls | cœur | coeur | card[ií]a | pouls | coraz[oó]n | cuore | coração | polso | 心 | 脈 | 脉
+        | 심박 | 맥박
+        /#
+            .ignoresCase()
+    }
+
+    static var stepWord: Regex<Substring> {
+        /\bsteps?\b|schritt|\bpas\b|\bpaso|\bpass[io]|歩|步|걸음/
+            .ignoresCase()
+    }
+
+    static var activity: Regex<Substring> {
+        /walk|spazier|wander|strecke|camminata|passeggiata|caminata|paseo|balade|marche|promenade|caminhada/
+            .ignoresCase()
+    }
+
+    static var heartRateUnit: Regex<Substring> {
+        /[\s*]*(?:bpm|beats|schl[aä]g|battements|latidos|battiti|batimentos|拍|[次回회]\/)/
+            .ignoresCase()
+    }
+
+    /// The end of a streamed answer that can still turn into a longer number or a range.
+    static var unfinishedNumber: Regex<Substring> {
+        /\d[\d.,\s’]*(?:\p{L}+\s*|[-–—~〜]\s*)?(?:\d[\d.,\s’]*\p{L}*)?$/
+    }
+}

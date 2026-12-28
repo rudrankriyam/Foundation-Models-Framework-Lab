@@ -60,6 +60,19 @@ struct HealthDayTests {
         #expect(HealthDay.words("yesterday", askedIn: question) == day)
     }
 
+    @Test(arguments: [
+        ("我禮拜三走了多少步？", "Tuesday", "Wednesday"),
+        ("我禮拜五走了多少步？", "last week", "Friday"),
+        ("How many steps on Friday?", "last Friday", "last Friday"),
+        ("Did I walk more on Friday than today?", "today", "today"),
+        ("How many steps between Monday and Friday?", "Monday", "Monday"),
+        ("Steps on Friday, December 18?", "December 18", "December 18"),
+        ("How many steps last week on Friday?", "last week", "last week")
+    ])
+    func usesTheOnlyWeekdayInTheQuestion(question: String, passed: String, day: String) {
+        #expect(HealthDay.words(passed, askedIn: question) == day)
+    }
+
     @Test
     func checksLastNightAgainstTheQuestion() {
         #expect(HealthDay.words("last night", askedIn: "Sleep the night before last?") == "the night before last")

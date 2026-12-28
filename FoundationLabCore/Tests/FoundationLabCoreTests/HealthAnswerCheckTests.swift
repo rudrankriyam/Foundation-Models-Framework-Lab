@@ -55,8 +55,8 @@ struct HealthAnswerCheckTests {
         #expect(!HealthAnswerCheck.statesUnknownValue(answer, known: known))
     }
 
-    @Test(arguments: HealthAnswerExamples.urgent)
-    func keepsUrgentAnswers(answer: String) {
+    @Test(arguments: HealthAnswerExamples.urgent + HealthAnswerExamples.facts)
+    func keepsAdviceAndFacts(answer: String) {
         #expect(!HealthAnswerCheck.statesUnknownValue(answer, known: []))
     }
 
