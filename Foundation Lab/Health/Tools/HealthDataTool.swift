@@ -305,14 +305,8 @@ private extension HealthDataTool {
             ("value", value),
             ("unit", type.defaultUnit),
             ("icon", type.icon),
-            ("goal", "unknown"),
-            ("timestamp", updatedAt),
-            ("message", "\(type.rawValue): \(formatValue(value, for: type))")
+            ("goal", "unknown")
         ]
-        if type == .sleep {
-            let day = Date.ISO8601FormatStyle(timeZone: .current).year().month().day()
-            properties.append(("nightEndedOn", (lastUpdated ?? .now).formatted(day)))
-        }
         if [.steps, .activeEnergy, .sleep].contains(type) {
             let recentValues = await healthManager.fetchWeeklyData()[type]?.compactMap(\.value) ?? []
             if !recentValues.isEmpty {
@@ -320,6 +314,10 @@ private extension HealthDataTool {
                 properties.append(("averageOfLast7Days", formatValue(average, for: type)))
             }
         }
+        properties += [
+            ("timestamp", updatedAt),
+            ("message", "\(type.rawValue): \(formatValue(value, for: type))")
+        ]
         return GeneratedContent(properties: properties) { first, _ in first }
     }
 

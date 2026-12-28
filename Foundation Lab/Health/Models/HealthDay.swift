@@ -46,8 +46,10 @@ nonisolated enum HealthDay: Equatable {
             return date
         }
 
-        var parts = words.replacing(",", with: "").split(separator: " ").map(String.init)
-        if parts.count == 3, let days = Int(parts[0]), parts[1].hasPrefix("day"), parts[2] == "ago" {
+        var parts = words.replacing(",", with: "").split(separator: " ").map(String.init).filter { $0 != "of" }
+        let numbers = ["two", "three", "four", "five", "six", "seven"]
+        if parts.count == 3, parts[1].hasPrefix("day"), parts[2] == "ago",
+           let days = Int(parts[0]) ?? numbers.firstIndex(of: parts[0]).map({ $0 + 2 }), days >= 0 {
             return calendar.date(byAdding: .day, value: -days, to: today)
         }
 

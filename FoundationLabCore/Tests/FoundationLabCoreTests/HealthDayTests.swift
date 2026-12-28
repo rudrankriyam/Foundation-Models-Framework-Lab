@@ -10,6 +10,7 @@ struct HealthDayTests {
         ("yesterday", "2026-03-29"),
         ("the day before yesterday", "2026-03-28"),
         ("2 days ago", "2026-03-28"),
+        ("seven days ago", "2026-03-23"),
         ("2026-03-28", "2026-03-28"),
         ("Friday", "2026-03-27"),
         ("last Monday", "2026-03-23"),
@@ -18,6 +19,7 @@ struct HealthDayTests {
         ("December 20th", "2025-12-20"),
         ("Dec 20", "2025-12-20"),
         ("20 December", "2025-12-20"),
+        ("20th of December", "2025-12-20"),
         ("December 20, 2024", "2024-12-20")
     ])
     func findsPastDays(words: String, day: String) throws {
@@ -41,7 +43,7 @@ struct HealthDayTests {
         #expect(HealthDay(words, now: now, timeZone: timeZone) == .unreadablePeriod)
     }
 
-    @Test(arguments: ["2026-04-01", "February 30", "12/11", "the 20th", "December 20, 2026", "two days ago"])
+    @Test(arguments: ["2026-04-01", "February 30", "12/11", "the 20th", "December 20, 2026", "-3 days ago"])
     func refusesDaysItDoesNotUnderstand(words: String) {
         #expect(HealthDay(words, now: now, timeZone: timeZone) == .notUnderstood)
     }
