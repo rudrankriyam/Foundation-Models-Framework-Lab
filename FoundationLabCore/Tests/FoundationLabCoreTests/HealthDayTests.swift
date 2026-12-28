@@ -64,6 +64,7 @@ struct HealthDayTests {
         ("我禮拜三走了多少步？", "Tuesday", "Wednesday"),
         ("我禮拜五走了多少步？", "last week", "Friday"),
         ("How many steps on Friday?", "last Friday", "last Friday"),
+        ("Did I reach 10,000 steps on Friday?", "this week", "Friday"),
         ("Did I walk more on Friday than today?", "today", "today"),
         ("How many steps between Monday and Friday?", "Monday", "Monday"),
         ("Steps on Friday, December 18?", "December 18", "December 18"),

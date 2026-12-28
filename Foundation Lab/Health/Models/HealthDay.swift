@@ -55,7 +55,8 @@ nonisolated enum HealthDay: Equatable {
 
         let namesLastWeek = lastWeekInQuestions.contains(where: question.contains)
         let weekdays = weekdaysInQuestions.filter { question.contains($0.pattern) }
-        if weekdays.count == 1, !passed.contains(weekdays[0].name.lowercased()), !(namesLastWeek && passed == "last week"),
+        if weekdays.count == 1, !passed.contains(weekdays[0].name.lowercased()), !passed.contains(/\d/),
+           !(namesLastWeek && passed == "last week"),
            ![average, thisWeek, since, fromWeekday, otherDay].contains(where: question.contains) {
             return weekdays[0].name
         }
@@ -104,8 +105,8 @@ nonisolated enum HealthDay: Equatable {
     /// Words that name a second day or a range next to a weekday.
     private static var otherDay: Regex<Substring> {
         #/
-        [0-9] | today | yesterday | between | until | weekend | heute | gestern | zwischen | bis | aujourd | hier | entre
-        | hoy | ayer | oggi | ieri | hoje | ontem | 今[日天] | 昨 | まで | 到 | 오늘 | 어제 | 까지
+        \b(?:today | yesterday | between | until | weekend | heute | gestern | zwischen | bis | aujourd | hier | entre
+        | hoy | ayer | oggi | ieri | hoje | ontem)\b | 今[日天] | 昨 | まで | [一二三四五六日天]到 | 오늘 | 어제 | 까지
         /#
     }
     private static var weekdaysInQuestions: [(name: String, pattern: Regex<Substring>)] {
