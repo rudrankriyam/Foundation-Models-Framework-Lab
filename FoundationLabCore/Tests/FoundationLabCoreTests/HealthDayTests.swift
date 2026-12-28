@@ -9,6 +9,7 @@ struct HealthDayTests {
     @Test(arguments: [
         ("yesterday", "2026-03-29"),
         ("the day before yesterday", "2026-03-28"),
+        ("the night before last", "2026-03-28"),
         ("2 days ago", "2026-03-28"),
         ("seven days ago", "2026-03-23"),
         ("2026-03-28", "2026-03-28"),
@@ -31,6 +32,39 @@ struct HealthDayTests {
     @Test(arguments: [nil, "Today", "last night", "2026-03-30", "Monday"])
     func findsToday(words: String?) {
         #expect(HealthDay(words, now: now, timeZone: timeZone) == .today)
+    }
+
+    @Test
+    func readsANightByTheDayItEndsOn() {
+        #expect(HealthDay(night: "yesterday", now: now, timeZone: timeZone) == .today)
+        #expect(
+            HealthDay(night: "The night before last", now: now, timeZone: timeZone)
+                == HealthDay("yesterday", now: now, timeZone: timeZone)
+        )
+    }
+
+    @Test(arguments: [
+        ("Quantos passos eu dei anteontem?", "the day before yesterday"),
+        ("Wie viele Schritte waren es vorgestern?", "the day before yesterday"),
+        ("一昨日は何歩歩きましたか？", "the day before yesterday"),
+        ("How long did I sleep the night before last?", "the night before last"),
+        ("How many steps yesterday and the day before yesterday?", "yesterday"),
+        ("Combien de pas ai-je faits hier ?", "yesterday")
+    ])
+    func checksYesterdayAgainstTheQuestion(question: String, day: String) {
+        #expect(HealthDay.words("yesterday", askedIn: question) == day)
+    }
+
+    @Test(arguments: [
+        ("我星期五走了多少步？", "Friday"),
+        ("Quantos passos eu dei na sexta-feira?", "Friday"),
+        ("我这周一共走了多少步？", "this week"),
+        ("Wie viele Schritte bin ich letzte Woche gegangen?", "last week"),
+        ("How many steps in the last 7 days?", "this week"),
+        ("How does Friday compare with my average this week?", "this week")
+    ])
+    func checksTheWeekAgainstTheQuestion(question: String, day: String) {
+        #expect(HealthDay.words("this week", askedIn: question) == day)
     }
 
     @Test(arguments: ["this week", "past 7 days", "last seven days"])

@@ -35,11 +35,76 @@ nonisolated enum HealthDay: Equatable {
         }
     }
 
+    /// A night belongs to the day it ends on. For last night's sleep, the model often passes "yesterday".
+    init(night words: String?, now: Date = .now, timeZone: TimeZone = .current) {
+        switch (words ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "yesterday":
+            self = .today
+        case let words where Self.dayBeforeYesterdayWords.contains(words):
+            self.init("yesterday", now: now, timeZone: timeZone)
+        default:
+            self.init(words, now: now, timeZone: timeZone)
+        }
+    }
+
+    /// Corrects the day the model passes when the person's own words name another one: "yesterday" for the day before
+    /// yesterday, and "this week" for a weekday or last week.
+    static func words(_ words: String, askedIn question: String) -> String {
+        let question = question.lowercased()
+        let passed = words.lowercased()
+
+        if HealthDay(passed) == .lastSevenDays {
+            let weekdays = weekdaysInQuestions.filter { question.contains($0.pattern) }
+            if weekdays.count == 1, !question.contains(average) { return weekdays[0].name }
+            return lastWeekInQuestions.contains(where: question.contains) ? "last week" : words
+        }
+        guard passed == "yesterday" else { return words }
+        let otherWords = dayBeforeYesterdayInQuestions.reduce(question) { $0.replacing($1, with: "") }
+        let asksOnlyForDayBefore = otherWords != question && !otherWords.contains(yesterday)
+        guard asksOnlyForDayBefore else { return words }
+        return question.contains(night) ? "the night before last" : "the day before yesterday"
+    }
+
+    private static let dayBeforeYesterdayWords = [
+        "the day before yesterday", "day before yesterday", "the night before last", "night before last"
+    ]
+    private static let dayBeforeYesterdayInQuestions = [
+        "day before yesterday", "night before last", "vorgestern", "vorletzte nacht", "avant-hier", "anteayer",
+        "antes de ayer", "anteanoche", "anteontem", "altro ieri", "ieri l'altro", "ieri l’altro", "一昨日", "おととい",
+        "一昨夜", "前天", "그저께", "그제"
+    ]
+    private static var yesterday: Regex<Substring> {
+        /yesterday|last night|gestern|letzte nacht|\bhier\b|\bayer\b|anoche|\bontem\b|\bieri\b|昨|어제/
+    }
+
+    private static var night: Regex<Substring> {
+        /night|nacht|noche|noite|notte|soir|nuit|夜|晚|밤/
+    }
+
+    private static let lastWeekInQuestions = [
+        "last week", "letzte woche", "letzten woche", "vorige woche", "semaine dernière", "semana pasada", "semana passada",
+        "settimana scorsa", "先週", "上周", "上週", "上星期", "上个星期", "上個星期", "지난주"
+    ]
+    private static var average: Regex<Substring> {
+        /average|schnitt|moyenne|\bmedia\b|média|平均|평균/
+    }
+    private static var weekdaysInQuestions: [(name: String, pattern: Regex<Substring>)] {
+        [
+            ("Monday", /monday|montag|lundi|lunes|lunedì|segunda|月曜|(?:星期|周|週)一(?!共|直|起)|월요일/),
+            ("Tuesday", /tuesday|dienstag|mardi|martes|martedì|terça|火曜|(?:星期|周|週)二|화요일/),
+            ("Wednesday", /wednesday|mittwoch|mercredi|miércoles|mercoledì|quarta|水曜|(?:星期|周|週)三|수요일/),
+            ("Thursday", /thursday|donnerstag|jeudi|jueves|giovedì|quinta|木曜|(?:星期|周|週)四|목요일/),
+            ("Friday", /friday|freitag|vendredi|viernes|venerdì|sexta|金曜|(?:星期|周|週)五|금요일/),
+            ("Saturday", /saturday|samstag|samedi|sábado|sabato|土曜|(?:星期|周|週)六|토요일/),
+            ("Sunday", /sunday|sonntag|dimanche|domingo|domenica|日曜|星期[日天]|(?:周|週)日(?!均)|일요일/)
+        ]
+    }
+
     private static func date(_ words: String, today: Date, calendar: Calendar) -> Date? {
         if words == "yesterday" {
             return calendar.date(byAdding: .day, value: -1, to: today)
         }
-        if words == "the day before yesterday" || words == "day before yesterday" {
+        if dayBeforeYesterdayWords.contains(words) {
             return calendar.date(byAdding: .day, value: -2, to: today)
         }
         if let date = try? Date(words, strategy: Date.ISO8601FormatStyle(timeZone: calendar.timeZone).year().month().day()) {

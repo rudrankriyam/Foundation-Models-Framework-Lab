@@ -82,19 +82,24 @@ final class HealthChatViewModel {
     private let languageModel = SystemLanguageModel.default
     private let conversationEngine: FoundationModelConversationEngine
 
+    /// Added to a message that is asked again. The chat doesn't show it.
+    static let readFirstNote = "\n\nCall fetchHealthData before you answer."
+
     // MARK: - Tools
 
-    private let tools: [any Tool] = [HealthDataTool()]
+    private let question = HealthQuestion()
+    private let tools: [any Tool]
 
     // MARK: - Initialization
 
     init(healthDataManager: HealthDataManager? = nil) {
         self.healthDataManager = healthDataManager ?? .shared
+        tools = [HealthDataTool(question: question)]
 
         let configuration = FoundationModelConversationConfiguration(
             baseInstructions: Self.baseInstructions,
             summaryInstructions: """
-            Preserve the HealthKit measurements, date ranges, unavailable fields, and user questions already discussed.
+            List the topics and questions already discussed. Leave out every health value. They are read again when needed.
             Do not add interpretations, goals, diagnoses, or advice.
             """,
             summaryPromptPreamble: """
@@ -102,7 +107,7 @@ final class HealthChatViewModel {
             """,
             conversationUserLabel: String(localized: "User:"),
             conversationAssistantLabel: String(localized: "Foundation Models:"),
-            continuationNote: "Continue the conversation naturally, referencing this context when relevant.",
+            continuationNote: "Call fetchHealthData again whenever the user asks for a health value.",
             overflowResetMessage: """
             This conversation reached its context limit, so a fresh session has started.
             Please send your last message again.
@@ -152,8 +157,18 @@ final class HealthChatViewModel {
             responseTask = nil
         }
 
+        question.text = content
         do {
             _ = try await conversationEngine.sendStreamingMessage(content)
+            if removeUnreadAnswer() {
+                _ = try await conversationEngine.sendStreamingMessage(content + Self.readFirstNote)
+                if removeUnreadAnswer() {
+                    presentError(
+                        String(localized: "The answer contained health values that weren’t read from your data. Try again."),
+                        context: .response
+                    )
+                }
+            }
             syncConversationState()
         } catch is CancellationError {
             return
@@ -212,6 +227,20 @@ private extension HealthChatViewModel {
     Never invent health data, diagnoses, correlations, or predictions. \
     Do not provide medical advice. Never infer a goal or score.
     """
+
+    /// Takes the last turn out of the conversation if its answer states a health value that nothing was read for.
+    /// Before OS 27 a transcript can't be changed. The answer then stays in it, but the chat doesn't show it.
+    func removeUnreadAnswer() -> Bool {
+        let transcript = conversationEngine.session.transcript
+        guard let last = transcript.last, HealthAnswerCheck.unreadAnswerIDs(in: transcript).contains(last.id) else {
+            return false
+        }
+        if #available(iOS 27.0, macOS 27.0, visionOS 27.0, *),
+           let prompt = transcript.lastIndex(where: { if case .prompt = $0 { true } else { false } }) {
+            conversationEngine.session.transcript = Transcript(entries: transcript[..<prompt])
+        }
+        return true
+    }
 
     func syncConversationState() {
         session = conversationEngine.session

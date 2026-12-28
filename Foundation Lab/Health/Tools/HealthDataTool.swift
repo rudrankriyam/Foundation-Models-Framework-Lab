@@ -11,16 +11,32 @@ import FoundationModelsKit
 import SwiftData
 import SwiftUI
 
+/// The message being answered, so that the tool can check the day the model passes.
+@MainActor
+final class HealthQuestion {
+    var text = "" {
+        didSet { hasAskedForDay = false }
+    }
+    private var hasAskedForDay = false
+
+    func shouldAskForDayAgain() -> Bool {
+        defer { hasAskedForDay = true }
+        return !hasAskedForDay
+    }
+}
+
 struct HealthDataTool: Tool {
     let name = "fetchHealthData"
     let description = "Read authorized HealthKit measurements for today, this week, or a specific metric"
+
+    let question: HealthQuestion
 
     @Generable
     struct Arguments: RuntimeCompatibleGenerable {
         @Guide(
             description: """
             The type of health data to fetch: 'today', 'weekly', or specific metric like 'steps', 'heartRate',
-            'sleep', 'activeEnergy', 'distance'
+            'sleep', 'activeEnergy' (calories burned), 'distance'
             """
         )
         var dataType: String
@@ -46,12 +62,11 @@ struct HealthDataTool: Tool {
 
         let healthManager = await MainActor.run { HealthDataManager.shared }
 
-        let dayWords = (arguments.day ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        // For last night's sleep, the model often passes "yesterday".
-        let isLastNight = dataType.lowercased() == "sleep" && dayWords.lowercased() == "yesterday"
-        let day = isLastNight ? .today : HealthDay(dayWords)
+        let passedWords = (arguments.day ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let dayWords = HealthDay.words(passedWords, askedIn: await question.text)
+        let day = dataType.lowercased() == "sleep" ? HealthDay(night: dayWords) : HealthDay(dayWords)
         guard day == .today else {
-            return await fetchOtherDay(day, words: dayWords, dataType: dataType, healthManager: healthManager)
+            return await fetchOtherDay(day, words: dayWords, passedWords: passedWords, dataType: dataType)
         }
 
         let hasValuesForToday = await healthManager.hasValuesForToday
@@ -162,12 +177,22 @@ private extension HealthDataTool {
     private func fetchOtherDay(
         _ day: HealthDay,
         words: String,
-        dataType: String,
-        healthManager: HealthDataManager
+        passedWords: String,
+        dataType: String
     ) async -> GeneratedContent {
-        switch day {
+        let isCorrected = words != passedWords
+        // Answers name the day of the model's own call, so a wrong "yesterday" has to be called again.
+        if isCorrected, passedWords.lowercased() == "yesterday", await question.shouldAskForDayAgain() {
+            return createUnreadableDayOutput(
+                day: passedWords,
+                message: "The user asked about \(words). Call fetchHealthData again with day '\(words)'."
+            )
+        }
+
+        let healthManager = await MainActor.run { HealthDataManager.shared }
+        return switch day {
         case .past(let date):
-            await fetchPastDay(date, dataType: dataType, healthManager: healthManager)
+            await fetchPastDay(date, name: isCorrected ? words : nil, dataType: dataType, healthManager: healthManager)
         case .lastSevenDays where ["heartrate", "distance"].contains(dataType.lowercased()):
             createUnreadableDayOutput(
                 day: words,
@@ -187,6 +212,7 @@ private extension HealthDataTool {
 
     private func fetchPastDay(
         _ date: Date,
+        name: String?,
         dataType: String,
         healthManager: HealthDataManager
     ) async -> GeneratedContent {
@@ -207,14 +233,15 @@ private extension HealthDataTool {
         let requested = values.filter {
             $0.type.rawValue.replacing(" ", with: "").lowercased() == dataType.lowercased()
         }
-        let answered = requested.isEmpty ? values : requested
+        // Without its night, the sleep value of a whole day is later repeated as last night's.
+        let answered = requested.isEmpty ? values.filter { $0.type != .sleep } : requested
         let results = answered.map { type, value in
             "\(type.rawValue): \(value.map { formatValue($0, for: type) } ?? "no readable measurement")"
         }
 
         return GeneratedContent(properties: [
             "status": answered.contains { $0.value != nil } ? "success" : "unavailable",
-            "day": dayInWords(date),
+            "day": [name, dayInWords(date)].compactMap { $0 }.joined(separator: ", "),
             "goal": "unknown",
             "message": results.joined(separator: ", ")
         ])
