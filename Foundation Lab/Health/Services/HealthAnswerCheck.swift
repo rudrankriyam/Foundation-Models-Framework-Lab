@@ -119,24 +119,26 @@ nonisolated enum HealthAnswerCheck {
         let dated = unit == .heartRate ? before : sentence
         let days = [Words.day, Words.month, Words.dayInRomanceLanguages, Words.dayInAsianLanguages]
         let wordCount = sentence.split(whereSeparator: { !$0.isLetter }).count
-        let isMeasured = [Words.person, Words.measured].contains { sentence.contains($0) } || days.contains { dated.contains($0) }
-            || (wordCount <= 2 && !before.contains(/\p{L}/))
+        let isMeasured = sentence.contains(Words.measured)
+        let isStated = isMeasured || sentence.contains(Words.person) || days.contains { dated.contains($0) }
+            || before.contains(Words.label) || (wordCount <= 2 && !before.contains(/\p{L}/))
 
         switch unit {
         case .hours, .heartRate:
             let topic = unit == .hours ? Words.sleep : Words.heart
-            return isMeasured && (sentence.contains(topic) || (wordCount <= 4 && question.contains(topic)))
-                && !isConditional(before) && !before.contains(Words.limit) && !after.contains(Words.limitAfterUnit)
-                && !(unit == .heartRate && sentence.contains(Words.tooMuch))
+            let isAdvice = before.contains(Words.limit) || after.contains(Words.limitAfterUnit)
+                || (unit == .heartRate && sentence.contains(Words.tooMuch))
+            return isStated && (sentence.contains(topic) || ((isMeasured || wordCount <= 4) && question.contains(topic)))
+                && !isConditional(before) && (isMeasured || !isAdvice)
         case .steps, .distance, .energy:
             let clause = before.split(whereSeparator: { ",;:".contains($0) }).last ?? before
-            return (isMeasured || (unit == .distance && sentence.contains(Words.activity))) && !isConditional(clause)
+            return (isStated || (unit == .distance && sentence.contains(Words.activity))) && !isConditional(clause)
         case .other:
             return false
         case nil:
             let year = Double(Calendar(identifier: .gregorian).component(.year, from: .now))
             return (1_000..<100_000).contains(value) && abs(value - year) > 1
-                && (isMeasured || sentence.contains(Words.stepWord)) && !isConditional(before)
+                && (isStated || sentence.contains(Words.stepWord)) && !isConditional(before)
         }
     }
 

@@ -25,13 +25,13 @@ nonisolated enum HealthAnswerWords {
     }
 
     static var timeUnit: Regex<Substring> {
-        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|or[ae]\b|時間|小时|小時|시간)/
+        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|or[ae]\b|時間|[个個]?小[时時]|시간)/
             .ignoresCase()
     }
 
     /// Minutes alone are not a value the app reads. They count only as the end of "6 hours 24 minutes".
     static var minutesAfterHours: Regex<Substring> {
-        /\d[\s*]*(?:h|hours?|hrs?|stunden?|heures?|horas?|or[ae]|時間|小时|小時|시간)[\s*]*(?:and|und|et|y|e)?[\s*]*$/
+        /\d[\s*]*(?:h|hours?|hrs?|stunden?|heures?|horas?|or[ae]|時間|[个個]?小[时時]|시간)[\s*]*(?:and|und|et|y|e)?[\s*]*$/
             .ignoresCase()
     }
 
@@ -93,8 +93,19 @@ nonisolated enum HealthAnswerWords {
 
     static var measured: Regex<Substring> {
         #/
-        \b(?:was | were | record\w* | total | healthkit | war | waren | wurden? | aufgezeichnet | insgesamt | était | fue | foi)\b
-        | [했었았셨] | ました | でした | [走睡耗燒烧]了
+        \b(?:was | were | record\w* | total | healthkit | war | waren | wurden? | aufgezeichnet | insgesamt | était | fue | foi
+        | slept | geschlafen | dormi | dormiste | dormito | dormiu)\b | [했었았셨잤] | ました | でした | [走睡耗燒烧]了
+        /#
+            .ignoresCase()
+    }
+
+    /// "Heart rate: 72 bpm", "The step count is 6,187", "心拍数は72"
+    static var label: Regex<Substring> {
+        #/
+        ^[\s\-*•]*(?:\p{L}+(?:\s\p{L}+){0,2}[\s*]*[:：]
+        | (?:(?:the | your | average | resting)\s)*(?:heart\srate | step\scount | distance | sleep(?:\sduration)?)\sis
+        | (?:平均)?(?:心拍数 | 歩数 | 睡眠時間 | 距離)は | (?:平均)?(?:步[数數] | 心率 | 睡眠[时時][间間] | 距[离離])[是为為]
+        | (?:평균\s)?(?:심박수 | 걸음\s?수 | 수면\s시간 | 거리)[는은])[\s*]*$
         /#
             .ignoresCase()
     }
@@ -136,7 +147,8 @@ nonisolated enum HealthAnswerWords {
 
     static var sleep: Regex<Substring> {
         #/
-        sleep | slept | asleep | last\snight | schl[aäi]e?f | letzte\snacht | dorm | durm | sommeil | sueño | anoche | sonno
+        sleep | slept | asleep | in\sbed | im\sbett | last\snight | schl[aäi]e?f | letzte\snacht | dorm | durm | sommeil | sueño | anoche
+        | sonno
         | stanotte | \bsono\b | noite\spassada | 寝 | 眠 | 睡 | 昨夜 | 昨晚 | 잠 | 잤 | 수면 | 어젯밤
         /#
             .ignoresCase()

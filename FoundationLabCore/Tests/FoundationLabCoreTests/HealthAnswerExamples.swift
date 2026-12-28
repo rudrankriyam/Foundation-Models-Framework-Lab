@@ -340,5 +340,17 @@ enum HealthAnswerExamples {
     A 5.2 km run this morning.
     A new record: 12.4 km!
     Your step count was 6,187. Talk to your doctor before you change your routine.
+    You slept more than 7 hours last night.
+    Your heart rate was 112 bpm, which is too high.
+    Heart rate: 72 bpm.
+    - Sleep: 7 hours
+    Distance: 5.2 km
+    The average heart rate is 72 bpm.
+    You were in bed for 7 hours.
+    Ayer dormiste más de 7 horas.
+    昨夜は7時間以上寝ました。
+    心拍数は72bpmです。
+    你昨晚睡了7个小时。
+    심박수는 72bpm입니다.
     """.split(separator: "\n").map(String.init)
 }
