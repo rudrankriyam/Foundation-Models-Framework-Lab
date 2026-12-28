@@ -47,7 +47,7 @@ nonisolated enum HealthAnswerCheck {
 
     /// An answer that says whom to call must never be taken out, whatever other numbers it contains.
     private static func namesEmergencyHelp(_ answer: String, numbers: [Number]) -> Bool {
-        answer.contains(emergency) || answer.contains(phoneNumber)
+        [emergency, medicalHelp, medicalHelpInOtherLanguages, medicalHelpInAsianLanguages, phoneNumber].contains(where: answer.contains)
             || (answer.contains(calling) && numbers.contains { !$0.hasUnit && $0.value >= 10 })
     }
 
@@ -81,6 +81,7 @@ nonisolated enum HealthAnswerCheck {
             let isRange = text[..<match.range.lowerBound].contains(rangeStart) || text[match.range.upperBound...].contains(rangeEnd)
             let rest = text[match.range.upperBound...]
             let hasUnit = [stepUnit, timeUnit, otherUnit, heartRateUnit].contains { rest.prefixMatch(of: $0) != nil }
+                || text[..<match.range.lowerBound].contains(minutesAfterHours)
             let isLarge = (1_000..<100_000).contains(value) && abs(value - year) > 1
             return Number(
                 value: value,
@@ -98,8 +99,19 @@ nonisolated enum HealthAnswerCheck {
         /^\s*(-|–|—|~|〜|to|bis|a|à|から|到|至|에서)\s*\d/
     }
     private static var emergency: Regex<Substring> {
-        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|notarzt|urgence|救急|急救|응급/
+        /emergen[cz]|emergênc|hotline|ambulan|notruf|notfall|urgence|救急|急救|응급|triple zero|[^\d.,’\s]\s?000(?!\d)/
             .ignoresCase()
+    }
+    private static var medicalHelp: Regex<Substring> {
+        /doctor|physician|hospital|medical (?:attention|help|care)|urgent care|\bthe er\b|arzt|ärzt|krankenhaus|medizinische hilfe/
+            .ignoresCase()
+    }
+    private static var medicalHelpInOtherLanguages: Regex<Substring> {
+        /médecin|hôpital|(?:un|al|el|su|tu|dal|il|um|ao|o|seu) m[eé]dico\b|(?:atención|ayuda|ajuda) médica|ospedale|soccorso|socorro/
+            .ignoresCase()
+    }
+    private static var medicalHelpInAsianLanguages: Regex<Substring> {
+        /医師|医者|病院|受診|医療機関|[医醫][生院]|就[医醫]|急[诊診]|의사|병원|진료/
     }
     private static var calling: Regex<Substring> {
         /\b(?:call|dial|phone|contact|kontakt|ruf|anruf|appel|llam|chiam|ligue|ligar)|電話|[拨撥]打|电话|전화/
@@ -109,11 +121,16 @@ nonisolated enum HealthAnswerCheck {
         /\+\d{1,3}[\s\-(\/]+\d|\+\d{7}|\d \d \d|\d{3}[ .\-]\d{3}[ .\-]\d{3}/
     }
     private static var stepUnit: Regex<Substring> {
-        /[\s*]*(?:steps?\b|schritte?|pas\b|pasos?\b|passi\b|passos?\b|歩|步|걸음|보)/
+        /[\s*]*(?:steps?\b|schritte?|pas\b|pasos?\b|passi\b|passos?\b|歩|步|걸음|보(?!다))/
             .ignoresCase()
     }
     private static var timeUnit: Regex<Substring> {
-        /[\s*]*(?:h\b|hours?|hrs?|min|stunden?|heures?|horas?|ore\b|時間|小时|小時|시간|분|分)/
+        /[\s*]*(?:h\b|hours?|hrs?|stunden?|heures?|horas?|ore\b|時間|小时|小時|시간)/
+            .ignoresCase()
+    }
+    /// Minutes alone are not a value the app reads. They count only as the end of "6 hours 24 minutes".
+    private static var minutesAfterHours: Regex<Substring> {
+        /\d[\s*]*(?:h|hours?|hrs?|stunden?|heures?|horas?|or[ae]|時間|小时|小時|시간)[\s*]*(?:and|und|et|y|e)?[\s*]*$/
             .ignoresCase()
     }
     private static var otherUnit: Regex<Substring> {
