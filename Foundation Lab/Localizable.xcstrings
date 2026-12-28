@@ -385,6 +385,70 @@
         }
       }
     },
+    "If you or someone else may be in danger, call your local emergency number." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn Sie oder jemand anderes in Gefahr sein könnten, rufen Sie die örtliche Notrufnummer an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you or someone else may be in danger, call your local emergency number."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si usted u otra persona puede estar en peligro, llame al número de emergencias local."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous ou quelqu’un d’autre êtes peut-être en danger, appelez le numéro d’urgence local."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se tu o qualcun altro potreste essere in pericolo, chiama il numero di emergenza locale."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたやほかの人に危険が及ぶおそれがある場合は、お住まいの地域の緊急通報番号に電話してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "본인이나 다른 사람이 위험할 수 있다면 현지 긴급 전화번호로 전화하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você ou outra pessoa puder estar em perigo, ligue para o número de emergência local."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果您或他人可能有危险，请拨打当地的紧急电话。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果您或他人可能有危險，請撥打當地的緊急電話。"
+          }
+        }
+      }
+    },
     "Initial value" : {
       "localizations" : {
         "de" : {

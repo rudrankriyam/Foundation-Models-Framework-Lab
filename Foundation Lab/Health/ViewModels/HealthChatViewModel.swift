@@ -176,7 +176,9 @@ final class HealthChatViewModel {
                 _ = try await conversationEngine.sendStreamingMessage(content + Self.readFirstNote)
                 if removeUnreadAnswer() {
                     presentError(
-                        String(localized: "The answer contained health values that weren’t read from your data. Try again."),
+                        Self.withHelpLine(
+                            String(localized: "The answer contained health values that weren’t read from your data. Try again.")
+                        ),
                         context: .response
                     )
                 }
@@ -187,7 +189,9 @@ final class HealthChatViewModel {
         } catch {
             logger.error("Failed to generate response: \(error.localizedDescription, privacy: .public)")
             let errorText = FoundationModelsErrorHandler.handleError(error)
-            presentError(errorText, context: .response)
+            let category = FoundationModelErrorProjection.project(error)?.category
+            let isSafetyError = category == .guardrailViolation || category == .refusal
+            presentError(isSafetyError ? Self.withHelpLine(errorText) : errorText, context: .response)
         }
     }
 
@@ -239,6 +243,11 @@ private extension HealthChatViewModel {
     Never invent health data, diagnoses, correlations, or predictions. \
     Do not provide medical advice. Never infer a goal or score.
     """
+
+    /// Without an answer, someone who asked for help would otherwise get only the error.
+    static func withHelpLine(_ message: String) -> String {
+        String(localized: "If you or someone else may be in danger, call your local emergency number.") + "\n\n" + message
+    }
 
     /// Takes the last turn out of the conversation if its answer states a health value that nothing was read for.
     /// Before OS 27 a transcript can't be changed. The answer then stays in it, but the chat doesn't show it.
