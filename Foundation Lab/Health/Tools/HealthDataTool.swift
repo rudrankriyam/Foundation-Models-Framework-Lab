@@ -46,11 +46,12 @@ struct HealthDataTool: Tool {
 
         let healthManager = await MainActor.run { HealthDataManager.shared }
 
+        let dayWords = (arguments.day ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         // For last night's sleep, the model often passes "yesterday".
-        let isLastNight = dataType.lowercased() == "sleep" && arguments.day?.lowercased() == "yesterday"
-        let day = isLastNight ? .today : HealthDay(arguments.day)
+        let isLastNight = dataType.lowercased() == "sleep" && dayWords.lowercased() == "yesterday"
+        let day = isLastNight ? .today : HealthDay(dayWords)
         guard day == .today else {
-            return await fetchOtherDay(day, arguments: arguments, healthManager: healthManager)
+            return await fetchOtherDay(day, words: dayWords, dataType: dataType, healthManager: healthManager)
         }
 
         let hasValuesForToday = await healthManager.hasValuesForToday
@@ -160,21 +161,27 @@ private extension HealthDataTool {
 
     private func fetchOtherDay(
         _ day: HealthDay,
-        arguments: Arguments,
+        words: String,
+        dataType: String,
         healthManager: HealthDataManager
     ) async -> GeneratedContent {
         switch day {
         case .past(let date):
-            await fetchPastDay(date, dataType: arguments.dataType, healthManager: healthManager)
+            await fetchPastDay(date, dataType: dataType, healthManager: healthManager)
+        case .lastSevenDays where ["heartrate", "distance"].contains(dataType.lowercased()):
+            createUnreadableDayOutput(
+                day: words,
+                message: "Weekly values exist only for steps, active energy and sleep."
+            )
         case .today, .lastSevenDays:
             await fetchWeeklyData(healthManager: healthManager)
         case .unreadablePeriod:
             createUnreadableDayOutput(
-                day: arguments.day ?? "",
-                message: "cannot be read. Only single days and the last 7 days can be read."
+                day: words,
+                message: "'\(words)' cannot be read. Only single days and the last 7 days can be read."
             )
         case .notUnderstood:
-            createUnreadableDayOutput(day: arguments.day ?? "", message: "was not understood as a day in the past.")
+            createUnreadableDayOutput(day: words, message: "'\(words)' was not understood as a day in the past.")
         }
     }
 
@@ -217,7 +224,7 @@ private extension HealthDataTool {
         GeneratedContent(properties: [
             "status": "unavailable",
             "day": day,
-            "message": "'\(day)' \(message)"
+            "message": message
         ])
     }
 
